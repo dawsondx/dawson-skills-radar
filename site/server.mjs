@@ -1,5 +1,5 @@
 /**
- * Skill 指北 · 服务端
+ * dawson-skills-radar · 服务端
  *
  * 为什么需要一个服务端：GitHub 的 commits.atom 不返回 CORS 头，浏览器直连会被拦死；
  * api.github.com 虽然允许跨域，但匿名限流 60 次/小时/IP，294 个仓库一次就爆。
@@ -27,7 +27,7 @@ const SEED_JSON = path.join(ROOT, 'server', 'seed.json');
 const CACHE_JSON = path.join(ROOT, 'server', 'cache.json');   // 运行期缓存，能跨进程存活就跨
 
 const PORT = Number(process.env.PORT) || 3000;
-const PREVIEW = process.env.SKILL_COMPASS_PREVIEW === '1';
+const PREVIEW = process.env.DAWSON_SKILLS_RADAR_PREVIEW === '1';
 // 默认 60 分钟一轮。因为抓取走 ETag 协商缓存，稳态下绝大多数请求只是 304，
 // 真正拉取正文的只有「这一小时里确实变过」的那几个仓库，所以这个频率对 GitHub 很轻。
 const TTL = Math.max(5, Number(process.env.UPSTREAM_TTL_MIN) || 60) * 60 * 1000;
@@ -180,12 +180,12 @@ function sendJSON(res, code, obj, extra = {}) {
 }
 
 /**
- * 只允许访问首页、assets/ 下的资源、Skill 指北目录和两个公开下载包。
+ * 只允许访问首页、assets/ 下的资源、dawson-skills-radar 目录和两个公开下载包。
  * 白名单而不是黑名单：server.mjs / package.json / server/seed.json 都在同一个目录里，
  * 黑名单一旦漏一条就等于把服务端源码和数据公开了。
  */
-const publicFiles = new Set(['/index.html', '/api/skill-compass.json',
-  '/downloads/skill-compass.zip', '/downloads/skill-compass-workbuddy.zip']);
+const publicFiles = new Set(['/index.html', '/api/dawson-skills-radar.json',
+  '/downloads/dawson-skills-radar.zip', '/downloads/dawson-skills-radar-workbuddy.zip']);
 function safePath(urlPath) {
   let p;
   try { p = decodeURIComponent(urlPath.split('?')[0]); } catch { return null; }

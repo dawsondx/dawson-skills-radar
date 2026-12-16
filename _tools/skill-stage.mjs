@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 
 const inputs = [
-  'README.md', '_tools', 'skills/skill-compass', 'site/index.html',
+  'README.md', '_tools', 'skills/dawson-skills-radar', 'site/index.html', 'site/package.json',
   'site/assets', 'site/server/seed.json', 'site/server/upstream.mjs'
 ];
 

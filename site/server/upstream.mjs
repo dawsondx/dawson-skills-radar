@@ -18,7 +18,7 @@
 
 export const VER_RE = /[vV]?\d+(?:\.\d+)+/;
 
-const UA = 'skill-compass/2.0 (+https://skill-compass.app.workbuddy.host)';
+const UA = 'dawson-skills-radar/2.0 (+https://dawson-skills-radar.app.workbuddy.host)';
 
 export function unesc(s) {
   return String(s)

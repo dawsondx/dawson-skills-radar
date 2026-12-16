@@ -1,4 +1,4 @@
-/* Skill 指北 · 零依赖混合搜索引擎
+/* dawson-skills-radar · 零依赖混合搜索引擎
    浏览器：window.SkillSearch
    评测器：_tools/eval-search.mjs 用 node:vm 加载同一份实现
 

@@ -400,10 +400,10 @@ export async function collect(input, sourceRoot) {
   runNodeScript('_tools/prerender.mjs', ['--check']);
   runNodeScript('_tools/build-pages.mjs');
   runNodeScript('_tools/build-seo.mjs');
-  runNodeScript('_tools/build-skill-compass.mjs');
+  runNodeScript('_tools/build-dawson-skills-radar.mjs');
   runNodeScript('_tools/verify-skills.mjs', ['--ids', ids]);
   runNodeScript('_tools/eval-search.mjs', ['--strict']);
-  execFileSync(process.execPath, ['--test', '_tools/skill-compass.test.mjs'], { cwd: ROOT, stdio: 'inherit' });
+  execFileSync(process.execPath, ['--test', '_tools/dawson-skills-radar.test.mjs'], { cwd: ROOT, stdio: 'inherit' });
 }
 
 async function main([command, ...args]) {

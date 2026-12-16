@@ -34,7 +34,7 @@ const GUIDES_CFG_PATH = path.join(ROOT, '_tools', 'guides-config.json');
 
 export const SITE_URL = 'https://skills.dawsondx.top/';
 const OG_COVER = `${SITE_URL}assets/brand/og-cover.png`;
-const CSS_VER = '20261202a';
+const CSS_VER = '20261216r1';
 const CHECK_ONLY = process.argv.includes('--check');
 
 /* ---------- 加载全部快照数据 ---------- */
@@ -174,16 +174,16 @@ function renderBreadcrumbHtml(items) {
   }).join('')}</nav>`;
 }
 
-const BRAND_SVG = '<svg class="sp-mark" viewBox="0 0 64 64" role="img" aria-label="Skill 指北"><defs><linearGradient id="bm-g" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4693F"/><stop offset="1" stop-color="#A83A22"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#bm-g)"/><path d="M32 11 41 32 23 32Z" fill="#FFF9F0"/><path d="M32 53 41 32 23 32Z" fill="#FFF9F0" opacity=".45"/><circle cx="32" cy="32" r="2.6" fill="#8E2E19"/></svg>';
+const BRAND_SVG = '<svg class="sp-mark" viewBox="0 0 64 64" role="img" aria-label="dawson-skills-radar"><defs><linearGradient id="bm-g" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4693F"/><stop offset="1" stop-color="#A83A22"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#bm-g)"/><path d="M32 11 41 32 23 32Z" fill="#FFF9F0"/><path d="M32 53 41 32 23 32Z" fill="#FFF9F0" opacity=".45"/><circle cx="32" cy="32" r="2.6" fill="#8E2E19"/></svg>';
 
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('skill-compass-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#15120E':'#D9553A');}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('dawson-skills-radar-theme') || localStorage.getItem(Object.keys(localStorage).find(k=>/^skill-[a-z]+-theme$/.test(k)) || 'dawson-skills-radar-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#15120E':'#D9553A');}catch(e){}})();`;
 
 const SUBPAGE_INTERACT_SCRIPT = `(function(){
   function toggleTheme(){
     var cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
     var next=cur==='dark'?'light':'dark';
     document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('skill-compass-theme',next);}catch(e){}
+    try{localStorage.setItem('dawson-skills-radar-theme',next);}catch(e){}
     var m=document.querySelector('meta[name="theme-color"]');
     if(m)m.setAttribute('content',next==='dark'?'#15120E':'#D9553A');
   }
@@ -244,7 +244,7 @@ function renderShell({
   bodyHtml,
   bundle
 }) {
-  const kwList = Array.isArray(keywords) ? keywords.join(', ') : (keywords || 'Skill 指北, Agent Skills, Claude Code Skills, Cursor Skills, Codex Skills');
+  const kwList = Array.isArray(keywords) ? keywords.join(', ') : (keywords || 'dawson-skills-radar, Agent Skills, Claude Code Skills, Cursor Skills, Codex Skills');
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -260,7 +260,7 @@ function renderShell({
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${esc(ogType)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:site_name" content="Skill 指北">
+<meta property="og:site_name" content="dawson-skills-radar">
 <meta property="og:image" content="${esc(ogImage)}">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
@@ -282,7 +282,7 @@ ${safeJsonLd(jsonLd)}
   <div class="sp-top-in">
     <a class="sp-brand" href="/">
       ${BRAND_SVG}
-      <span class="sp-brand-name">Skill 指北</span>
+      <span class="sp-brand-name">dawson-skills-radar</span>
       <span class="sp-brand-sub">${bundle.SKILLS.length} 开源 Agent Skills</span>
     </a>
     <nav class="sp-nav" aria-label="主导航">
@@ -303,7 +303,7 @@ ${bodyHtml}
 <footer class="sp-foot">
   <div class="sp-foot-in">
     <div class="sp-foot-links">
-      <a href="/">Skill 指北首页</a>
+      <a href="/">dawson-skills-radar 首页</a>
       <a href="/guides/">场景选型指南</a>
       <a href="/guides/ppt-slides/">做 PPT</a>
       <a href="/guides/de-ai-writing/">去 AI 味</a>
@@ -312,9 +312,9 @@ ${bodyHtml}
       <a href="/guides/wechat-gzh/">公众号排版</a>
       <a href="/about/">关于本站</a>
       <a href="/llms.txt">llms.txt</a>
-      <a href="https://github.com/dawsondx/skill-compass" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/dawsondx/dawson-skills-radar" target="_blank" rel="noopener">GitHub 仓库</a>
     </div>
-    <div><strong>Skill 指北（skills.dawsondx.top）</strong> · 由 Dawson（公众号「Dawson聊AI提效」主理人）整理维护 · 收录 ${bundle.SKILLS.length} 个开源 Agent Skills · 快照日期 ${esc(bundle.UPS_FETCHED)}</div>
+    <div><strong>dawson-skills-radar（skills.dawsondx.top）</strong> · 由 Dawson（公众号「Dawson聊AI提效」主理人）整理维护 · 收录 ${bundle.SKILLS.length} 个开源 Agent Skills · 快照日期 ${esc(bundle.UPS_FETCHED)}</div>
   </div>
 </footer>
 <script>${SUBPAGE_INTERACT_SCRIPT}</script>
@@ -371,7 +371,7 @@ function renderGuidesIndex(bundle) {
   const { GUIDES, SKILLS, UPS_FETCHED } = bundle;
   const canonical = `${SITE_URL}guides/`;
   const crumbs = [
-    { name: 'Skill 指北', href: '/', url: SITE_URL },
+    { name: 'dawson-skills-radar', href: '/', url: SITE_URL },
     { name: '场景选型指南', href: '/guides/', url: canonical }
   ];
 
@@ -381,7 +381,7 @@ function renderGuidesIndex(bundle) {
       breadcrumbLd(crumbs),
       {
         '@type': 'CollectionPage',
-        name: '开源 Agent Skills 场景选型指南 · Skill 指北',
+        name: '开源 Agent Skills 场景选型指南 · dawson-skills-radar',
         url: canonical,
         description: `围绕做 PPT、去 AI 味、画架构图、省 Token、公众号排版、小红书、思维蒸馏等 ${GUIDES.length} 大高频真实任务，横向对比 ${SKILLS.length} 个开源 Agent Skills 并给出明确选型结论。`,
         dateModified: UPS_FETCHED,
@@ -440,7 +440,7 @@ function renderGuidesIndex(bundle) {
 </section>`;
 
   return renderShell({
-    title: `开源 Agent Skills 场景选型指南（${GUIDES.length} 大高频场景横向对比）· Skill 指北`,
+    title: `开源 Agent Skills 场景选型指南（${GUIDES.length} 大高频场景横向对比）· dawson-skills-radar`,
     description: `精选 ${GUIDES.length} 个 Claude Code / Cursor / Codex 高频任务选型指南：做 PPT、去 AI 味、画架构图、省 Token、公众号排版、小红书封面、思维蒸馏、PDF 转 Markdown、产品宣传片与 UI 设计。`,
     keywords: GUIDES.flatMap((g) => g.keywords.slice(0, 2)),
     canonical,
@@ -456,7 +456,7 @@ function renderGuidePage(g, bundle) {
   const { GUIDES, CAT_MAP, UPS_FETCHED } = bundle;
   const canonical = g.pageUrl;
   const crumbs = [
-    { name: 'Skill 指北', href: '/', url: SITE_URL },
+    { name: 'dawson-skills-radar', href: '/', url: SITE_URL },
     { name: '场景选型指南', href: '/guides/', url: `${SITE_URL}guides/` },
     { name: g.shortTitle, href: g.pagePath, url: canonical }
   ];
@@ -476,7 +476,7 @@ function renderGuidePage(g, bundle) {
         inLanguage: 'zh-CN',
         dateModified: UPS_FETCHED,
         author: { '@type': 'Person', name: 'Dawson', url: 'https://view.dawsondx.top/' },
-        publisher: { '@type': 'Organization', name: 'Skill 指北', url: SITE_URL },
+        publisher: { '@type': 'Organization', name: 'dawson-skills-radar', url: SITE_URL },
         image: ogImage
       },
       {
@@ -622,7 +622,7 @@ function renderCategoryPage(cat, bundle) {
   const list = SKILLS.filter((s) => s.cat === cat.key).sort((a, b) => (b.stars || 0) - (a.stars || 0));
   const canonical = `${SITE_URL}category/${encodeURIComponent(cat.key)}/`;
   const crumbs = [
-    { name: 'Skill 指北', href: '/', url: SITE_URL },
+    { name: 'dawson-skills-radar', href: '/', url: SITE_URL },
     { name: cat.name, href: `/category/${encodeURIComponent(cat.key)}/`, url: canonical }
   ];
   const relGuides = GUIDES.filter((g) => (g.relatedCats || []).includes(cat.key));
@@ -635,7 +635,7 @@ function renderCategoryPage(cat, bundle) {
       breadcrumbLd(crumbs),
       {
         '@type': 'CollectionPage',
-        name: `${cat.name}开源 Agent Skills 合集（共 ${list.length} 个）· Skill 指北`,
+        name: `${cat.name}开源 Agent Skills 合集（共 ${list.length} 个）· dawson-skills-radar`,
         url: canonical,
         description: desc,
         dateModified: UPS_FETCHED,
@@ -675,7 +675,7 @@ function renderCategoryPage(cat, bundle) {
 <section class="sp-hero">
   <div class="sp-kicker"><i class="sp-dot" style="background:${esc(cat.color)}"></i>按产出物分类 · 共 ${list.length} 张技能卡片</div>
   <h1>${esc(cat.name)}开源 Agent Skills 精选合集</h1>
-  <p class="sp-lead">${esc(cat.desc)}。本页汇总 Skill 指北收录的全部 ${list.length} 个「${esc(cat.name)}」开源 Skill（按 GitHub Stars 排序），代表项目包括 ${esc(topNames)}。</p>
+  <p class="sp-lead">${esc(cat.desc)}。本页汇总 dawson-skills-radar 收录的全部 ${list.length} 个「${esc(cat.name)}」开源 Skill（按 GitHub Stars 排序），代表项目包括 ${esc(topNames)}。</p>
   <div class="sp-meta-row">
     <span>收录数量：<b>${list.length} 个</b></span>
     <span>最近同步：<b>${esc(UPS_FETCHED)}</b></span>
@@ -700,7 +700,7 @@ ${guideBanner}
 </section>`;
 
   return renderShell({
-    title: `${cat.name}开源 Agent Skills 合集（${list.length} 个精选）· Skill 指北`,
+    title: `${cat.name}开源 Agent Skills 合集（${list.length} 个精选）· dawson-skills-radar`,
     description: desc,
     keywords: [cat.name, `${cat.name} Skill`, 'Agent Skills', 'Claude Code Skills', ...list.slice(0, 5).map((s) => s.name)],
     canonical,
@@ -717,11 +717,11 @@ function renderAuthorPage(author, bundle) {
   const canonical = author.pageUrl;
   const kindLabel = author.kind === 'official' ? '官方生态团队' : '精选创作者';
   const crumbs = [
-    { name: 'Skill 指北', href: '/', url: SITE_URL },
+    { name: 'dawson-skills-radar', href: '/', url: SITE_URL },
     { name: `${author.name} 作品集`, href: author.pagePath, url: canonical }
   ];
   const topNames = author.skills.slice(0, 4).map((s) => s.name).join('、');
-  const desc = `${author.name}（GitHub @${author.owner}）在 Skill 指北共收录 ${author.count} 张技能卡片，来自 ${author.repoCount} 个独立仓库，累计 ★ ${fmtStars(author.totalStars)}。代表方向：${author.note}，涵盖 ${topNames} 等，附完整速查表与一键安装命令。`;
+  const desc = `${author.name}（GitHub @${author.owner}）在 dawson-skills-radar 共收录 ${author.count} 张技能卡片，来自 ${author.repoCount} 个独立仓库，累计 ★ ${fmtStars(author.totalStars)}。代表方向：${author.note}，涵盖 ${topNames} 等，附完整速查表与一键安装命令。`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -729,7 +729,7 @@ function renderAuthorPage(author, bundle) {
       breadcrumbLd(crumbs),
       {
         '@type': 'ProfilePage',
-        name: `${author.name} 开源 Agent Skills 作品集（共 ${author.count} 个）· Skill 指北`,
+        name: `${author.name} 开源 Agent Skills 作品集（共 ${author.count} 个）· dawson-skills-radar`,
         url: canonical,
         description: desc,
         dateModified: UPS_FETCHED,
@@ -817,7 +817,7 @@ function renderAuthorPage(author, bundle) {
 </section>`;
 
   return renderShell({
-    title: `${author.name} 开源 Agent Skills 汇总（${author.count} 张卡片 · ${author.repoCount} 个仓库）· Skill 指北`,
+    title: `${author.name} 开源 Agent Skills 汇总（${author.count} 张卡片 · ${author.repoCount} 个仓库）· dawson-skills-radar`,
     description: desc,
     keywords: [author.name, `${author.name} Skills`, `${author.name} 开源 Skill`, author.owner, 'Agent Skills', ...author.skills.slice(0, 4).map((s) => s.name)],
     canonical,
@@ -832,7 +832,7 @@ function renderSkillPage(s, bundle) {
   const { SKILL_BY_ID, AUTHORS, GUIDES, UPS_FETCHED } = bundle;
   const canonical = s.pageUrl;
   const crumbs = [
-    { name: 'Skill 指北', href: '/', url: SITE_URL },
+    { name: 'dawson-skills-radar', href: '/', url: SITE_URL },
     { name: s.catName, href: `/category/${encodeURIComponent(s.cat)}/`, url: `${SITE_URL}category/${encodeURIComponent(s.cat)}/` },
     { name: s.name, href: s.pagePath, url: canonical }
   ];
@@ -964,7 +964,7 @@ ${similarBlock}
 ${siblingBlock}`;
 
   return renderShell({
-    title: `${s.name}（${s.repo}）· ${s.catName}开源 Agent Skill 介绍与安装 · Skill 指北`,
+    title: `${s.name}（${s.repo}）· ${s.catName}开源 Agent Skill 介绍与安装 · dawson-skills-radar`,
     description: seoDesc,
     keywords,
     canonical,
@@ -981,10 +981,10 @@ function renderAboutPage(bundle) {
   const { SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED } = bundle;
   const canonical = `${SITE_URL}about/`;
   const crumbs = [
-    { name: 'Skill 指北', href: '/', url: SITE_URL },
+    { name: 'dawson-skills-radar', href: '/', url: SITE_URL },
     { name: '关于本站与收录标准', href: '/about/', url: canonical }
   ];
-  const desc = `Skill 指北（skills.dawsondx.top）是由 Dawson 独立选题、设计与长期维护的开源 Agent Skills 中文精选导航库：收录 ${SKILLS.length} 张技能卡片、${CATS.length} 类产出物、${AUTHORS.length} 位创作者与官方，每日自动刷新上游快照。`;
+  const desc = `dawson-skills-radar（skills.dawsondx.top）是由 Dawson 独立选题、设计与长期维护的开源 Agent Skills 中文精选导航库：收录 ${SKILLS.length} 张技能卡片、${CATS.length} 类产出物、${AUTHORS.length} 位创作者与官方，每日自动刷新上游快照。`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -992,7 +992,7 @@ function renderAboutPage(bundle) {
       breadcrumbLd(crumbs),
       {
         '@type': 'AboutPage',
-        name: '关于 Skill 指北（skills.dawsondx.top）与收录标准',
+        name: '关于 dawson-skills-radar（skills.dawsondx.top）与收录标准',
         url: canonical,
         description: desc,
         dateModified: UPS_FETCHED,
@@ -1004,7 +1004,7 @@ function renderAboutPage(bundle) {
           sameAs: [
             'https://view.dawsondx.top/',
             'https://github.com/dawsondx',
-            'https://github.com/dawsondx/skill-compass'
+            'https://github.com/dawsondx/dawson-skills-radar'
           ]
         }
       }
@@ -1014,8 +1014,8 @@ function renderAboutPage(bundle) {
   const bodyHtml = `${renderBreadcrumbHtml(crumbs)}
 <section class="sp-hero">
   <div class="sp-kicker">关于本站 · 方法论与实体声明</div>
-  <h1>什么是 Skill 指北（skills.dawsondx.top）？</h1>
-  <p class="sp-lead"><strong>Skill 指北</strong>是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 <strong>Dawson</strong>（公众号「Dawson聊AI提效」主理人）独立选题、整理、设计与长期维护。</p>
+  <h1>什么是 dawson-skills-radar（skills.dawsondx.top）？</h1>
+  <p class="sp-lead"><strong>dawson-skills-radar</strong>是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 <strong>Dawson</strong>（公众号「Dawson聊AI提效」主理人）独立选题、整理、设计与长期维护。</p>
   <div class="sp-meta-row">
     <span>收录规模：<b>${SKILLS.length} 张卡片 · ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个仓库</b></span>
     <span>分类维度：<b>${CATS.length} 个最终交付物</b></span>
@@ -1053,7 +1053,7 @@ function renderAboutPage(bundle) {
 <section class="sp-sec">
   <h2>面向 AI 与开发者的公开数据入口</h2>
   <div class="sp-box">
-    <p style="margin:0 0 12px;color:var(--ink-2)">除网页版外，Skill 指北同步提供零噪音机器可读接口，方便 AI Agent、MCP 工具与搜索引擎直接读取：</p>
+    <p style="margin:0 0 12px;color:var(--ink-2)">除网页版外，dawson-skills-radar 同步提供零噪音机器可读接口，方便 AI Agent、MCP 工具与搜索引擎直接读取：</p>
     <ul style="margin:0;padding-left:20px;color:var(--ink-2)">
       <li><a href="/llms.txt">/llms.txt</a> — 面向大模型的精简站点地图与高频场景选型索引</li>
       <li><a href="/llms-full.txt">/llms-full.txt</a> — 全量 ${SKILLS.length} 个开源 Skill 纯文本 Markdown 清单</li>
@@ -1067,14 +1067,14 @@ function renderAboutPage(bundle) {
   <h2>维护者与投稿反馈</h2>
   <div class="sp-box">
     <p style="margin:0 0 12px;color:var(--ink-2)">维护者：<strong>Dawson</strong>（公众号「Dawson聊AI提效」主理人，个人站 <a href="https://view.dawsondx.top/" target="_blank" rel="noopener me">view.dawsondx.top ↗</a>）。</p>
-    <p style="margin:0;color:var(--ink-2)">如果你想推荐值得收录的开源 Skill，或发现任何条目信息过期，欢迎直接到 <a href="https://github.com/dawsondx/skill-compass/issues/new" target="_blank" rel="noopener">GitHub 提 Issue ↗</a>，也可以浏览我们的 <a href="/guides/">${GUIDES.length} 篇场景选型指南</a>。</p>
+    <p style="margin:0;color:var(--ink-2)">如果你想推荐值得收录的开源 Skill，或发现任何条目信息过期，欢迎直接到 <a href="https://github.com/dawsondx/dawson-skills-radar/issues/new" target="_blank" rel="noopener">GitHub 提 Issue ↗</a>，也可以浏览我们的 <a href="/guides/">${GUIDES.length} 篇场景选型指南</a>。</p>
   </div>
 </section>`;
 
   return renderShell({
-    title: `关于 Skill 指北（skills.dawsondx.top）· 开源 Agent Skills 精选库与收录标准`,
+    title: `关于 dawson-skills-radar（skills.dawsondx.top）· 开源 Agent Skills 精选库与收录标准`,
     description: desc,
-    keywords: ['Skill 指北', 'Dawson', 'Dawson聊AI提效', 'Agent Skills 导航', '开源 Skills 收录标准'],
+    keywords: ['dawson-skills-radar', 'Dawson', 'Dawson聊AI提效', 'Agent Skills 导航', '开源 Skills 收录标准'],
     canonical,
     navCurrent: 'about',
     jsonLd,
@@ -1217,5 +1217,5 @@ function main() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main();
   // ESA 直接构建站点，不使用 GitHub Pages 的部署产物。页面中的下载链接要同时可用。
-  if (!CHECK_ONLY) await import('./build-skill-compass.mjs');
+  if (!CHECK_ONLY) await import('./build-dawson-skills-radar.mjs');
 }

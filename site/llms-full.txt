@@ -1,6 +1,6 @@
-# Skill 指北 (Skill Compass) — 完整开源 Agent Skills 目录
+# dawson-skills-radar — 完整开源 Agent Skills 目录
 
-> 站点：https://skills.dawsondx.top/ | 选型指南：https://skills.dawsondx.top/guides/ | 仓库：https://github.com/dawsondx/skill-compass | 数据快照：2026-12-15
+> 站点：https://skills.dawsondx.top/ | 选型指南：https://skills.dawsondx.top/guides/ | 仓库：https://github.com/dawsondx/dawson-skills-radar | 数据快照：2026-12-16
 > 收录规模：337 张技能卡片，来自 323 个独立仓库 · 11 个产出物分类 · 18 位精选创作者与官方 · 10 篇场景选型指南
 > 适用宿主：Claude Code、Cursor、Codex、Gemini CLI、OpenClaw 等遵循 Agent Skills 规范的工具
 
@@ -52,19 +52,19 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 
 ### 设计与前端（20 个 · https://skills.dawsondx.top/category/design/）— 做页面、出 UI、定视觉语言
 
-- **UI/UX Pro Max**（`nextlevelbuilder/ui-ux-pro-max-skill` · ★ 142k · 更新：2026-12-15 · 标签：UI 设计 / 设计系统 / 多平台）
+- **UI/UX Pro Max**（`nextlevelbuilder/ui-ux-pro-max-skill` · ★ 142k · 更新：2026-12-16 · 标签：UI 设计 / 设计系统 / 多平台）
   - 简介：给 agent 装一套跨平台设计智能：配色、间距、组件规范都现成。做网页、App、小程序界面时先上它，产出不会一眼像模板。
   - 安装：`npx skills add nextlevelbuilder/ui-ux-pro-max-skill` | 详情页：https://skills.dawsondx.top/skill/ui-ux-pro-max/ | GitHub：https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - **DESIGN.md 品牌库**（`VoltAgent/awesome-design-md` · ★ 124k · 更新：2026-12-11 · 标签：设计规范 / 品牌风格 / 参考库）
   - 简介：上百个知名产品拆解出的 DESIGN.md 设计规范。挑一份丢进项目，agent 就照着这套视觉语言做页面，不靠你反复描述风格。
   - 安装：`npx skills add VoltAgent/awesome-design-md` | 详情页：https://skills.dawsondx.top/skill/awesome-design-md/ | GitHub：https://github.com/VoltAgent/awesome-design-md
-- **Open Design 设计台**（`nexu-io/open-design` · 作者：Nexu · ★ 106k · 更新：2026-12-13 · 标签：设计工作台 / 本地优先 / Figma）
+- **Open Design 设计台**（`nexu-io/open-design` · 作者：Nexu · ★ 106k · 更新：2026-12-16 · 标签：设计工作台 / 本地优先 / Figma）
   - 简介：本地优先的开源 AI 设计工作台，被当成 Claude Design 的平替：一句话出界面稿、改版迭代，还能把结果接进 Figma。想要「全流程留在自己机器上」时用它。
   - 安装：`npx skills add nexu-io/open-design` | 详情页：https://skills.dawsondx.top/skill/nexu-io-open-design/ | GitHub：https://github.com/nexu-io/open-design
 - **Taste 审美**（`Leonxlnx/taste-skill` · ★ 105k · 更新：2026-11-26 · 标签：审美 / 参考图 / 视觉方向）
   - 简介：先定艺术方向、找参考图，再用浏览器自检结果，而不是一上手就写通用模板页。适合对"好看"有要求但说不清要什么的场景。
   - 安装：`npx skills add Leonxlnx/taste-skill` | 详情页：https://skills.dawsondx.top/skill/taste/ | GitHub：https://github.com/Leonxlnx/taste-skill
-- **Impeccable 设计词汇**（`pbakaus/impeccable` · ★ 94k · 更新：2026-12-15 · 标签：设计评审 / 交互细节 / 提示词）
+- **Impeccable 设计词汇**（`pbakaus/impeccable` · ★ 94k · 更新：2026-12-16 · 标签：设计评审 / 交互细节 / 提示词）
   - 简介：一套可操作的设计词汇：让 agent「更精致一点」「再大胆些」，也能让它自我评审和审计界面。解决"我知道不对但说不出哪不对"。
   - 安装：`npx skills add pbakaus/impeccable` | 详情页：https://skills.dawsondx.top/skill/impeccable/ | GitHub：https://github.com/pbakaus/impeccable
 - **Emil 动效与设计**（`emilkowalski/skills` · ★ 54k · 更新：2026-12-13 · 标签：动效 / 交互手感 / 设计工程）
@@ -91,7 +91,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **UI Skills 设计工程**（`ibelick/ui-skills` · ★ 11k · 更新：2026-12-15 · 标签：设计工程 / 组件 / 界面细节）
   - 简介：设计工程师视角的界面 skill：组件结构、视觉层级、细节规范。写过很多页面但总被说「不像产品」时，补的是这一层。
   - 安装：`npx skills add ibelick/ui-skills` | 详情页：https://skills.dawsondx.top/skill/ibelick-ui-skills/ | GitHub：https://github.com/ibelick/ui-skills
-- **Baoyu Design**（`JimLiu/baoyu-design` · 作者：宝玉 · ★ 5.5k · 更新：2026-12-15 · 标签：UI 稿 / 交互原型 / 本地运行）
+- **Baoyu Design**（`JimLiu/baoyu-design` · 作者：宝玉 · ★ 5.5k · 更新：2026-12-16 · 标签：UI 稿 / 交互原型 / 本地运行）
   - 简介：把 Claude Design 工作流搬到本地跑：一句话出 UI 稿、交互原型、网页幻灯片与 3D 探索，还能在本地编辑器里和 agent 轮流改同一份文件。重界面完成度时用它。
   - 安装：`npx skills add JimLiu/baoyu-design` | 详情页：https://skills.dawsondx.top/skill/baoyu-design/ | GitHub：https://github.com/JimLiu/baoyu-design
 - **界面手感清单**（`jakubkrehel/make-interfaces-feel-better` · ★ 3.9k · 更新：2026-12-10 · 标签：交互细节 / 打磨 / 前端）
@@ -118,7 +118,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Anthropic 官方 PPTX**（`anthropics/skills / pptx` · 作者：Anthropic · ★ 185k · 更新：2026-12-04 · 标签：Anthropic 官方 / 原生 PPTX / 视觉 QA）
   - 简介：Claude 官方的原生 PPTX 读写与生成底座：新建、拆合、套 .potx 模板和改底层 XML 全覆盖，强制跑一轮溢出、重叠与对比度视觉 QA。要做稳妥的通用办公 PPT、或想看官方怎么写复杂文档 skill 时用它。
   - 安装：`npx skills add anthropics/skills --skill pptx` | 详情页：https://skills.dawsondx.top/skill/anthropics-pptx/ | GitHub：https://github.com/anthropics/skills/tree/main/skills/pptx
-- **PPT Master**（`hugohe3/ppt-master` · ★ 71k · 更新：2026-12-15 · 标签：原生 PPTX / 模板复用 / 可编辑）
+- **PPT Master**（`hugohe3/ppt-master` · ★ 71k · 更新：2026-12-16 · 标签：原生 PPTX / 模板复用 / 可编辑）
   - 简介：把文档或主题变成真正能编辑的原生 PPTX——形状、图表、转场都在，还能直接喂公司模板抽配色与版式复用。甲方要 .pptx 原件、还要接着改的时候用它。
   - 安装：`npx skills add hugohe3/ppt-master` | 详情页：https://skills.dawsondx.top/skill/ppt-master/ | GitHub：https://github.com/hugohe3/ppt-master
 - **Frontend Slides**（`zarazhangrui/frontend-slides` · 作者：Zara Zhang · ★ 32k · 更新：2026-06-23 · 标签：HTML 幻灯片 / 风格预览 / PPT 转网页）
@@ -226,7 +226,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Archify 架构图**（`tt-a1i/archify` · ★ 94k · 更新：2026-12-15 · 标签：架构图 / 交互 / 一句话）
   - 简介：一句话或一段代码变成可点击、能交互的架构图，不是静态截图。要讲清「系统怎么分层、数据怎么流」时，比手画 Visio 快。
   - 安装：`npx skills add tt-a1i/archify` | 详情页：https://skills.dawsondx.top/skill/tt-a1i-archify/ | GitHub：https://github.com/tt-a1i/archify
-- **Diagram Design**（`cathrynlavery/diagram-design` · ★ 63k · 更新：2026-12-14 · 标签：SVG 图表 / 编辑风 / 无 Mermaid）
+- **Diagram Design**（`cathrynlavery/diagram-design` · ★ 63k · 更新：2026-12-16 · 标签：SVG 图表 / 编辑风 / 无 Mermaid）
   - 简介：38 种编辑级图表版式，输出自包含 HTML + SVG，没有阴影、没有 Mermaid 味。文章配图、文档插图、汇报图都合适。
   - 安装：`npx skills add cathrynlavery/diagram-design` | 详情页：https://skills.dawsondx.top/skill/diagram-design/ | GitHub：https://github.com/cathrynlavery/diagram-design
 - **Anatomy 解剖插画**（`wheresryan22/anatomy` · ★ 22k · 更新：2026-10-18 · 标签：等轴测图 / SVG 矢量 / 零依赖）
@@ -259,7 +259,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **VoiceStudio 配音**（`debpalash/voicestudio` · ★ 102k · 更新：2026-12-13 · 标签：配音 / 音色克隆 / 本地跑）
   - 简介：全本地的开源配音棚：克隆音色、设计声音、配音、转写、旁白，覆盖 600 多种语言。视频要旁白又不想上传云端时用它。
   - 安装：`npx skills add debpalash/voicestudio` | 详情页：https://skills.dawsondx.top/skill/debpalash-voicestudio/ | GitHub：https://github.com/debpalash/voicestudio
-- **HyperFrames**（`heygen-com/hyperframes` · ★ 80k · 更新：2026-12-15 · 标签：HTML 转视频 / 零积分 / 底层引擎）
+- **HyperFrames**（`heygen-com/hyperframes` · ★ 80k · 更新：2026-12-16 · 标签：HTML 转视频 / 零积分 / 底层引擎）
   - 简介：HeyGen 开源的网页转视频引擎：让 agent 写 HTML 动画，再逐帧渲染成 MP4。修改零积分成本，做长视频片头或搭视频流水线时用它。
   - 安装：`npx skills add heygen-com/hyperframes` | 详情页：https://skills.dawsondx.top/skill/heygen-com-hyperframes/ | GitHub：https://github.com/heygen-com/hyperframes
 - **Watch 看视频**（`bradautomates/claude-video` · ★ 20k · 更新：2026-09-25 · 标签：视频理解 / 关键帧 / 逐字稿）
@@ -511,7 +511,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Lieflat 去 AI 味**（`larashero3-dotcom/lieflat-less-ai-tone` · 作者：Lieflat · ★ 7.9k · 更新：2026-11-11 · 标签：去 AI 味 / 语料研究 / 最小改写）
   - 简介：基于 520 万字语料、100+ 项指标的中文去 AI 味 skill：先出带研究参照、原文例句和改法的检测报告，确认后再做最小改写并复测。专治对举、破折号、空洞比喻这类深层套路，不乱删正常表达。
   - 安装：`npx skills add larashero3-dotcom/lieflat-less-ai-tone` | 详情页：https://skills.dawsondx.top/skill/larashero3-dotcom-lieflat-less-ai-tone/ | GitHub：https://github.com/larashero3-dotcom/lieflat-less-ai-tone
-- **审计 AI 文风**（`conorbronsdon/avoid-ai-writing` · ★ 5.5k · 更新：2026-12-15 · 标签：去 AI 味 / 审计 / 改稿）
+- **审计 AI 文风**（`conorbronsdon/avoid-ai-writing` · ★ 5.5k · 更新：2026-12-16 · 标签：去 AI 味 / 审计 / 改稿）
   - 简介：审一遍稿子，指出「值得注意的是」「与此同时」这类 AI 腔并重写。成稿前跑一遍，比人眼找痕迹快。
   - 安装：`npx skills add conorbronsdon/avoid-ai-writing` | 详情页：https://skills.dawsondx.top/skill/conorbronsdon-avoid-ai-writing/ | GitHub：https://github.com/conorbronsdon/avoid-ai-writing
 - **活人感写作**（`KKKKhazix/human-writing` · 作者：卡兹克 · ★ 4.3k · 更新：2026-11-15 · 标签：活人感 / 改稿 / 开箱即用）
@@ -604,16 +604,16 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Graphify**（`Graphify-Labs/graphify` · ★ 143k · 更新：2026-12-13 · 标签：知识图谱 / 代码理解 / 关系图）
   - 简介：把代码、文档、SQL 结构、配置和 PDF 一起抽成一张可查询的关系图。系统大到一个脑子装不下时，用它先画出结构。
   - 安装：`npx skills add Graphify-Labs/graphify` | 详情页：https://skills.dawsondx.top/skill/graphify-labs-graphify/ | GitHub：https://github.com/Graphify-Labs/graphify
-- **Claude Mem 持久记忆**（`thedotmack/claude-mem` · ★ 104k · 更新：2026-12-15 · 标签：记忆 / 跨会话 / 上下文）
+- **Claude Mem 持久记忆**（`thedotmack/claude-mem` · ★ 104k · 更新：2026-12-16 · 标签：记忆 / 跨会话 / 上下文）
   - 简介：跨会话持久记忆：自动记录并压缩 agent 每次做过什么，下次开新会话能接上。长期项目不用反复交代背景。
   - 安装：`npx skills add thedotmack/claude-mem` | 详情页：https://skills.dawsondx.top/skill/claude-mem/ | GitHub：https://github.com/thedotmack/claude-mem
-- **代码变知识图谱**（`egonex-ai/understand-anything` · ★ 91k · 更新：2026-12-15 · 标签：代码库 / 知识图谱 / 上手）
+- **代码变知识图谱**（`egonex-ai/understand-anything` · ★ 91k · 更新：2026-12-16 · 标签：代码库 / 知识图谱 / 上手）
   - 简介：把一个代码库整理成可点击、可搜索、可提问的交互式知识图谱。新进一个项目、想先搞清楚系统怎么分层时，比通读代码快。
   - 安装：`npx skills add egonex-ai/understand-anything` | 详情页：https://skills.dawsondx.top/skill/egonex-ai-understand-anything/ | GitHub：https://github.com/egonex-ai/understand-anything
 - **Obsidian Skills**（`kepano/obsidian-skills` · ★ 51k · 更新：2026-12-14 · 标签：Obsidian / 笔记 / CLI）
   - 简介：Obsidian 官方出的 agent skill：让 agent 会用 Obsidian CLI、按规范读写你的库。笔记库交给 agent 打理时的正门。
   - 安装：`npx skills add kepano/obsidian-skills` | 详情页：https://skills.dawsondx.top/skill/kepano-obsidian-skills/ | GitHub：https://github.com/kepano/obsidian-skills
-- **OpenMAIC 多智能体课堂**（`thu-maic/openmaic` · ★ 43k · 更新：2026-12-15 · 标签：教育 / 多智能体 / 课堂）
+- **OpenMAIC 多智能体课堂**（`thu-maic/openmaic` · ★ 43k · 更新：2026-12-16 · 标签：教育 / 多智能体 / 课堂）
   - 简介：清华开源的多智能体互动课堂：多个角色分工讲课、答疑、演练。要做沉浸式教学场景或研究教育 agent 时看它。
   - 安装：`npx skills add thu-maic/openmaic` | 详情页：https://skills.dawsondx.top/skill/thu-maic-openmaic/ | GitHub：https://github.com/thu-maic/openmaic
 - **书变 Skill**（`virgiliojr94/book-to-skill` · ★ 37k · 更新：2026-12-09 · 标签：书 / PDF / 知识沉淀）
@@ -712,7 +712,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **最近 30 天**（`mvanhorn/last30days-skill` · ★ 67k · 更新：2026-12-15 · 标签：近 30 天 / 跨平台 / 带出处）
   - 简介：以点赞、投票为权重的 agent 搜索引擎，专扫 Reddit、X、YouTube、HN 最近 30 天的讨论，输出带原始来源的报告。判断一个话题「现在到底什么情况」时用它。
   - 安装：`npx skills add mvanhorn/last30days-skill` | 详情页：https://skills.dawsondx.top/skill/mvanhorn-last30days-skill/ | GitHub：https://github.com/mvanhorn/last30days-skill
-- **OpenCLI**（`jackwener/opencli` · ★ 31k · 更新：2026-12-15 · 标签：网站转 CLI / 登录态 / 内部系统）
+- **OpenCLI**（`jackwener/opencli` · ★ 31k · 更新：2026-12-16 · 标签：网站转 CLI / 登录态 / 内部系统）
   - 简介：把任意网站变成 CLI，还能复用你已登录的浏览器会话。内部系统没有 API、只能点页面时，用它给 agent 开一条路。
   - 安装：`npx skills add jackwener/opencli` | 详情页：https://skills.dawsondx.top/skill/jackwener-opencli/ | GitHub：https://github.com/jackwener/opencli
 - **AIHOT 资讯查询**（`KKKKhazix/khazix-skills / aihot` · 作者：卡兹克 · ★ 24k · 更新：2026-12-09 · 标签：AI日报 / 热点追踪 / 资讯查询）
@@ -721,10 +721,10 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Web Access 联网**（`eze-is/web-access` · ★ 9.3k · 更新：2026-10-14 · 标签：联网 / CDP / 三层通道）
   - 简介：给本机 agent 装完整联网能力：三层通道调度加浏览器 CDP 直连，该用哪个通道它自己判断。内置搜索满足不了时补这一层。
   - 安装：`npx skills add eze-is/web-access` | 详情页：https://skills.dawsondx.top/skill/eze-is-web-access/ | GitHub：https://github.com/eze-is/web-access
-- **AIHOT 热点站**（`KKKKhazix/AIHOT` · 作者：卡兹克 · ★ 9k · 更新：2026-12-15 · 标签：热点聚合 / 日报 / 自建站）
+- **AIHOT 热点站**（`KKKKhazix/AIHOT` · 作者：卡兹克 · ★ 9k · 更新：2026-12-16 · 标签：热点聚合 / 日报 / 自建站）
   - 简介：自己找热点、自己写日报的网站框架。把信源和精选标准换成你的，就变成你所在行业的热点站。
   - 安装：`npx skills add KKKKhazix/AIHOT` | 详情页：https://skills.dawsondx.top/skill/aihot/ | GitHub：https://github.com/KKKKhazix/AIHOT
-- **Follow Builders**（`zarazhangrui/follow-builders` · 作者：Zara Zhang · ★ 7.1k · 更新：2026-12-15 · 标签：信息源 / AI  builders / 摘要）
+- **Follow Builders**（`zarazhangrui/follow-builders` · 作者：Zara Zhang · ★ 7.1k · 更新：2026-12-16 · 标签：信息源 / AI  builders / 摘要）
   - 简介：只盯真正在做东西的人：AI 研究员、创始人、PM、工程师在 X 和播客上说了什么，定期给你摘要。不想被二手解读带节奏时用它。
   - 安装：`npx skills add zarazhangrui/follow-builders` | 详情页：https://skills.dawsondx.top/skill/zarazhangrui-follow-builders/ | GitHub：https://github.com/zarazhangrui/follow-builders
 - **Browser Act**（`browser-act/skills` · ★ 6.3k · 更新：2026-11-04 · 标签：浏览器自动化 / 反爬 / 代理）
@@ -763,13 +763,13 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 
 ### 元技能与工具链（56 个 · https://skills.dawsondx.top/category/meta/）— skill 的 skill：进化、省钱、编排
 
-- **REA 逆向**（`morluto/rea` · ★ 436k · 更新：2026-12-15 · 标签：逆向 / Agent / 方法论）
+- **REA 逆向**（`morluto/rea` · ★ 436k · 更新：2026-12-16 · 标签：逆向 / Agent / 方法论）
   - 简介：用 agent 逆向任何东西：从 App 行为一路挖到原生实现，附带方法论与工具链。分析你有权分析的目标时，它给的是流程而不是零散命令。
   - 安装：`npx skills add morluto/rea` | 详情页：https://skills.dawsondx.top/skill/morluto-rea/ | GitHub：https://github.com/morluto/rea
 - **Superpowers**（`obra/superpowers` · ★ 313k · 更新：2026-12-12 · 标签：框架 / 方法论 / 跨工具）
   - 简介：一套跨工具的 agent skill 框架，还带完整软件开发方法论：从需求到验证的每个环节都有对应 skill。想给整个团队定「agent 怎么干活」时用它。
   - 安装：`npx skills add obra/superpowers` | 详情页：https://skills.dawsondx.top/skill/obra-superpowers/ | GitHub：https://github.com/obra/superpowers
-- **Grill Me 拷问需求**（`mattpocock/skills` · ★ 306k · 更新：2026-12-15 · 标签：提问 / 需求澄清 / 工程实践）
+- **Grill Me 拷问需求**（`mattpocock/skills` · ★ 306k · 更新：2026-12-16 · 标签：提问 / 需求澄清 / 工程实践）
   - 简介：工程师日常 skill 集里的招牌：连环提问把你的模糊想法逼成清晰方案，动手前先被拷问一遍。写代码前用它，返工少很多。
   - 安装：`npx skills add mattpocock/skills` | 详情页：https://skills.dawsondx.top/skill/grill-me/ | GitHub：https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me
 - **Everything Claude Code**（`affaan-m/ecc` · ★ 298k · 更新：2026-12-15 · 标签：Claude Code / 配置 / 性能）
@@ -778,7 +778,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Karpathy 编程准则**（`multica-ai/andrej-karpathy-skills` · ★ 226k · 更新：2026-04-20 · 标签：CLAUDE.md / 编程准则 / 单文件）
   - 简介：一份 CLAUDE.md，把 Karpathy 指出的 LLM 编程坑写成行为准则：少猜、多验证、别过度抽象。装了就少犯低级错。
   - 安装：`npx skills add multica-ai/andrej-karpathy-skills` | 详情页：https://skills.dawsondx.top/skill/karpathy-md/ | GitHub：https://github.com/multica-ai/andrej-karpathy-skills
-- **gstack**（`garrytan/gstack` · ★ 140k · 更新：2026-12-15 · 标签：代码审查 / 配置 / 风险）
+- **gstack**（`garrytan/gstack` · ★ 140k · 更新：2026-12-16 · 标签：代码审查 / 配置 / 风险）
   - 简介：Garry Tan 自己的 Claude Code 配置：23 个有主见的工具，专门挑 bug、边界情况、安全风险和 UX 问题。想过一遍「高级工程师会怎么审」时用它。
   - 安装：`npx skills add garrytan/gstack` | 详情页：https://skills.dawsondx.top/skill/garrytan-gstack/ | GitHub：https://github.com/garrytan/gstack
 - **Caveman 省 Token**（`JuliusBrussee/caveman` · ★ 116k · 更新：2026-12-08 · 标签：省 Token / 成本 / 代理）
@@ -787,7 +787,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Addy Osmani Skills**（`addyosmani/agent-skills` · ★ 114k · 更新：2026-12-03 · 标签：工程实践 / 代码审查 / 性能）
   - 简介：Google 工程师 Addy Osmani 的生产级编码 skill：代码审查、性能、架构决策都写成可执行清单。给 agent 立工程标准时直接引用。
   - 安装：`npx skills add addyosmani/agent-skills` | 详情页：https://skills.dawsondx.top/skill/addyosmani-agent-skills/ | GitHub：https://github.com/addyosmani/agent-skills
-- **Oh My OpenAgent**（`code-yeongyu/oh-my-openagent` · ★ 71k · 更新：2026-12-15 · 标签：配置 / 开箱 / 工作流）
+- **Oh My OpenAgent**（`code-yeongyu/oh-my-openagent` · ★ 71k · 更新：2026-12-16 · 标签：配置 / 开箱 / 工作流）
   - 简介：一个开箱即用的 agent 增强配置，关键词触发一整套工作流，作者在这上面烧了不少钱试错。想直接抄一套成熟配置时看它。
   - 安装：`npx skills add code-yeongyu/oh-my-openagent` | 详情页：https://skills.dawsondx.top/skill/code-yeongyu-oh-my-openagent/ | GitHub：https://github.com/code-yeongyu/oh-my-openagent
 - **别埋答案**（`ayghri/i-have-adhd` · ★ 60k · 更新：2026-12-10 · 标签：输出风格 / 先给答案 / 简洁）
@@ -799,7 +799,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Reverse Skill**（`zhaoxuya520/reverse-skill` · ★ 44k · 更新：2026-11-14 · 标签：逆向 / 渗透 / 安全）
   - 简介：逆向工程、授权渗透测试与安全研究的 skill 集，把常见分析路径固化成流程。做安全评估时少走弯路。
   - 安装：`npx skills add zhaoxuya520/reverse-skill` | 详情页：https://skills.dawsondx.top/skill/zhaoxuya520-reverse-skill/ | GitHub：https://github.com/zhaoxuya520/reverse-skill
-- **skills CLI**（`vercel-labs/skills` · 作者：Vercel · ★ 37k · 更新：2026-12-15 · 标签：CLI / 安装 / 生态）
+- **skills CLI**（`vercel-labs/skills` · 作者：Vercel · ★ 37k · 更新：2026-12-16 · 标签：CLI / 安装 / 生态）
   - 简介：skill 生态的官方命令行：一条 npx skills add 装好，支持 Claude Code、Codex、Cursor 等 75+ 工具。装任何 skill 都从这进。
   - 安装：`npx skills add vercel-labs/skills` | 详情页：https://skills.dawsondx.top/skill/skills-cli/ | GitHub：https://github.com/vercel-labs/skills
 - **Vercel Agent Skills**（`vercel-labs/agent-skills` · 作者：Vercel · ★ 34k · 更新：2026-12-11 · 标签：Vercel / 上线检查 / 官方）
@@ -823,7 +823,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Hermes WebUI**（`nesquena/hermes-webui` · ★ 19k · 更新：2026-12-14 · 标签：WebUI / 移动端 / Hermes）
   - 简介：Hermes Agent 的网页和手机界面，本地跑的 agent 可以随时随地用。想把 agent 从终端搬到手机上时用。
   - 安装：`npx skills add nesquena/hermes-webui` | 详情页：https://skills.dawsondx.top/skill/hermes-webui/ | GitHub：https://github.com/nesquena/hermes-webui
-- **SkillOpt**（`microsoft/skillopt` · 作者：Microsoft · ★ 19k · 更新：2026-12-15 · 标签：skill 优化 / 自动训练 / 研究）
+- **SkillOpt**（`microsoft/skillopt` · 作者：Microsoft · ★ 19k · 更新：2026-12-16 · 标签：skill 优化 / 自动训练 / 研究）
   - 简介：微软研究的文本空间优化器：像训练模型一样自动训练和优化 skill。手上 skill 效果不稳、想系统性调优时看它。
   - 安装：`npx skills add microsoft/skillopt` | 详情页：https://skills.dawsondx.top/skill/microsoft-skillopt/ | GitHub：https://github.com/microsoft/skillopt
 - **飞书 CLI**（`larksuite/cli` · 作者：飞书 · ★ 18k · 更新：2026-12-11 · 标签：飞书 / 官方 CLI / 多维表）
@@ -832,7 +832,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Prompt Master**（`nidhinjs/prompt-master` · ★ 16k · 更新：2026-12-11 · 标签：提示词 / 多工具 / 零配置）
   - 简介：给 12 种 AI 工具写对口提示词的 skill，零配置。同一件事要在 Claude、Cursor、Midjourney 之间换个说法时用它。
   - 安装：`npx skills add nidhinjs/prompt-master` | 详情页：https://skills.dawsondx.top/skill/nidhinjs-prompt-master/ | GitHub：https://github.com/nidhinjs/prompt-master
-- **No Mistakes 提交闸门**（`kunchenguid/no-mistakes` · ★ 9.1k · 更新：2026-12-13 · 标签：Git / 提交校验 / PR）
+- **No Mistakes 提交闸门**（`kunchenguid/no-mistakes` · ★ 9.1k · 更新：2026-12-16 · 标签：Git / 提交校验 / PR）
   - 简介：在本机给 git 远端加一层代理：推上去之前自动开临时工作区跑一轮 AI 校验，过不了就别想合进主干。不想让 agent 把垃圾代码合进来时用它。
   - 安装：`npx skills add kunchenguid/no-mistakes` | 详情页：https://skills.dawsondx.top/skill/kunchenguid-no-mistakes/ | GitHub：https://github.com/kunchenguid/no-mistakes
 - **Agent Scripts**（`steipete/agent-scripts` · ★ 7.5k · 更新：2026-12-12 · 标签：脚本 / 省 Token / 精简）
@@ -850,7 +850,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **三元 Skills**（`sanyuan0704/sanyuan-skills` · ★ 4k · 更新：2026-05-11 · 标签：代码审查 / SOLID / 生产级）
   - 简介：生产级 skill 集，招牌是代码审查：SOLID、安全、性能、错误处理逐项过。接手别人的代码、要一次彻底 review 时用它。
   - 安装：`npx skills add sanyuan0704/sanyuan-skills` | 详情页：https://skills.dawsondx.top/skill/sanyuan0704-sanyuan-skills/ | GitHub：https://github.com/sanyuan0704/sanyuan-skills
-- **AWS Agent Toolkit**（`aws/agent-toolkit-for-aws` · ★ 3.4k · 更新：2026-12-15 · 标签：AWS / MCP / 官方）
+- **AWS Agent Toolkit**（`aws/agent-toolkit-for-aws` · ★ 3.4k · 更新：2026-12-16 · 标签：AWS / MCP / 官方）
   - 简介：AWS 官方支持的 MCP 服务器、skill 与插件集合，让 agent 能真正操作云资源。要在 AWS 上做自动化时从这进。
   - 安装：`npx skills add aws/agent-toolkit-for-aws` | 详情页：https://skills.dawsondx.top/skill/aws-agent-toolkit-for-aws/ | GitHub：https://github.com/aws/agent-toolkit-for-aws
 - **企业微信 CLI**（`wecomteam/wecom-cli` · ★ 3.3k · 更新：2026-12-14 · 标签：企业微信 / CLI / 开放平台）
@@ -940,7 +940,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Awesome Claude Skills**（`composiohq/awesome-claude-skills` · ★ 79k · 更新：2026-07-24 · 标签：目录 / 精选 / 社区）
   - 简介：社区维护的 Claude skill 精选目录，按用途分类还带新手上路说明。想找「有没有人已经做过」时先扫它。
   - 安装：`npx skills add composiohq/awesome-claude-skills` | 详情页：https://skills.dawsondx.top/skill/composiohq-awesome-claude-skills/ | GitHub：https://github.com/composiohq/awesome-claude-skills
-- **Nature Skills 科研库**（`Yuan1z0825/nature-skills` · ★ 54k · 更新：2026-12-13 · 标签：科研写作 / 学术绘图 / 技能合集）
+- **Nature Skills 科研库**（`Yuan1z0825/nature-skills` · ★ 54k · 更新：2026-12-16 · 标签：科研写作 / 学术绘图 / 技能合集）
   - 简介：面向科研的 23 个 skill 合集：Nature 风格论文润色、投稿级科研绘图、审稿模拟、文献检索与引用核验、论文转 PPT/Word/专利。写英文论文或做学术图时按场景挑一个用。
   - 安装：`npx skills add Yuan1z0825/nature-skills` | 详情页：https://skills.dawsondx.top/skill/yuan1z0825-nature-skills/ | GitHub：https://github.com/Yuan1z0825/nature-skills
 - **Claude 官方插件目录**（`anthropics/claude-plugins-official` · 作者：Anthropic · ★ 46k · 更新：2026-12-15 · 标签：官方 / 插件 / 目录）
@@ -955,7 +955,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **Compound Engineering**（`everyinc/compound-engineering-plugin` · ★ 26k · 更新：2026-12-15 · 标签：插件 / 工程流程 / 多工具）
   - 简介：官方复合工程插件，支持 Claude Code、Codex、Cursor：把「调研—计划—实现—复盘」固化成可复用的命令与子 agent。团队协作时统一节奏。
   - 安装：`npx skills add everyinc/compound-engineering-plugin` | 详情页：https://skills.dawsondx.top/skill/everyinc-compound-engineering-plugin/ | GitHub：https://github.com/everyinc/compound-engineering-plugin
-- **Google Agent Skills**（`google/skills` · ★ 23k · 更新：2026-12-15 · 标签：官方 / Google / Workspace）
+- **Google Agent Skills**（`google/skills` · ★ 23k · 更新：2026-12-16 · 标签：官方 / Google / Workspace）
   - 简介：Google 官方出的 agent skill：覆盖 Gemini、Workspace、云服务等产品的正确用法。用 Google 全家桶时配套上，少踩 API 细节。
   - 安装：`npx skills add google/skills` | 详情页：https://skills.dawsondx.top/skill/google-skills/ | GitHub：https://github.com/google/skills
 - **卡兹克 Skills**（`KKKKhazix/khazix-skills` · 作者：卡兹克 · ★ 22k · 更新：2026-12-09 · 标签：中文 / 写作 / 分析）
@@ -1003,7 +1003,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **饼干 Skills**（`binggandata/bggg-skills` · ★ 617 · 更新：2026-11-20 · 标签：Codex / 合集 / 工作流）
   - 简介：BGGG 的 Codex skill 合集，工作流和工具封装逐步往里放，软链到 skills 目录就能用。适合先逛一遍再挑几个。
   - 安装：`npx skills add binggandata/bggg-skills` | 详情页：https://skills.dawsondx.top/skill/binggandata-bggg-skills/ | GitHub：https://github.com/binggandata/bggg-skills
-- **Awesome Skills 验证集**（`karanb192/awesome-claude-skills` · ★ 583 · 更新：2026-12-15 · 标签：目录 / 已验证 / 50+）
+- **Awesome Skills 验证集**（`karanb192/awesome-claude-skills` · ★ 583 · 更新：2026-12-16 · 标签：目录 / 已验证 / 50+）
   - 简介：另一份 skill 目录，特点是标了「验证过能跑」，50 多个都实际装过。挑工具时用来交叉验证。
   - 安装：`npx skills add karanb192/awesome-claude-skills` | 详情页：https://skills.dawsondx.top/skill/karanb192-awesome-claude-skills/ | GitHub：https://github.com/karanb192/awesome-claude-skills
 - **黄叔 Skills**（`Backtthefuture/huangshu` · ★ 277 · 更新：2026-08-03 · 标签：中文 / 合集）
@@ -1030,7 +1030,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 
 ### 商业与职场（21 个 · https://skills.dawsondx.top/category/business/）— 求职、商业诊断、产品管理
 
-- **Career Ops 求职**（`career-ops-hq/career-ops` · ★ 78k · 更新：2026-12-15 · 标签：求职 / 简历 / 筛选）
+- **Career Ops 求职**（`career-ops-hq/career-ops` · ★ 78k · 更新：2026-12-16 · 标签：求职 / 简历 / 筛选）
   - 简介：求职 agent：扫招聘站、按你的 CV 给每个岗位打 1-5 分、筛掉不值得投的，再帮你改简历。海投效率翻倍。
   - 安装：`npx skills add career-ops-hq/career-ops` | 详情页：https://skills.dawsondx.top/skill/career-ops/ | GitHub：https://github.com/career-ops-hq/career-ops
 - **Marketing Skills**（`coreyhaines31/marketingskills` · ★ 59k · 更新：2026-12-14 · 标签：营销 / 增长 / SEO）
@@ -1045,7 +1045,7 @@ AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原�
 - **横纵分析法**（`KKKKhazix/khazix-skills / hv-analysis` · 作者：卡兹克 · ★ 24k · 更新：2026-12-09 · 标签：横纵分析 / 竞品研究 / 研究报告）
   - 简介：联网查证一个产品、公司或技术的发展历程，再横向比较当下竞品，把历史原因和现状交叉写成 PDF 报告与 Markdown 源稿。适合做竞品研究和行业判断。
   - 安装：`npx skills add KKKKhazix/khazix-skills --skill hv-analysis` | 详情页：https://skills.dawsondx.top/skill/khazix-hv-analysis/ | GitHub：https://github.com/KKKKhazix/khazix-skills/tree/main/hv-analysis
-- **AI 伯克希尔**（`xbtlin/ai-berkshire` · ★ 17k · 更新：2026-12-12 · 标签：价值投资 / 大师方法论 / 交叉质询）
+- **AI 伯克希尔**（`xbtlin/ai-berkshire` · ★ 17k · 更新：2026-12-16 · 标签：价值投资 / 大师方法论 / 交叉质询）
   - 简介：价值投资研究框架：巴菲特、芒格、段永平、李录四套方法论加多 Agent 交叉质询。看完一家公司想听反方意见时用它。
   - 安装：`npx skills add xbtlin/ai-berkshire` | 详情页：https://skills.dawsondx.top/skill/xbtlin-ai-berkshire/ | GitHub：https://github.com/xbtlin/ai-berkshire
 - **中国专利 Skill**（`handsomestwei/patent-disclosure-skill` · ★ 13k · 更新：2026-12-13 · 标签：专利 / 交底书 / 审查答复）

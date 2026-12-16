@@ -20,6 +20,6 @@ site/about/
 
 node_modules/
 
-# Skill 指北下载包和在线目录由构建脚本生成
-site/downloads/skill-compass*.zip
-site/api/skill-compass.json
+# dawson-skills-radar下载包和在线目录由构建脚本生成
+site/downloads/dawson-skills-radar*.zip
+site/api/dawson-skills-radar.json

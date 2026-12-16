@@ -1,6 +1,6 @@
-# AGENTS.md — Skill 指北项目协作规范
+# AGENTS.md — dawson-skills-radar 项目协作规范
 
-本仓库是 **Skill 指北（skills.dawsondx.top）** 的源码与数据快照。核心工程铁律：
+本仓库是 **dawson-skills-radar（skills.dawsondx.top）** 的源码与数据快照。核心工程铁律：
 
 - **纯静态、零前端依赖、零构建打包工具**：站点根目录在 `site/`，所有抓取与构建脚本位于 `_tools/`（只用 Node 20+ 内置模块，不要引入 `npm install` 依赖）。
 - **快照提交进仓库**：`data.js`、`demo-images.js`、`skillmd.js`、`search-index.js`、`index.html`（含预渲染首屏与 JSON-LD）全部随仓提交，确保外部服务不可用时站点照常秒开。
@@ -93,7 +93,7 @@ EOF
 4. 定向抓取 `SKILL.md` 或可读 README，校验封面来源、图片文件或独立插画，检查源码与演示图索引；
 5. 重建离线语义索引 `site/assets/js/search-index.js`（含抽屉 Top-5 语义近邻）；
 6. 预渲染 `site/index.html`（首屏 24 张卡 + JSON-LD + noscript）；
-7. 同步详情页、分类页、作者作品集、相关指南、sitemap、llms、两个目录 API、Skill 指北离线包和两份 ZIP。运行预渲染检查、全站严格搜索评测和 Skill 指北测试。
+7. 同步详情页、分类页、作者作品集、相关指南、sitemap、llms、两个目录 API、dawson-skills-radar 离线包和两份 ZIP。运行预渲染检查、全站严格搜索评测和 dawson-skills-radar 测试。
 8. 用 `node _tools/add-skill.mjs verify --ids id1,id2` 独立复核。逐条看名称、仓库、别名、作者和所有意图的结果。名称、至少两条有区分度的真实需求、至少一个别名需进前 3。泛词不强求独占前三。失败要修正决策并重试，不可屏蔽错误。已写入的条目只复核，不重复 commit。
 
 ### Step 4：人工验收和交付
@@ -106,8 +106,8 @@ EOF
 
 ## 其他改动守则
 
-- `skills/skill-compass/` 是对外分发的选型技能，和 `.agents/skills/` 下的仓库维护工具分开。改动目录、指南、索引或技能后运行 `node _tools/build-skill-compass.mjs` 和 `node --test _tools/skill-compass.test.mjs`。提交技能内的离线目录、指南和引擎副本，勿手改生成文件。站点 API 副本与下载 ZIP 在构建时生成。
-- 在 `_tools/guides-config.json` 各指南的 `selections` 维护细分需求、精选顺序和动态匹配条件。新增普通条目沿用收录流水线即可，不需要改客户端或手工加入精选。客户端只接收目录数据，不加载远程脚本。仅在客户端逻辑或说明发生变化时更新 `scripts/catalog.mjs` 中的 `CLIENT_VERSION`。
+- `skills/dawson-skills-radar/` 是对外分发的选型技能，和 `.agents/skills/` 下的仓库维护工具分开。改动目录、指南、索引或技能后运行 `node _tools/build-dawson-skills-radar.mjs` 和 `node --test _tools/dawson-skills-radar.test.mjs`。提交技能内的离线目录、指南和引擎副本，勿手改生成文件。站点 API 副本与下载 ZIP 在构建时生成。
+- 在 `_tools/guides-config.json` 各指南的 `selections` 维护细分需求、精选顺序和动态匹配条件。新增普通条目沿用收录流水线即可，不需要改客户端或手工加入精选。客户端只接收目录数据，不加载远程脚本。网站和两种安装包共用 `scripts/catalog.mjs` 中的 `CLIENT_VERSION`。发布程序版本时只改这里，运行预渲染和打包脚本，提交更新后的首页和 `site/package.json`。普通目录更新不升版本。
 
 - **改了 `site/assets/js/card-template.js` 或 `data.js`**：必须重跑 `node _tools/prerender.mjs`，并用 `node _tools/prerender.mjs --check` 校验。
 - **改了搜索词表或引擎（`search-taxonomy.json` / `search-enrich.json` / `search-engine.js`）**：必须重跑 `node _tools/build-search-index.mjs` 与 `node _tools/eval-search.mjs --strict`。

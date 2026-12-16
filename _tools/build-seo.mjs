@@ -104,7 +104,7 @@ function fmtStars(n) {
 /* ---------- 1. 生成 robots.txt ---------- */
 function buildRobotsTxt() {
   return [
-    '# Skill 指北 (https://skills.dawsondx.top/)',
+    '# dawson-skills-radar (https://skills.dawsondx.top/)',
     '# 欢迎国内外搜索引擎爬虫与 AI 检索爬虫索引本站公开内容',
     '# 面向 AI Agent 与大模型的结构化索引：https://skills.dawsondx.top/llms.txt',
     '',
@@ -211,9 +211,9 @@ function buildSitemapXml({ SKILLS, CATS, AUTHORS, GUIDES }, baseDate) {
 function buildLlmsTxt({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
   const byId = Object.fromEntries(SKILLS.map((s) => [s.id, s]));
   const lines = [
-    '# Skill 指北 (Skill Compass)',
+    '# dawson-skills-radar',
     '',
-    `> Skill 指北（${SITE_URL}）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson（公众号「Dawson聊AI提效」主理人）维护。当前收录 ${SKILLS.length} 张技能卡片，来自 ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个独立仓库、${CATS.length} 个产出物分类、${AUTHORS.length} 位知名创作者与一线官方、${GUIDES.length} 篇横向选型指南，按「你最终要做出什么」分类，附真实效果预览、中文用途说明与一键安装命令。数据快照每日自动更新（最新：${UPS_FETCHED}）。`,
+    `> dawson-skills-radar（${SITE_URL}）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson（公众号「Dawson聊AI提效」主理人）维护。当前收录 ${SKILLS.length} 张技能卡片，来自 ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个独立仓库、${CATS.length} 个产出物分类、${AUTHORS.length} 位知名创作者与一线官方、${GUIDES.length} 篇横向选型指南，按「你最终要做出什么」分类，附真实效果预览、中文用途说明与一键安装命令。数据快照每日自动更新（最新：${UPS_FETCHED}）。`,
     '',
     '## 核心入口',
     '',
@@ -222,7 +222,7 @@ function buildLlmsTxt({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
     `- [关于本站与收录方法论](${SITE_URL}about/)`,
     `- [完整 ${SKILLS.length} 条开源 Skill 纯文本清单 (llms-full.txt)](${SITE_URL}llms-full.txt)`,
     `- [机器可读 JSON 目录 (/api/skills.json)](${SITE_URL}api/skills.json)`,
-    `- [GitHub 开源仓库与投稿入口](https://github.com/dawsondx/skill-compass)`,
+    `- [GitHub 开源仓库与投稿入口](https://github.com/dawsondx/dawson-skills-radar)`,
     '',
     `## ${GUIDES.length} 大高频场景选型指南`,
     ''
@@ -257,7 +257,7 @@ function buildLlmsTxt({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
   }
   lines.push('');
 
-  lines.push('## 如何安装 Skill 指北收录的开源 Skill');
+  lines.push('## 如何安装 dawson-skills-radar 收录的开源 Skill');
   lines.push('');
   lines.push('1. **发给 AI 自动安装（零门槛推荐）**：复制提示词「请帮我安装这个 Skill：https://github.com/<owner>/<repo>」发给 Claude Code / Cursor / Codex / Gemini CLI。');
   lines.push('2. **命令行一键安装**：运行 `npx skills add <owner>/<repo>`（可附加 `-a claude-code` / `-a cursor` / `-a codex` 指定宿主）。');
@@ -271,9 +271,9 @@ function buildLlmsTxt({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
 function buildLlmsFullTxt({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
   const byId = Object.fromEntries(SKILLS.map((s) => [s.id, s]));
   const lines = [
-    '# Skill 指北 (Skill Compass) — 完整开源 Agent Skills 目录',
+    '# dawson-skills-radar — 完整开源 Agent Skills 目录',
     '',
-    `> 站点：${SITE_URL} | 选型指南：${SITE_URL}guides/ | 仓库：https://github.com/dawsondx/skill-compass | 数据快照：${UPS_FETCHED}`,
+    `> 站点：${SITE_URL} | 选型指南：${SITE_URL}guides/ | 仓库：https://github.com/dawsondx/dawson-skills-radar | 数据快照：${UPS_FETCHED}`,
     `> 收录规模：${SKILLS.length} 张技能卡片，来自 ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个独立仓库 · ${CATS.length} 个产出物分类 · ${AUTHORS.length} 位精选创作者与官方 · ${GUIDES.length} 篇场景选型指南`,
     `> 适用宿主：Claude Code、Cursor、Codex、Gemini CLI、OpenClaw 等遵循 Agent Skills 规范的工具`,
     '',
@@ -321,12 +321,12 @@ function buildSkillsJson({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
   const payload = {
     version: 2,
     site: {
-      name: 'Skill 指北',
-      alternateName: 'Skill Compass',
+      name: 'dawson-skills-radar',
+      alternateName: '开源 Agent Skills 精选库',
       url: SITE_URL,
       guidesUrl: `${SITE_URL}guides/`,
       aboutUrl: `${SITE_URL}about/`,
-      repo: 'https://github.com/dawsondx/skill-compass',
+      repo: 'https://github.com/dawsondx/dawson-skills-radar',
       maintainer: 'Dawson',
       description: `收录 ${SKILLS.length} 个开源 Agent Skills，按最终交付物分为 ${CATS.length} 类，提供 ${GUIDES.length} 篇高频场景选型指南、中文用途说明、真实效果预览与一键安装命令。`,
       llmsTxt: `${SITE_URL}llms.txt`,

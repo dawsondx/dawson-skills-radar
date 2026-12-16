@@ -29,7 +29,7 @@ export function skillZip(files) {
   let offset = 0;
   for (const [relative, contents] of Object.entries(files)) {
     if (!/^[\w.-]+(?:\/[\w.-]+)*$/.test(relative) || relative.includes('..')) throw Error(relative);
-    const name = Buffer.from('skill-compass/' + relative);
+    const name = Buffer.from('dawson-skills-radar/' + relative);
     const data = Buffer.from(contents);
     const compressed = zlib.deflateRawSync(data);
     const fields = Buffer.concat([

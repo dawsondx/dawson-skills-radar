@@ -1,5 +1,5 @@
 /* =====================================================================
-   Skill 指北 · 静态子页共用样式（零依赖，复用主站暖纸 / 暗房墨色变量）
+   dawson-skills-radar · 静态子页共用样式（零依赖，复用主站暖纸 / 暗房墨色变量）
    适用于 /guides/ · /category/ · /author/ · /skill/ · /about/
    ===================================================================== */
 :root {
@@ -79,7 +79,7 @@ code, pre { font-family: var(--mono); }
 }
 .sp-top-in {
   max-width: 1080px; margin: 0 auto; padding: 12px 20px;
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
 }
 .sp-brand {
   display: inline-flex; align-items: center; gap: 10px;
@@ -104,6 +104,7 @@ code, pre { font-family: var(--mono); }
 
 /* 主容器 */
 .sp-main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+.sp-main, .sp-foot { overflow-wrap: anywhere; }
 
 /* 面包屑 */
 .sp-crumb {

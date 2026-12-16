@@ -39,7 +39,7 @@ const CONCURRENCY = 8;
 const MAX_LINES = 24;
 const MAX_BYTES = 2 * 1024;
 const README_KEEP = 18;
-const UA = 'Mozilla/5.0 (compatible; skill-compass-skillmd/1.0; +https://skills.dawsondx.top/)';
+const UA = 'Mozilla/5.0 (compatible; dawson-skills-radar-skillmd/1.0; +https://skills.dawsondx.top/)';
 
 function loadSkills() {
   const sb = {};

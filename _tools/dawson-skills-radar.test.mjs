@@ -6,12 +6,12 @@ import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
-import { installedNames, recommend, status } from '../skills/skill-compass/scripts/search.mjs';
-import { CLIENT_VERSION, loadCatalog, updateInfo, validateCatalog } from '../skills/skill-compass/scripts/catalog.mjs';
+import { installedNames, recommend, status } from '../skills/dawson-skills-radar/scripts/search.mjs';
+import { CLIENT_VERSION, loadCatalog, updateInfo, validateCatalog } from '../skills/dawson-skills-radar/scripts/catalog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const src = path.join(root, 'skills/skill-compass');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'compass-qa-'));
+const src = path.join(root, 'skills/dawson-skills-radar');
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'radar-qa-'));
 after(() => fs.rmSync(temp, { recursive: true, force: true }));
 const cliEnv = { ...process.env, LOCALAPPDATA: temp, XDG_CACHE_HOME: temp };
 const offline = { offline: true, request: () => assert.fail('offline must not contact the network') };
@@ -52,8 +52,11 @@ test('no candidates for unrelated tasks or a blank query', () => {
 });
 test('site search code and public catalog stay in sync with the package', () => {
   const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
-  assert.equal(read('site/assets/js/search-engine.js'), read('skills/skill-compass/scripts/search-engine.js'));
-  assert.equal(read('site/api/skill-compass.json'), read('skills/skill-compass/references/catalog.json'));
+  assert.equal(read('site/assets/js/search-engine.js'), read('skills/dawson-skills-radar/scripts/search-engine.js'));
+  assert.equal(JSON.parse(read('site/package.json')).version, CLIENT_VERSION);
+  assert.equal(JSON.parse(read('site/api/dawson-skills-radar.json')).clientVersion, CLIENT_VERSION);
+  assert.ok(read('site/index.html').includes(`<span class="strip-pill">v${CLIENT_VERSION}</span>`));
+  assert.equal(read('site/api/dawson-skills-radar.json'), read('skills/dawson-skills-radar/references/catalog.json'));
   for (const s of catalog.data.skills) {
     if (s.img) assert.ok(fs.existsSync(path.join(root, 'site/assets/img', s.img)));
     if (s.kind !== 'skill') assert.equal(search(s.id)[0].command, undefined, s.id);
@@ -68,7 +71,7 @@ test('host setup and qualification', () => {
   for (const host of ['workbuddy','dsh']) assert.equal(search('frontend-slides',host)[0].command, undefined);
 });
 test('local matching respects host scope, declared names and missing files', t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'skill-compass-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dawson-skills-radar-test-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const folder = path.join(dir, '.agents/skills/renamed');
   fs.mkdirSync(folder, { recursive: true });
@@ -114,7 +117,7 @@ test('all guide aliases resolve, with no duplicate results or opposite conversio
 const newer = data => new Date(Date.parse(data.generatedAt) + 1000).toISOString();
 function feed(data) {
   return async (url, options) => {
-    assert.equal(url, 'https://skills.dawsondx.top/api/skill-compass.json');
+    assert.equal(url, 'https://skills.dawsondx.top/api/dawson-skills-radar.json');
     assert.equal(options.redirect, 'error');
     assert.equal(options.body, undefined);
     return Response.json(data);
@@ -144,11 +147,11 @@ test('real isolated site rebuild adds an uncurated skill to older installed clie
   const copy = path.join(temp, 'website');
   const file = rel => path.join(copy, rel);
   for (const rel of [
-    '_tools/build-search-index.mjs','_tools/build-skill-compass.mjs','_tools/skill-zip.mjs',
+    '_tools/build-search-index.mjs','_tools/build-dawson-skills-radar.mjs','_tools/skill-zip.mjs',
     '_tools/search-enrich.json','_tools/search-taxonomy.json','_tools/guides-config.json',
     'site/assets/js/data.js','site/assets/js/skillmd.js','site/assets/js/skillmd-index.js',
     'site/assets/js/demo-images.js','site/assets/js/pulse.js','site/assets/js/search-engine.js',
-    'skills/skill-compass'
+    'skills/dawson-skills-radar','site/package.json'
   ]) fs.cpSync(path.join(root, rel), file(rel), {recursive:true});
   const item = {id:'example-deck-qa', name:'隔离测试演示工具', cat:'slides', stars:1,
     repo:'example/deck-qa', desc:'用公司模板制作可编辑的演示文件。', tags:['公司模板','演示','汇报']};
@@ -157,10 +160,10 @@ test('real isolated site rebuild adds an uncurated skill to older installed clie
   const terms = JSON.parse(fs.readFileSync(enriched, 'utf8'));
   terms[item.id] = {i:['公司模板','复用PPT模板','幻灯片套版','定制汇报'],a:['deckqa','exampledeck']};
   fs.writeFileSync(enriched, JSON.stringify(terms));
-  for (const step of ['build-search-index','build-skill-compass']) {
+  for (const step of ['build-search-index','build-dawson-skills-radar']) {
     execFileSync(process.execPath,[file('_tools/'+step+'.mjs')], {cwd:copy});
   }
-  const release = JSON.parse(fs.readFileSync(file('site/api/skill-compass.json'),'utf8'));
+  const release = JSON.parse(fs.readFileSync(file('site/api/dawson-skills-radar.json'),'utf8'));
   assert.equal(release.total, catalog.data.total + 1);
   assert.ok(!byQuery(release, '公司模板').picks.includes(item.id));
   const cacheFile = path.join(temp, 'rebuild/catalog.json');
@@ -215,8 +218,8 @@ test('version check compares numeric components and selects the matching ZIP', a
   data.clientVersion = [major, minor + 10, 0].join('.');
   data.generatedAt = newer(data);
   const c = await loadCatalog({request:feed(data),cacheFile:path.join(temp,'version.json')});
-  assert.equal(status(c,'workbuddy').update.download,'https://skills.dawsondx.top/downloads/skill-compass-workbuddy.zip');
-  assert.equal(recommend(c,'公司模板','dsh').update.download,'https://skills.dawsondx.top/downloads/skill-compass.zip');
+  assert.equal(status(c,'workbuddy').update.download,'https://skills.dawsondx.top/downloads/dawson-skills-radar-workbuddy.zip');
+  assert.equal(recommend(c,'公司模板','dsh').update.download,'https://skills.dawsondx.top/downloads/dawson-skills-radar.zip');
   assert.throws(()=>validateCatalog({...data,clientVersion:'malformed'}));
   const cli = args => execFileSync(process.execPath, [path.join(src,'scripts/search.mjs'),...args], {env:cliEnv,encoding:'utf8'});
   assert.equal(cli(['--version']).trim(), CLIENT_VERSION);
@@ -228,7 +231,7 @@ test('version check compares numeric components and selects the matching ZIP', a
 test('both downloads contain exactly the release files and matching client / catalog versions', () => {
   const homepage = fs.readFileSync(path.join(root,'site/index.html'),'utf8');
   for (const buddy of [false, true]) {
-    const file = buddy ? 'skill-compass-workbuddy.zip' : 'skill-compass.zip';
+    const file = buddy ? 'dawson-skills-radar-workbuddy.zip' : 'dawson-skills-radar.zip';
     assert.ok(homepage.includes('downloads/' + file));
     const bytes = fs.readFileSync(path.join(root, 'site/downloads', file));
     const end = bytes.length - 22;
@@ -244,8 +247,8 @@ test('both downloads contain exactly the release files and matching client / cat
       const offset = start + 30 + size;
       const body = inflateRawSync(bytes.subarray(offset,offset + bytes.readUInt32LE(pos + 20)));
       assert.equal(body.length,bytes.readUInt32LE(pos + 24));
-      assert.ok(name.startsWith('skill-compass/'));
-      files.set(name.slice('skill-compass/'.length), body.toString('utf8'));
+      assert.ok(name.startsWith('dawson-skills-radar/'));
+      files.set(name.slice('dawson-skills-radar/'.length), body.toString('utf8'));
       pos += 46 + size;
     }
     assert.equal(pos,end);
@@ -254,9 +257,11 @@ test('both downloads contain exactly the release files and matching client / cat
     assert.deepEqual([...files.keys()].sort(), expected.sort());
     for (const [name, text] of files) {
       const original = fs.readFileSync(path.join(src,name),'utf8').replace(/\r\n/g,'\n');
+      if (name === 'SKILL.md') assert.match(text, /^---\nname: dawson-skills-radar\n/);
       if (buddy && name === 'SKILL.md') {
         assert.ok(text.includes('\nversion: ' + CLIENT_VERSION + '\n'));
-        assert.ok(text.includes('\ndisplay_name: Skill 指北\n'));
+        assert.ok(text.includes('\ndisplay_name: dawson-skills-radar\n'));
+        assert.ok(text.includes('\ndisplay_name_en: dawson-skills-radar\n'));
         assert.equal(text.split('\n---\n')[1], original.split('\n---\n')[1]);
       } else assert.equal(text, original);
     }

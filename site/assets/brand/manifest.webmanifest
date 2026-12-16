@@ -1,7 +1,7 @@
 {
-  "name": "Skill 指北",
-  "short_name": "指北",
-  "description": "129 个开源 Agent Skills 精选库，按产出物分类，带真实效果图。",
+  "name": "dawson-skills-radar",
+  "short_name": "dawson-skills-radar",
+  "description": "开源 Agent Skills 精选库，按产出物分类，带真实效果图。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -46,7 +46,7 @@ async function getHtml() {
   if (FILE_ARG) return fs.readFileSync(path.resolve(FILE_ARG), 'utf8');
   const res = await fetch(SOURCE_URL, {
     headers: {
-      'user-agent': 'Mozilla/5.0 (compatible; skill-compass-pulse/1.0; +https://skills.dawsondx.top/)',
+      'user-agent': 'Mozilla/5.0 (compatible; dawson-skills-radar-pulse/1.0; +https://skills.dawsondx.top/)',
       'accept-language': 'en'
     }
   });

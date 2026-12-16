@@ -1,6 +1,6 @@
 ---
 name: add-skill
-description: 向 Skill 指北新增、批量收录 GitHub 仓库或单独的子技能时使用。负责防重、选图、作者作品归属、语义搜索和站点及选型包同步验收。
+description: 向 dawson-skills-radar 新增、批量收录 GitHub 仓库或单独的子技能时使用。负责防重、选图、作者作品归属、语义搜索和站点及选型包同步验收。
 ---
 
 # 新增 Skill

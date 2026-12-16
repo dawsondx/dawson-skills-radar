@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { CLIENT_VERSION } from '../skills/dawson-skills-radar/scripts/catalog.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HTML_PATH = path.join(ROOT, 'site', 'index.html');
@@ -120,8 +121,8 @@ const siteDesc = `收录 ${nSkills} 个开源 Agent Skills，精选 ${nAuthors} 
 const priorityGuides = GUIDES.filter((g) => g.priority);
 const faqEntries = [
   {
-    q: 'Skill 指北（skills.dawsondx.top）是什么网站？',
-    a: `Skill 指北（${SITE_URL}）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson 维护。目前收录 ${nSkills} 张技能卡片，来自 ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个独立仓库，按「最终交付物」分为 ${CATS.length} 大类，提供真实效果预览、中文人话说明、${GUIDES.length} 篇场景选型对比指南与一键安装命令，数据快照每日自动同步。`
+    q: 'dawson-skills-radar（skills.dawsondx.top）是什么网站？',
+    a: `dawson-skills-radar（${SITE_URL}）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson 维护。目前收录 ${nSkills} 张技能卡片，来自 ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个独立仓库，按「最终交付物」分为 ${CATS.length} 大类，提供真实效果预览、中文人话说明、${GUIDES.length} 篇场景选型对比指南与一键安装命令，数据快照每日自动同步。`
   },
   ...priorityGuides.map((g) => ({
     q: `AI Agent / Claude Code ${g.shortTitle}有哪些好用的开源 Skill 推荐？`,
@@ -135,8 +136,8 @@ const jsonLd = {
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}#website`,
-      name: 'Skill 指北',
-      alternateName: ['Skill Compass', '开源 Agent Skills 精选库'],
+      name: 'dawson-skills-radar',
+      alternateName: ['开源 Agent Skills 精选库'],
       url: SITE_URL,
       inLanguage: 'zh-CN',
       description: siteDesc,
@@ -159,14 +160,14 @@ const jsonLd = {
       sameAs: [
         'https://view.dawsondx.top/',
         'https://github.com/dawsondx',
-        'https://github.com/dawsondx/skill-compass'
+        'https://github.com/dawsondx/dawson-skills-radar'
       ]
     },
     {
       '@type': 'CollectionPage',
       '@id': `${SITE_URL}#webpage`,
       url: SITE_URL,
-      name: `Skill 指北 · ${nSkills} 个开源 Agent Skills 精选库`,
+      name: `dawson-skills-radar · ${nSkills} 个开源 Agent Skills 精选库`,
       description: siteDesc,
       inLanguage: 'zh-CN',
       isPartOf: { '@id': `${SITE_URL}#website` },
@@ -187,7 +188,7 @@ const jsonLd = {
     {
       '@type': 'ItemList',
       '@id': `${SITE_URL}#itemlist`,
-      name: `Skill 指北 · 首屏精选 ${top.length} 个开源 Agent Skills（全站共 ${nSkills} 个）`,
+      name: `dawson-skills-radar · 首屏精选 ${top.length} 个开源 Agent Skills（全站共 ${nSkills} 个）`,
       description: siteDesc,
       numberOfItems: top.length,
       itemListElement: top.map((s, i) => {
@@ -232,7 +233,7 @@ const nosFaqs = faqEntries.map((f) =>
 
 const nosBlock = `${NOS_MARK_A}
 <noscript>
-  <section class="seo-index" aria-label="Skill 指北场景选型与全部目录">
+  <section class="seo-index" aria-label="dawson-skills-radar 场景选型与全部目录">
     <h2>十大高频场景开源 Skill 选型指南</h2>
     <ul>
 ${nosGuides}
@@ -348,16 +349,17 @@ html = setNum(html, 's2', nImgs);
 html = setNum(html, 's3', CATS.length);
 html = setNum(html, 's4', nAuthors);
 html = setNum(html, 'hero-total', nSkills);
-html = html.replace(/(<title>Skill 指北 · )\d+( 个开源 Agent Skills 精选库)/, `$1${nSkills}$2`);
+html = html.replace(/(<title>dawson-skills-radar · )\d+( 个开源 Agent Skills 精选库)/, `$1${nSkills}$2`);
 html = html.replace(/(收录 )\d+( 个开源 Agent Skills，精选 )\d+( 位创作者)/, `$1${nSkills}$2${nAuthors}$3`);
 html = html.replace(/(筛出 )\d+( 个开源 Agent Skills)/, `$1${nSkills}$2`);
 html = html.replace(/(content=")\d+( 个开源 Agent Skills)/g, `$1${nSkills}$2`);
-html = html.replace(/(content="Skill 指北 · )\d+( 个开源 Agent Skills 精选库")/g, `$1${nSkills}$2`);
+html = html.replace(/(content="dawson-skills-radar · )\d+( 个开源 Agent Skills 精选库")/g, `$1${nSkills}$2`);
 html = html.replace(/(id="result-text">共 )\d+( 个)/, `$1${nSkills}$2`);
 html = html.replace(/(id="result-text">展示 <b>)\d+(<\/b> 个（共收录 <b>)\d+(<\/b> 个）)/, `$1${nSkills}$2${nSkills}$3`);
 html = html.replace(/(id="author-label">全部 )\d+( 位作者)/, `$1${nAuthors}$2`);
 html = html.replace(/(，共 )\d+( 个 skill；)/, `$1${nSkills}$2`);
 
+html = html.replace(/<span class="strip-pill">[^<]*<\/span>/, `<span class="strip-pill">v${CLIENT_VERSION}</span>`);
 if (/^\d{4}-\d{2}-\d{2}$/.test(UPS_AT)) {
   const [y, m, d] = UPS_AT.split('-');
   html = html

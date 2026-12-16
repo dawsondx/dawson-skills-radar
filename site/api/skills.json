@@ -1,18 +1,18 @@
 {
   "version": 2,
   "site": {
-    "name": "Skill 指北",
-    "alternateName": "Skill Compass",
+    "name": "dawson-skills-radar",
+    "alternateName": "开源 Agent Skills 精选库",
     "url": "https://skills.dawsondx.top/",
     "guidesUrl": "https://skills.dawsondx.top/guides/",
     "aboutUrl": "https://skills.dawsondx.top/about/",
-    "repo": "https://github.com/dawsondx/skill-compass",
+    "repo": "https://github.com/dawsondx/dawson-skills-radar",
     "maintainer": "Dawson",
     "description": "收录 337 个开源 Agent Skills，按最终交付物分为 11 类，提供 10 篇高频场景选型指南、中文用途说明、真实效果预览与一键安装命令。",
     "llmsTxt": "https://skills.dawsondx.top/llms.txt",
     "llmsFullTxt": "https://skills.dawsondx.top/llms-full.txt"
   },
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "total": 337,
   "guides": [
     {
@@ -345,7 +345,7 @@
       "repoCount": 4,
       "skillCount": 4,
       "totalStars": 44317,
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-16",
       "url": "https://skills.dawsondx.top/author/zarazhangrui/"
     },
     {
@@ -371,7 +371,7 @@
       "repoCount": 3,
       "skillCount": 3,
       "totalStars": 34204,
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-16",
       "url": "https://skills.dawsondx.top/author/jimliu/"
     },
     {
@@ -397,7 +397,7 @@
       "repoCount": 3,
       "skillCount": 3,
       "totalStars": 112054,
-      "lastUpdated": "2026-12-13",
+      "lastUpdated": "2026-12-16",
       "url": "https://skills.dawsondx.top/author/nexu-io/"
     },
     {
@@ -462,7 +462,7 @@
       "repoCount": 3,
       "skillCount": 3,
       "totalStars": 217393,
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-16",
       "url": "https://skills.dawsondx.top/author/microsoft/"
     },
     {
@@ -475,7 +475,7 @@
       "repoCount": 3,
       "skillCount": 3,
       "totalStars": 115498,
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-16",
       "url": "https://skills.dawsondx.top/author/vercel-labs/"
     },
     {
@@ -513,7 +513,7 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 142226,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v2.15.0",
       "tags": [
         "UI 设计",
@@ -572,8 +572,8 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 93654,
-      "updatedAt": "2026-12-15",
-      "version": "4.13.18",
+      "updatedAt": "2026-12-16",
+      "version": "v1.5.5",
       "tags": [
         "设计评审",
         "交互细节",
@@ -673,8 +673,8 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 70515,
-      "updatedAt": "2026-12-15",
-      "version": "v7.1.0",
+      "updatedAt": "2026-12-16",
+      "version": "v7.2.0",
       "tags": [
         "原生 PPTX",
         "模板复用",
@@ -912,7 +912,7 @@
       "category": "diagram",
       "categoryName": "图表与可视化",
       "stars": 62614,
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-16",
       "tags": [
         "SVG 图表",
         "编辑风",
@@ -1529,7 +1529,7 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 104124,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v17.11.0",
       "tags": [
         "记忆",
@@ -1790,7 +1790,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 306018,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v1.3.2",
       "tags": [
         "提问",
@@ -1873,7 +1873,7 @@
       "author": "Vercel",
       "authorUrl": "https://skills.dawsondx.top/author/vercel-labs/",
       "stars": 37077,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v1.11.0",
       "tags": [
         "CLI",
@@ -2377,8 +2377,8 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 78482,
-      "updatedAt": "2026-12-15",
-      "version": "v0.19.0",
+      "updatedAt": "2026-12-16",
+      "version": "v0.20.0",
       "tags": [
         "求职",
         "简历",
@@ -2949,8 +2949,8 @@
       "author": "宝玉",
       "authorUrl": "https://skills.dawsondx.top/author/jimliu/",
       "stars": 5523,
-      "updatedAt": "2026-12-15",
-      "version": "v0.28.4",
+      "updatedAt": "2026-12-16",
+      "version": "v0.28.6",
       "tags": [
         "UI 稿",
         "交互原型",
@@ -3012,7 +3012,7 @@
       "author": "卡兹克",
       "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
       "stars": 8956,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "tags": [
         "热点聚合",
         "日报",
@@ -3228,7 +3228,7 @@
       "author": "Nexu",
       "authorUrl": "https://skills.dawsondx.top/author/nexu-io/",
       "stars": 106199,
-      "updatedAt": "2026-12-13",
+      "updatedAt": "2026-12-16",
       "version": "0.27.4",
       "tags": [
         "设计工作台",
@@ -3387,7 +3387,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 9146,
-      "updatedAt": "2026-12-13",
+      "updatedAt": "2026-12-16",
       "version": "v1.111.0",
       "tags": [
         "Git",
@@ -3767,7 +3767,7 @@
       "category": "video",
       "categoryName": "视频与动效",
       "stars": 79776,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v0.10.46",
       "tags": [
         "HTML 转视频",
@@ -4580,7 +4580,7 @@
       "category": "writing",
       "categoryName": "写作与内容",
       "stars": 5452,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v3.42.0",
       "tags": [
         "去 AI 味",
@@ -5055,7 +5055,7 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 91022,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v2.10.1",
       "tags": [
         "代码库",
@@ -5095,7 +5095,7 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 42776,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "0.1.1",
       "tags": [
         "教育",
@@ -5367,7 +5367,7 @@
       "category": "intel",
       "categoryName": "情报与信息源",
       "stars": 30927,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v2.1.0",
       "tags": [
         "网站转 CLI",
@@ -5408,7 +5408,7 @@
       "author": "Zara Zhang",
       "authorUrl": "https://skills.dawsondx.top/author/zarazhangrui/",
       "stars": 7079,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "tags": [
         "信息源",
         "AI  builders",
@@ -5506,7 +5506,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 435755,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "tags": [
         "逆向",
         "Agent",
@@ -5525,8 +5525,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 140220,
-      "updatedAt": "2026-12-15",
-      "version": "v1.111.7.0",
+      "updatedAt": "2026-12-16",
+      "version": "v1.112.0.0",
       "tags": [
         "代码审查",
         "配置",
@@ -5567,7 +5567,7 @@
       "author": "Microsoft",
       "authorUrl": "https://skills.dawsondx.top/author/microsoft/",
       "stars": 18917,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "version": "v0.2.0",
       "tags": [
         "skill 优化",
@@ -5908,7 +5908,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 3416,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "tags": [
         "AWS",
         "MCP",
@@ -6046,8 +6046,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 70738,
-      "updatedAt": "2026-12-15",
-      "version": "v5.1.129",
+      "updatedAt": "2026-12-16",
+      "version": "v5.1.134",
       "tags": [
         "配置",
         "开箱",
@@ -6086,7 +6086,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 22553,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "tags": [
         "官方",
         "Google",
@@ -6124,7 +6124,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 583,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "tags": [
         "目录",
         "已验证",
@@ -6301,7 +6301,7 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 17031,
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-16",
       "version": "v1.0.0",
       "tags": [
         "价值投资",
@@ -6892,7 +6892,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 54002,
-      "updatedAt": "2026-12-13",
+      "updatedAt": "2026-12-16",
       "tags": [
         "科研写作",
         "学术绘图",

@@ -74,10 +74,10 @@ jobs:
       - name: 刷新本周安装热度风向标
         continue-on-error: true
         run: node _tools/fetch-pulse.mjs || echo '⚠ 风向标抓取失败，沿用上次快照'
-      - name: 生成 Skill 指北目录和两种下载包，验证选型
+      - name: 生成 dawson-skills-radar 目录和两种下载包，验证选型
         run: |
-          node _tools/build-skill-compass.mjs
-          node --test _tools/skill-compass.test.mjs
+          node _tools/build-dawson-skills-radar.mjs
+          node --test _tools/dawson-skills-radar.test.mjs
       - name: 核对全站产物，并逐条验收本次新增的 Skill
         env:
           BASE_SHA: ${{ github.event.before }}

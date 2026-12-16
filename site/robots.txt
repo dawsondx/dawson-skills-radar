@@ -1,4 +1,4 @@
-# Skill 指北 (https://skills.dawsondx.top/)
+# dawson-skills-radar (https://skills.dawsondx.top/)
 # 欢迎国内外搜索引擎爬虫与 AI 检索爬虫索引本站公开内容
 # 面向 AI Agent 与大模型的结构化索引：https://skills.dawsondx.top/llms.txt
 

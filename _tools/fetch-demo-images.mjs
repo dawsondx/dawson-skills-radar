@@ -40,7 +40,7 @@ const ONLY = (val('--ids', '') || '').split(',').filter(Boolean);
 const MIN_BYTES = 12 * 1024;
 const MAX_BYTES = 8 * 1024 * 1024;
 const CONCURRENCY = 8;
-const UA = 'Mozilla/5.0 (compatible; skill-compass-demo-fetch/1.0; +https://skills.dawsondx.top/)';
+const UA = 'Mozilla/5.0 (compatible; dawson-skills-radar-demo-fetch/1.0; +https://skills.dawsondx.top/)';
 
 function loadSkills() {
   const sb = {};

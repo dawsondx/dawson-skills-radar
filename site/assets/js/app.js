@@ -49,7 +49,7 @@
   });
 
   /* ---------- 「新」角标：跟上次访问时的快照比 ---------- */
-  var SNAP_KEY = 'skill-compass-snap-v1';
+  var SNAP_KEY = 'dawson-skills-radar-snap-v1';
   var prevSnap = null;
   try { prevSnap = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); } catch (e) { prevSnap = null; }
   var prevIds = {};
@@ -120,7 +120,7 @@
   var $favN = document.getElementById('fav-n');
 
   /* ---------- 收藏夹：只存在这台机器上，没有账号、不上传 ---------- */
-  var FAV_KEY = 'skill-compass-favs-v1';
+  var FAV_KEY = 'dawson-skills-radar-favs-v1';
   var favs = [];
   try {
     var savedFavs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
@@ -185,7 +185,7 @@
   }
 
   /* ---------- 日夜纸墨主题（按钮 / D 键 / 系统偏好） ---------- */
-  var THEME_KEY = 'skill-compass-theme';
+  var THEME_KEY = 'dawson-skills-radar-theme';
   var $themeBtn = document.getElementById('theme-btn');
   var $metaTheme = document.querySelector('meta[name="theme-color"]');
   function currentTheme() {
@@ -205,8 +205,8 @@
   if ($themeBtn) $themeBtn.addEventListener('click', toggleTheme);
 
   /* ---------- 快速安装器：三模式切换（发给 AI 装 / GitHub 链接 / 命令行 npx）+ 记住偏好 ---------- */
-  var INSTALL_MODE_KEY = 'skill-compass-install-mode-v1';
-  var INSTALL_HOST_KEY = 'skill-compass-install-host-v1';
+  var INSTALL_MODE_KEY = 'dawson-skills-radar-install-mode-v1';
+  var INSTALL_HOST_KEY = 'dawson-skills-radar-install-host-v1';
   var HOSTS = {
     npx: '',
     claude: ' -a claude-code',
@@ -360,7 +360,7 @@
   }
 
   /* ---------- 提交 Skill ---------- */
-  var ISSUE_BASE = 'https://github.com/dawsondx/skill-compass/issues/new';
+  var ISSUE_BASE = 'https://github.com/dawsondx/dawson-skills-radar/issues/new';
   var SUBMIT_TPL = [
     '## 想推荐的 skill',
     '- 仓库地址：',
@@ -405,59 +405,59 @@
     }
   }
 
-  /* ---------- 安装 Skill 指北本身，和卡片安装偏好分开 ---------- */
-  var $compass = document.getElementById('compass-install');
-  var $compassEntry = document.getElementById('compass-entry');
-  if ($compass && $compassEntry) {
+  /* ---------- 安装 dawson-skills-radar 本身，和卡片安装偏好分开 ---------- */
+  var $radar = document.getElementById('radar-install');
+  var $radarEntry = document.getElementById('radar-entry');
+  if ($radar && $radarEntry) {
     var paths = { codex: '.agents/skills/', dsh: '.dsh/skills/', claude: '.claude/skills/' };
-    var $download = document.getElementById('compass-download');
-    var $feedback = document.getElementById('compass-feedback');
-    var $manual = document.getElementById('compass-manual');
-    var $compassCopy = document.getElementById('compass-copy');
+    var $download = document.getElementById('radar-download');
+    var $feedback = document.getElementById('radar-feedback');
+    var $manual = document.getElementById('radar-manual');
+    var $radarCopy = document.getElementById('radar-copy');
     var promptText = '';
     function showInstallSteps() {
-      var host = $compass.querySelector('input:checked').value;
+      var host = $radar.querySelector('input:checked').value;
       var wb = host === 'workbuddy';
-      var file = wb ? 'skill-compass-workbuddy.zip' : 'skill-compass.zip';
+      var file = wb ? 'dawson-skills-radar-workbuddy.zip' : 'dawson-skills-radar.zip';
       var steps = wb
         ? '在 WorkBuddy 打开「技能 → 添加技能 → 上传技能」，选择下载的 ZIP，无需解压。'
-        : '把通用 ZIP 解压到当前项目的 ' + paths[host] + ' 目录，保留 skill-compass 文件夹。然后打开新对话。';
+        : '把通用 ZIP 解压到当前项目的 ' + paths[host] + ' 目录，保留 dawson-skills-radar 文件夹。然后打开新对话。';
       var url = 'https://skills.dawsondx.top/downloads/' + file;
-      promptText = wb ? '安装 Skill 指北（WorkBuddy 版）\n' + url + '\n' + steps :
-        '请帮我在当前项目安装 Skill 指北。请从 ' + url + ' 下载通用包，检查包内文件后，将 skill-compass 文件夹放入 ' +
+      promptText = wb ? '安装 dawson-skills-radar（WorkBuddy 版）\n' + url + '\n' + steps :
+        '请帮我在当前项目安装 dawson-skills-radar。请从 ' + url + ' 下载通用包，检查包内文件后，将 dawson-skills-radar 文件夹放入 ' +
         paths[host] + '。如果存在同名技能，请先告诉我，避免覆盖。安装完成后请检查能否识别。';
-      document.getElementById('compass-steps').textContent = steps;
+      document.getElementById('radar-steps').textContent = steps;
       $download.href = 'downloads/' + file;
       $download.querySelector('span').textContent = wb ? '下载 WorkBuddy 版 ZIP' : '下载通用版 ZIP';
-      $compassCopy.textContent = wb ? '复制安装步骤' : '复制安装指令';
+      $radarCopy.textContent = wb ? '复制安装步骤' : '复制安装指令';
       $feedback.textContent = '';
       $manual.hidden = true;
     }
-    function openCompass() {
-      if (!$compass.open) {
+    function openRadar() {
+      if (!$radar.open) {
         showInstallSteps();
-        $compass.showModal();
-        $compass.querySelector('input:checked').focus();
+        $radar.showModal();
+        $radar.querySelector('input:checked').focus();
       }
     }
-    $compassEntry.addEventListener('click', function (e) {
+    $radarEntry.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      openCompass();
+      openRadar();
     });
-    $compass.addEventListener('change', showInstallSteps);
-    $compass.addEventListener('click', function (e) { if (e.target === $compass) $compass.close(); });
-    $compass.addEventListener('close', function () {
+    $radar.addEventListener('change', showInstallSteps);
+    $radar.addEventListener('click', function (e) { if (e.target === $radar) $radar.close(); });
+    $radar.addEventListener('close', function () {
       if (location.hash === '#install') history.replaceState(null, '', location.pathname + location.search);
-      $compassEntry.focus({ preventScroll: true });
+      $radarEntry.focus({ preventScroll: true });
     });
-    $compassCopy.addEventListener('click', async function () {
+    $radarCopy.addEventListener('click', async function () {
       var current = promptText;
       try {
         await navigator.clipboard.writeText(current);
         if (current !== promptText) return;
         $manual.hidden = true;
-        $feedback.textContent = $compass.querySelector('input:checked').value === 'workbuddy' ? '安装步骤已复制' : '指令已复制，粘贴到 AI 对话即可。';
+        $feedback.textContent = $radar.querySelector('input:checked').value === 'workbuddy' ? '安装步骤已复制' : '指令已复制，粘贴到 AI 对话即可。';
       } catch (err) {
         if (current !== promptText) return;
         $manual.value = current;
@@ -466,9 +466,9 @@
         $feedback.textContent = '浏览器未允许复制，请手动复制上方内容。';
       }
     });
-    if (location.hash === '#install') openCompass();
+    if (location.hash === '#install') openRadar();
     window.addEventListener('hashchange', function () {
-      if (location.hash === '#install') openCompass();
+      if (location.hash === '#install') openRadar();
     });
   }
 
@@ -1749,7 +1749,7 @@
   document.getElementById('d-share').addEventListener('click', function () { shareDrawer(this); });
   $overlay.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) {
-    if ($compass && $compass.open) return;
+    if ($radar && $radar.open) return;
     // 抽屉打开时把 Tab 关在里面，别跑到背后的页面上去
     if (e.key === 'Tab' && $drawer.classList.contains('on')) {
       var canFocus = Array.prototype.filter.call(

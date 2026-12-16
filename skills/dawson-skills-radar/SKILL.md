@@ -1,9 +1,9 @@
 ---
-name: skill-compass
-description: Skill 指北。用户想找、比较、挑选开源 Skill，查看 Skill 指北更新，核对已有技能，或需要候选的安装指引时使用。支持按中文任务、作者、仓库和技能名检索。用户只要求制作交付物时，不主动转成找技能任务。
+name: dawson-skills-radar
+description: dawson-skills-radar。用户想找、比较、挑选开源 Skill，查看 dawson-skills-radar 更新，核对已有技能，或需要候选的安装指引时使用。支持按中文任务、作者、仓库和技能名检索。用户只要求制作交付物时，不主动转成找技能任务。
 ---
 
-# Skill 指北
+# dawson-skills-radar
 
 先弄清最终交付物与硬约束。只在答案会改变首选时追问，例如要交付可编辑 PPTX，还是发一个网页链接。已有技能能满足就优先复用。
 

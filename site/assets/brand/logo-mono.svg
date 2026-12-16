@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 76" width="252" height="76" role="img" aria-label="Skill 指北 单色版">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 76" width="385" height="76" role="img" aria-label="dawson-skills-radar 单色版">
   <g transform="translate(0,6)">
     <rect width="64" height="64" rx="15" fill="#17130E"/>
     <path d="M32 11 41 32 23 32Z" fill="#FFFFFF"/>
     <path d="M32 53 41 32 23 32Z" fill="#FFFFFF" opacity=".38"/>
     <circle cx="32" cy="32" r="2.6" fill="#17130E"/>
   </g>
-  <text x="94" y="46" font-family="'Songti SC','Noto Serif SC','Source Han Serif SC',SimSun,Georgia,serif" font-size="33" font-weight="700" fill="#17130E">Skill<tspan dx="9">指北</tspan></text>
-  <text x="95" y="62" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,sans-serif" font-size="9.5" letter-spacing="2.1" fill="#17130E">AGENT SKILLS LIBRARY</text>
+  <text x="82" y="42" font-family="'Songti SC','Noto Serif SC','Source Han Serif SC',SimSun,Georgia,serif" font-size="30" font-weight="700" fill="#17130E">dawson-skills-radar</text>
+  <text x="83" y="60" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,sans-serif" font-size="9.5" letter-spacing="2.1" fill="#17130E">AGENT SKILLS LIBRARY</text>
 </svg>

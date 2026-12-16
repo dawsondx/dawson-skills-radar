@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-export const CLIENT_VERSION = '0.2.0';
+export const CLIENT_VERSION = '2.0.0';
 export const SITE = 'https://skills.dawsondx.top';
 const bundled = new URL('../references/catalog.json', import.meta.url);
 const maxBytes = 5 * 1024 * 1024;
@@ -12,7 +12,7 @@ const text = x => typeof x === 'string' && !!x.trim();
 const id = x => text(x) && /^[a-z0-9_][\w.-]*$/i.test(x) && !Object.hasOwn(Object.prototype, x);
 const words = a => Array.isArray(a) && a.length > 0 && a.every(text);
 const check = (ok, field) => {
-  if (!ok) throw Error('无效的 Skill 指北目录 · ' + field);
+  if (!ok) throw Error('无效的 dawson-skills-radar 目录 · ' + field);
 };
 
 // The feed contains data, never executable code. Validate before use and before replacing a good cache.
@@ -70,14 +70,14 @@ export function updateInfo(latest, host) {
   const available = latest.split('.').map(Number);
   const diff = available.findIndex((value, i) => value !== installed[i]);
   if (diff < 0 || available[diff] < installed[diff]) return undefined;
-  const zip = host === 'workbuddy' ? 'skill-compass-workbuddy.zip' : 'skill-compass.zip';
+  const zip = host === 'workbuddy' ? 'dawson-skills-radar-workbuddy.zip' : 'dawson-skills-radar.zip';
   return { installed: CLIENT_VERSION, latest, download: SITE + '/downloads/' + zip };
 }
 
 function cachePath() {
   const base = process.platform === 'win32' ? process.env.LOCALAPPDATA : process.env.XDG_CACHE_HOME;
   return path.join(base && path.isAbsolute(base) ? base : path.join(os.homedir(), '.cache'),
-    'skill-compass', 'catalog-v1.json');
+    'dawson-skills-radar', 'catalog-v1.json');
 }
 
 function readFile(file) {
@@ -100,7 +100,7 @@ function saveCache(file, data) {
 }
 
 async function fetchCatalog(request) {
-  const response = await request(SITE + '/api/skill-compass.json', {
+  const response = await request(SITE + '/api/dawson-skills-radar.json', {
     signal: AbortSignal.timeout(4000), redirect: 'error', cache: 'no-cache'
   });
   if (!response.ok || !response.body) throw Error('HTTP ' + response.status);

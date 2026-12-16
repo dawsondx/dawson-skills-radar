@@ -8,8 +8,8 @@ import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { isImageSource } from './cover-review.mjs';
 import { ownerOf, readmeStats, skillKey, validateCard, validateArt } from './skill-rules.mjs';
-import { recommend } from '../skills/skill-compass/scripts/search.mjs';
-import { loadCatalog } from '../skills/skill-compass/scripts/catalog.mjs';
+import { recommend } from '../skills/dawson-skills-radar/scripts/search.mjs';
+import { loadCatalog } from '../skills/dawson-skills-radar/scripts/catalog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n');
@@ -34,7 +34,7 @@ if (values.base !== undefined) {
 }
 for (const id of required) if (!list.some(s => s.id === id)) throw Error('无效的 --ids 条目 ' + JSON.stringify(id));
 const api = json('site/api/skills.json');
-const online = read('site/api/skill-compass.json');
+const online = read('site/api/dawson-skills-radar.json');
 const catalog = await loadCatalog({ offline: true, cacheFile: path.join(root, '_data/unused-verification-cache') });
 const seed = json('site/server/seed.json').data;
 const enriched = json('_tools/search-enrich.json');
@@ -49,8 +49,8 @@ expect(new Set(list.map(s => s.id)).size === count && new Set(list.map(skillKey)
 expect(authors.size === AUTHORS.length && api.authors.length === AUTHORS.length, '作者重复或作品集数量不符');
 expect(read('README.md').includes(readmeStats(w)), 'README 计数未同步');
 expect(api.total === count && api.skills.length === count && catalog.data.total === count, '目录总数不一致');
-expect(online === read('skills/skill-compass/references/catalog.json') && same(catalog.data, JSON.parse(online)), '在线与离线选型目录不同');
-expect(same(catalog.data.searchIndex.docs, w.SEARCH_INDEX.docs), 'Skill 指北搜索索引未同步');
+expect(online === read('skills/dawson-skills-radar/references/catalog.json') && same(catalog.data, JSON.parse(online)), '在线与离线选型目录不同');
+expect(same(catalog.data.searchIndex.docs, w.SEARCH_INDEX.docs), 'dawson-skills-radar 搜索索引未同步');
 expect(Object.keys(w.SEARCH_INDEX.docs).length === count, '搜索文档数量不符');
 
 for (const s of list) {
