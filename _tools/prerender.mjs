@@ -121,7 +121,7 @@ const priorityGuides = GUIDES.filter((g) => g.priority);
 const faqEntries = [
   {
     q: 'Skill 指北（skills.dawsondx.top）是什么网站？',
-    a: `Skill 指北（${SITE_URL}）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson 维护。目前收录 ${nSkills} 个高质量开源 Skill 仓库，按「最终交付物」分为 ${CATS.length} 大类，提供真实效果预览、中文人话说明、${GUIDES.length} 篇场景选型对比指南与一键安装命令，数据快照每日自动同步。`
+    a: `Skill 指北（${SITE_URL}）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson 维护。目前收录 ${nSkills} 张技能卡片，来自 ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个独立仓库，按「最终交付物」分为 ${CATS.length} 大类，提供真实效果预览、中文人话说明、${GUIDES.length} 篇场景选型对比指南与一键安装命令，数据快照每日自动同步。`
   },
   ...priorityGuides.map((g) => ({
     q: `AI Agent / Claude Code ${g.shortTitle}有哪些好用的开源 Skill 推荐？`,

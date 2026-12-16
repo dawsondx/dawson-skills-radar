@@ -339,7 +339,7 @@
       // 右栏空间有限：收起时只留一行短口径，展开后才给完整说明
       $pulseFoot.innerHTML = pulseOpen
         ? '口径：<a href="https://www.skills.sh/" target="_blank" rel="noopener"><b>skills.sh</b></a> 公开安装量（<code>npx skills add</code> 的匿名遥测）· ' +
-          '按最近 7 天安装量排序，折线为近 8 周 · 站内 ' + SKILLS.length + ' 个仓库里 ' +
+          '按最近 7 天安装量排序，折线为近 8 周 · 站内 ' + SKILLS.length + ' 张卡片里 ' +
           PULSE.total + ' 个查得到安装量，只排这些 · 更新于 ' + PULSE.at
         : '口径：<a href="https://www.skills.sh/" target="_blank" rel="noopener"><b>skills.sh</b></a> 公开周安装量 · 更新于 ' + PULSE.at;
     }
@@ -403,6 +403,73 @@
         else done();
       });
     }
+  }
+
+  /* ---------- 安装 Skill 指北本身，和卡片安装偏好分开 ---------- */
+  var $compass = document.getElementById('compass-install');
+  var $compassEntry = document.getElementById('compass-entry');
+  if ($compass && $compassEntry) {
+    var paths = { codex: '.agents/skills/', dsh: '.dsh/skills/', claude: '.claude/skills/' };
+    var $download = document.getElementById('compass-download');
+    var $feedback = document.getElementById('compass-feedback');
+    var $manual = document.getElementById('compass-manual');
+    var $compassCopy = document.getElementById('compass-copy');
+    var promptText = '';
+    function showInstallSteps() {
+      var host = $compass.querySelector('input:checked').value;
+      var wb = host === 'workbuddy';
+      var file = wb ? 'skill-compass-workbuddy.zip' : 'skill-compass.zip';
+      var steps = wb
+        ? '在 WorkBuddy 打开「技能 → 添加技能 → 上传技能」，选择下载的 ZIP，无需解压。'
+        : '把通用 ZIP 解压到当前项目的 ' + paths[host] + ' 目录，保留 skill-compass 文件夹。然后打开新对话。';
+      var url = 'https://skills.dawsondx.top/downloads/' + file;
+      promptText = wb ? '安装 Skill 指北（WorkBuddy 版）\n' + url + '\n' + steps :
+        '请帮我在当前项目安装 Skill 指北。请从 ' + url + ' 下载通用包，检查包内文件后，将 skill-compass 文件夹放入 ' +
+        paths[host] + '。如果存在同名技能，请先告诉我，避免覆盖。安装完成后请检查能否识别。';
+      document.getElementById('compass-steps').textContent = steps;
+      $download.href = 'downloads/' + file;
+      $download.querySelector('span').textContent = wb ? '下载 WorkBuddy 版 ZIP' : '下载通用版 ZIP';
+      $compassCopy.textContent = wb ? '复制安装步骤' : '复制安装指令';
+      $feedback.textContent = '';
+      $manual.hidden = true;
+    }
+    function openCompass() {
+      if (!$compass.open) {
+        showInstallSteps();
+        $compass.showModal();
+        $compass.querySelector('input:checked').focus();
+      }
+    }
+    $compassEntry.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openCompass();
+    });
+    $compass.addEventListener('change', showInstallSteps);
+    $compass.addEventListener('click', function (e) { if (e.target === $compass) $compass.close(); });
+    $compass.addEventListener('close', function () {
+      if (location.hash === '#install') history.replaceState(null, '', location.pathname + location.search);
+      $compassEntry.focus({ preventScroll: true });
+    });
+    $compassCopy.addEventListener('click', async function () {
+      var current = promptText;
+      try {
+        await navigator.clipboard.writeText(current);
+        if (current !== promptText) return;
+        $manual.hidden = true;
+        $feedback.textContent = $compass.querySelector('input:checked').value === 'workbuddy' ? '安装步骤已复制' : '指令已复制，粘贴到 AI 对话即可。';
+      } catch (err) {
+        if (current !== promptText) return;
+        $manual.value = current;
+        $manual.hidden = false;
+        $manual.select();
+        $feedback.textContent = '浏览器未允许复制，请手动复制上方内容。';
+      }
+    });
+    if (location.hash === '#install') openCompass();
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#install') openCompass();
+    });
   }
 
   /* ---------- 工具 ---------- */
@@ -547,26 +614,10 @@
   function countByAuthor(owner) {
     return SKILLS.filter(function (s) { return s.owner.toLowerCase() === owner.toLowerCase(); }).length;
   }
-  function reposByAuthor(owner) {
-    var seen = {};
-    SKILLS.forEach(function (s) {
-      if (s.owner.toLowerCase() !== owner.toLowerCase()) return;
-      seen[s.repo] = 1;
-    });
-    return Object.keys(seen).length;
-  }
-  function skillsByAuthor(owner) {
-    var n = 0;
-    SKILLS.forEach(function (s) {
-      if (s.owner.toLowerCase() !== owner.toLowerCase()) return;
-      if (s.from) return;                       // 子条目已算进合集的 subs，别重复
-      n += (s.subs && s.subs.length) || 1;
-    });
-    return n;
-  }
   // 只有 skill 数比仓库数多（说明有合集被展开过）时才值得显示第二口径
   function authorMeta(owner, compact) {
-    var r = reposByAuthor(owner), k = skillsByAuthor(owner);
+    var stats = CT.authorStats(SKILLS.filter(function (s) { return s.owner.toLowerCase() === owner.toLowerCase(); }));
+    var r = stats.repoCount, k = stats.skillCount;
     if (compact) return r + ' 仓库' + (k > r ? ' · ' + k + ' skill' : '');
     return r + ' 个仓库' + (k > r ? ' / ' + k + ' 个 skill' : '');
   }
@@ -1698,6 +1749,7 @@
   document.getElementById('d-share').addEventListener('click', function () { shareDrawer(this); });
   $overlay.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) {
+    if ($compass && $compass.open) return;
     // 抽屉打开时把 Tab 关在里面，别跑到背后的页面上去
     if (e.key === 'Tab' && $drawer.classList.contains('on')) {
       var canFocus = Array.prototype.filter.call(
@@ -1923,8 +1975,8 @@
     if (pg > 1) state.page = pg;                 // 越界页码由 render() 夹回最后一页
     if (p.get('open')) state.openId = p.get('open');
     if (p.get('view') === 'list') state.view = 'list';
-    if (p.get('by')) {
-      var by = p.get('by');
+    var by = p.get('by') || p.get('author');
+    if (by) {
       if (AUTHOR_MAP[by.toLowerCase()] && countByAuthor(by) > 0) state.author = AUTHOR_MAP[by.toLowerCase()].owner;
     }
   }

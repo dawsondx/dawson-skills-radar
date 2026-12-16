@@ -771,7 +771,26 @@
     return out;
   }
 
+  // 首页、作品集、目录 API 和收录脚本共用。不同快照中同仓的 Star 取最高已知值。
+  function authorStats(list) {
+    var repos = new Map(), skills = new Set(), lastUpdated = '', hasBigPack = false;
+    list.forEach(function (s) {
+      var repo = s.repo.toLowerCase();
+      repos.set(repo, Math.max(repos.get(repo) || 0, s.stars || 0));
+      if (s.upd && s.upd > lastUpdated) lastUpdated = s.upd;
+      var dirs = new Set((s.subs || []).map(function (x) { return x.dir.toLowerCase(); }));
+      if (dirs.size >= 15) hasBigPack = true;
+      if (!dirs.size) dirs.add((s.skill || (s.path || '').split('/').pop()).toLowerCase());
+      dirs.forEach(function (dir) { skills.add(repo + '::' + dir); });
+    });
+    var totalStars = 0, maxStar = 0;
+    repos.forEach(function (n) { totalStars += n; maxStar = Math.max(maxStar, n); });
+    return { count: list.length, repoCount: repos.size, skillCount: skills.size, totalStars: totalStars,
+      maxStar: maxStar, hasBigPack: hasBigPack, lastUpdated: lastUpdated };
+  }
+
   g.CardTemplate = {
+    authorStats: authorStats,
     pad2: pad2,
     dayNum: dayNum,
     daysSince: daysSince,

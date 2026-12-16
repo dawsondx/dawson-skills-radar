@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill 指北"
+  short_description: "按交付物帮你挑选开源 Skill，比较效果、检查已有技能并说明安装方式"
+  default_prompt: "用 $skill-compass 帮我挑一个能套公司模板、交付可编辑 PPTX 的 Skill。"

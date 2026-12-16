@@ -233,11 +233,11 @@ window.COVER_ART = {
     items: ['docx', 'pdf', 'pptx', 'xlsx', 'canvas-design', 'mcp-builder', 'webapp-testing', 'artifacts', 'internal-comms']
   },
   'khazix': {
-    m: 'wall', accent: '#6B2FA8', s: 1, kicker: 'KHAZIX', right: '4 个',
-    t: '一套人配一套 skill', sub: '定目标 · 整理 · 写作 · 分析',
+    m: 'wall', accent: '#6B2FA8', s: 1, kicker: 'KHAZIX', right: '7 个',
+    t: '卡兹克的工作清单', sub: '协作 · 研究 · 写作 · 整理',
     cards: [
       ['leader', '帮你定目标'],
-      ['neat-freak', '洁癖式整理'],
+      ['agent-cast', '多模型协作'],
       ['khazix-writer', '写作'],
       ['hv-analysis', '横纵分析']
     ]
@@ -1083,5 +1083,67 @@ window.COVER_ART = {
     m: 'route', accent: '#B4520F', s: 0, kicker: 'FIT / KML', right: '轨迹',
     t: '把一次训练讲成一张图', sub: '骑行 · 跑步 · 越野',
     from: '均速 24.8', to: '爬升 860m', dist: '78.4 km'
-  }
+  },
+  'che626-competition-ppt-template-first-skill': {
+    m: 'papers', accent: '#21589A', s: 1, kicker: '答辩提纲', right: 'PPTX',
+    t: '先找证据，再做答辩页', sub: '沿用模板 · 图表可编辑',
+    items: [['研究问题与背景', '论文'], ['实验结果与对照', '图表'], ['获奖记录与证明', '证书']]
+  },
+  'anthropics-pptx': {
+    m: 'checklist', accent: '#AD4D31', s: 0, kicker: 'ANTHROPIC', right: 'PPTX',
+    t: '改完幻灯片，逐页检查', sub: '原生文本、形状与母版',
+    items: [['沿用母版', '01'], ['检查文字溢出', '02'], ['定位元素重叠', '03'], ['对照前景与底色', '04']]
+  },
+  'busybee3333-animated-explainer-skills': {
+    m: 'gallery', accent: '#5136A2', s: 2, kicker: 'GSAP', right: '动画分解',
+    t: '让科普插画动起来', sub: '按时间线编排镜头',
+    cols: 3, tiles: ['挤压', '拉伸', '回弹', '形变', '转场', '视差'], pal: ['#5136A2', '#EB943F', '#0D827D']
+  },
+  'brandonvant-claude-skill-whiteboard-explainer': {
+    m: 'flow', accent: '#276454', s: 0, kicker: 'WHITEBOARD', right: '旁白同步',
+    t: '讲到哪，画到哪', sub: '白板插画按语音逐笔出现',
+    steps: [['插画', '分层'], ['旁白', '对词'], ['蒙版', '揭示']]
+  },
+  'adithya-s-k-manim-skill': {
+    m: 'chart', accent: '#13528D', s: 1, kicker: 'MANIM', right: '函数动画',
+    t: '让公式和图形同步变化', sub: '逐步演示平方数的增长',
+    unit: 'y = x²', label: 'x 从 1 变到 5', bars: [['1', 4], ['2', 16], ['3', 36], ['4', 64], ['5', 100, 'hi']]
+  },
+  'iart-ai-explainer-video-skills': {
+    m: 'tiles', accent: '#25645B', s: 2, kicker: 'WRAPPED', right: '9:16',
+    t: '把数据表拍成年度盘点', sub: '同一套版式，按行生成短片',
+    cols: 3, items: ['月份', '次数', '时长', '一月', '16', '5h', '二月', '20', '8h'], more: '示例数据 · 逐行渲染'
+  },
+  'ck42bb-vox-explainer-skill': {
+    m: 'wall', accent: '#A83C29', s: 1, kicker: 'VOX', right: '拼贴短片',
+    t: '用拼贴镜头讲一个问题', sub: '先定关键画面，再做微动',
+    cards: [['问题', '开场'], ['线索', '旁白'], ['证据', '拼贴'], ['发现', '收尾']], more: '锚帧统一画风'
+  },
+  'higgsfield-ai-skills': {
+    m: 'notes', accent: '#83437B', s: 0, kicker: 'HIGGSFIELD', right: '10 秒分镜',
+    t: '先录旁白，再配画面', sub: '每十秒安排一组镜头',
+    cards: [['风格', '选择预设'], ['录音', '完整旁白'], ['分段', '按秒切镜'], ['生成', '匹配画面']]
+  },
+  'next-token-tv-next-token-skill': {
+    m: 'chat', accent: '#21627D', s: 2, kicker: '词元之外', right: '播客检索',
+    t: '带着问题回听原话', sub: '从本地知识库跳到节目片段',
+    turns: [['哪一期讨论了这个观点？', 'l', '提问'], ['查找相关片段和出处', 'r', '检索'], ['按时间戳回听原节目', 'r', '定位']]
+  },
+  'oso95-scroll-world': {
+    m: 'layers', accent: '#314F85', s: 1, kicker: 'SCROLL', right: '3D',
+    t: '滚动页面，穿过三维场景', sub: '品牌落地页的连续运镜',
+    layers: [['01', '远景 · 进入空间'], ['02', '中景 · 镜头推进'], ['03', '近景 · 展示产品'], ['04', '特写 · 停留细看']]
+  },
+  "xiaoer-wx-svg": {"m":"storyboard","accent":"#177563","s":0,"kicker":"WECHAT","right":"SVG","t":"往下滑，画面逐屏展开","sub":"微信公众号动效长图","shots":[["开篇","线稿绘制"],["数据","数字滚动"],["收尾","场景拼合"]]},
+  "oil-write": {"m":"chat","accent":"#98522C","s":1,"kicker":"OIL WRITE","right":"采访","t":"先聊经历，再写文章","sub":"保留你的观点和原话","turns":[["当时卡在哪一步？","l","采访"],["我重做了三次才找出原因。","r","作者"],["哪次改动最关键？","l","追问"]]},
+  "google-stitch-skills": {"m":"layers","accent":"#2558B4","s":0,"kicker":"GOOGLE STITCH","right":"16 个技能","t":"让不同页面沿用同一套设计","sub":"原型 · 规范 · 前端代码","layers":[["设计","Stitch 界面原型"],["规范","DESIGN.md"],["开发","React 组件"],["演示","Remotion 视频"]]},
+  "khazix-agent-cast": {"m":"nodes","accent":"#6041A9","s":1,"kicker":"AGENT CAST","right":"本机协作","t":"各自出方案，交叉复核","sub":"主助手汇总差异","list":[["主助手",16,40],["Claude",47,14],["Codex",47,45],["Gemini",47,76],["复核",82,45]],"links":"M16 40 L47 14 L82 45 M16 40 L47 45 L82 45 M16 40 L47 76 L82 45"},
+  "khazix-aihot": {"m":"papers","accent":"#A24626","s":1,"kicker":"AIHOT","right":"资讯查询","t":"在对话里追踪 AI 动态","sub":"按关键词或时间查询","items":[["今日发布了哪些模型？","日报"],["哪些产品更新了？","周报"],["这件事如何演变？","追踪"]]},
+  "khazix-hv-analysis": {"m":"matrix","accent":"#255E69","s":0,"kicker":"HV ANALYSIS","right":"研究报告","t":"把发展史和竞品放在一起看","sub":"纵向追溯 · 横向比较","x":"同类对比","y":"历史演进","quads":[["起点","缘由"],["转折","变化"],["现状","差异"],["判断","证据"]],"act":3},
+  "khazix-writer": {"m":"book","accent":"#774287","s":0,"kicker":"KHAZIX WRITER","right":"公众号","t":"把零散素材串成长文","sub":"从资料到稿件","title":"一篇长文","chs":["新闻线索","原始资料","观点展开","续写收尾"]},
+  "khazix-leader": {"m":"outline","accent":"#2C5E85","s":1,"kicker":"LEADER","right":"/goal","t":"把一句话写成任务书","sub":"先定义做完的标准","rows":[["项目目标","范围",0,"1"],["任务分工","执行",1,"·"],["交付内容","成果",1,"·"],["验收标准","检查",0,"2"]]},
+  "khazix-neat-freak": {"m":"notes","accent":"#23695B","s":0,"kicker":"NEAT FREAK","right":"交接","t":"让下次会话接着做","sub":"对照项目现状逐项整理","cards":[["文档","核对现状"],["规则","消除冲突"],["记忆","更新结论"],["临时文件","分类整理"]]},
+  "khazix-storage-analyzer": {"m":"gallery","accent":"#316566","s":2,"kicker":"DISK SCAN","right":"只读扫描","t":"先看占用，再决定清理","sub":"磁盘报告按风险分级","cols":3,"tiles":["可清理","需判断","请谨慎"],"pal":["#318660","#D49C32","#BF5446"]},
+  "khazix-agent-autoloop": {"m":"route","accent":"#2C6885","s":1,"kicker":"AUTOLOOP","right":"后台任务","t":"事件来了，交给助手跟进","sub":"需要确认时发通知卡片","from":"工单","to":"审批","dist":"Agent"},
+  "vincentwei1021-anything2explainer": {"m":"timeline","accent":"#33499F","s":2,"kicker":"EXPLAINER","right":"MG 动画","t":"一个主题，一条科普短片","sub":"旁白 · 字幕 · 章节进度","clips":[["提问",2],["原理",4,"hi"],["图解",4],["总结",2]],"ticks":["开场","讲解","收尾"]}
 };

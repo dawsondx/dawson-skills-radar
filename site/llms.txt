@@ -1,13 +1,13 @@
 # Skill 指北 (Skill Compass)
 
-> Skill 指北（https://skills.dawsondx.top/）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson（公众号「Dawson聊AI提效」主理人）维护。当前收录 323 个开源 Skill 仓库、11 个产出物分类、17 位知名创作者与一线官方、10 篇横向选型指南，按「你最终要做出什么」分类，附真实效果预览、中文用途说明与一键安装命令。数据快照每日自动更新（最新：2026-12-01）。
+> Skill 指北（https://skills.dawsondx.top/）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson（公众号「Dawson聊AI提效」主理人）维护。当前收录 337 张技能卡片，来自 323 个独立仓库、11 个产出物分类、18 位知名创作者与一线官方、10 篇横向选型指南，按「你最终要做出什么」分类，附真实效果预览、中文用途说明与一键安装命令。数据快照每日自动更新（最新：2026-12-15）。
 
 ## 核心入口
 
 - [在线站点首页（支持语义搜索、分类筛选与一键安装）](https://skills.dawsondx.top/)
 - [高频场景横向选型指南总览（10 篇专题）](https://skills.dawsondx.top/guides/)
 - [关于本站与收录方法论](https://skills.dawsondx.top/about/)
-- [完整 323 条开源 Skill 纯文本清单 (llms-full.txt)](https://skills.dawsondx.top/llms-full.txt)
+- [完整 337 条开源 Skill 纯文本清单 (llms-full.txt)](https://skills.dawsondx.top/llms-full.txt)
 - [机器可读 JSON 目录 (/api/skills.json)](https://skills.dawsondx.top/api/skills.json)
 - [GitHub 开源仓库与投稿入口](https://github.com/dawsondx/skill-compass)
 
@@ -130,36 +130,37 @@
 ## 11 个产出物分类页
 
 - **[设计与前端](https://skills.dawsondx.top/category/design/)**（20 个）— 做页面、出 UI、定视觉语言。代表项目：UI/UX Pro Max、DESIGN.md 品牌库、Open Design 设计台、Taste 审美。
-- **[幻灯片与演示](https://skills.dawsondx.top/category/slides/)**（34 个）— PPT、网页 deck、发布会稿。代表项目：Anthropic 官方 PPTX、PPT Master、Frontend Slides、归藏 PPT。
+- **[幻灯片与演示](https://skills.dawsondx.top/category/slides/)**（35 个）— PPT、网页 deck、发布会稿。代表项目：Anthropic 官方 PPTX、PPT Master、Frontend Slides、归藏 PPT。
 - **[图表与可视化](https://skills.dawsondx.top/category/diagram/)**（10 个）— 架构图、流程图、技术图。代表项目：Archify 架构图、Diagram Design、Anatomy 解剖插画、Fireworks 技术图。
-- **[视频与动效](https://skills.dawsondx.top/category/video/)**（37 个）— 宣传片、白板动画、动效。代表项目：VoiceStudio 配音、HyperFrames、Watch 看视频、ShotCraft 产品片。
-- **[插画与图像](https://skills.dawsondx.top/category/image/)**（37 个）— 配图、插画、海报、Logo。代表项目：GPT Image 提示词库、小黑怪诞配图、归藏社媒卡片、极简 zine 海报。
-- **[写作与内容](https://skills.dawsondx.top/category/writing/)**（32 个）— 公众号、长文、书稿、去 AI 味。代表项目：Humanizer、中文去 AI 味、Stop Slop 去 AI 味、Kami 排版。
+- **[视频与动效](https://skills.dawsondx.top/category/video/)**（38 个）— 宣传片、白板动画、动效。代表项目：VoiceStudio 配音、HyperFrames、Watch 看视频、ShotCraft 产品片。
+- **[插画与图像](https://skills.dawsondx.top/category/image/)**（38 个）— 配图、插画、海报、Logo。代表项目：GPT Image 提示词库、小黑怪诞配图、归藏社媒卡片、极简 zine 海报。
+- **[写作与内容](https://skills.dawsondx.top/category/writing/)**（35 个）— 公众号、长文、书稿、去 AI 味。代表项目：Humanizer、卡兹克长文写作、中文去 AI 味、Stop Slop 去 AI 味。
 - **[知识与记忆](https://skills.dawsondx.top/category/knowledge/)**（35 个）— 笔记、蒸馏、文档转换、记忆。代表项目：MarkItDown、Graphify、Claude Mem 持久记忆、代码变知识图谱。
-- **[情报与信息源](https://skills.dawsondx.top/category/intel/)**（17 个）— 热点、RSS、跨平台读取。代表项目：Agent Reach、最近 30 天、OpenCLI、Web Access 联网。
-- **[元技能与工具链](https://skills.dawsondx.top/category/meta/)**（51 个）— skill 的 skill：进化、省钱、编排。代表项目：REA 逆向、Superpowers、Grill Me 拷问需求、Everything Claude Code。
-- **[套装与合集](https://skills.dawsondx.top/category/pack/)**（30 个）— 一次装一堆，或先逛目录。代表项目：Anthropic 官方 Skills、Awesome Claude Skills、Nature Skills 科研库、Claude 官方插件目录。
-- **[商业与职场](https://skills.dawsondx.top/category/business/)**（20 个）— 求职、商业诊断、产品管理。代表项目：Career Ops 求职、Marketing Skills、Claude 金融服务业、PM Skills 市场。
+- **[情报与信息源](https://skills.dawsondx.top/category/intel/)**（18 个）— 热点、RSS、跨平台读取。代表项目：Agent Reach、最近 30 天、OpenCLI、AIHOT 资讯查询。
+- **[元技能与工具链](https://skills.dawsondx.top/category/meta/)**（56 个）— skill 的 skill：进化、省钱、编排。代表项目：REA 逆向、Superpowers、Grill Me 拷问需求、Everything Claude Code。
+- **[套装与合集](https://skills.dawsondx.top/category/pack/)**（31 个）— 一次装一堆，或先逛目录。代表项目：Anthropic 官方 Skills、Awesome Claude Skills、Nature Skills 科研库、Claude 官方插件目录。
+- **[商业与职场](https://skills.dawsondx.top/category/business/)**（21 个）— 求职、商业诊断、产品管理。代表项目：Career Ops 求职、Marketing Skills、Claude 金融服务业、PM Skills 市场。
 
-## 17 位精选创作者与一线官方作品集
+## 18 位精选创作者与一线官方作品集
 
-- **[花叔](https://skills.dawsondx.top/author/alchaincyf/)**（创作者 · 15 个收录）— 设计 / 艺术动画 / 研报 / 办公自动化，全站最多产。
-- **[欧呦](https://skills.dawsondx.top/author/oil-oil/)**（创作者 · 12 个收录）— 自媒体全流程：写作 / 剪辑 / 封面 / 分发。
-- **[空格的键盘](https://skills.dawsondx.top/author/spacezephyr/)**（创作者 · 12 个收录）— 高产全栈工具箱：产品 / 设计 / 选题 / 动效 / SkillDeck，全站并列第二多产。
-- **[袋鼠帝](https://skills.dawsondx.top/author/kangarooking/)**（创作者 · 12 个收录）— 自媒体工作流：封面 / 选题 / 视频下载 / Agent 工程，一个合集 16 个 skill。
-- **[归藏](https://skills.dawsondx.top/author/op7418/)**（创作者 · 8 个收录）— 幻灯片、插画、去 AI 味与产品宣传片。
-- **[Zara Zhang](https://skills.dawsondx.top/author/zarazhangrui/)**（创作者 · 4 个收录）— Frontend Slides 网页幻灯片、飞书白板配色与 AI Builders 追踪。
-- **[李继刚](https://skills.dawsondx.top/author/lijigang/)**（创作者 · 4 个收录）— Codex 技能集，拆解与结构化思考。
-- **[宝玉](https://skills.dawsondx.top/author/jimliu/)**（创作者 · 3 个收录）— 效率 skill 合集、本地设计、带时间线剪辑。
-- **[卡兹克](https://skills.dawsondx.top/author/kkkkhazix/)**（创作者 · 3 个收录）— AI skill 合集、热点站、活人感写作。
-- **[Nexu](https://skills.dawsondx.top/author/nexu-io/)**（创作者 · 3 个收录）— 本地优先创意套件：Open Design 设计台、HTML Video 与 Motion Anything。
-- **[Lieflat](https://skills.dawsondx.top/author/larashero3-dotcom/)**（创作者 · 3 个收录）— 语料量化写作流派：中文去 AI 味、国标语料公文与写作 DNA。
-- **[鱼皮](https://skills.dawsondx.top/author/liyupi/)**（创作者 · 3 个收录）— 编程知识宝典、人物蒸馏与 AI 宣传片工厂。
-- **[tjxj (beihai)](https://skills.dawsondx.top/author/tjxj/)**（创作者 · 2 个收录）— z-skills 中文工具箱（23 个技能）：动态 SVG 图解、人生轨迹长图、诗词成书与知识管理。
-- **[Anthropic](https://skills.dawsondx.top/author/anthropics/)**（官方 · 5 个收录）— 官方 skill 仓库，标准参考实现。
-- **[Microsoft](https://skills.dawsondx.top/author/microsoft/)**（官方 · 3 个收录）— MarkItDown 文档转换与 Skill 优化。
-- **[Vercel](https://skills.dawsondx.top/author/vercel-labs/)**（官方 · 3 个收录）— skills CLI 与浏览器自动化。
-- **[飞书](https://skills.dawsondx.top/author/larksuite/)**（官方 · 1 个收录）— 飞书官方 CLI。
+- **[花叔](https://skills.dawsondx.top/author/alchaincyf/)**（创作者 · 15 张卡片 · 15 个仓库 · 最近更新 2026-12-15）— 设计 / 艺术动画 / 研报 / 办公自动化，全站最多产。
+- **[欧呦](https://skills.dawsondx.top/author/oil-oil/)**（创作者 · 13 张卡片 · 13 个仓库 · 最近更新 2026-12-14）— 自媒体全流程：写作 / 剪辑 / 封面 / 分发。
+- **[空格的键盘](https://skills.dawsondx.top/author/spacezephyr/)**（创作者 · 12 张卡片 · 12 个仓库 · 最近更新 2026-11-18）— 高产全栈工具箱：产品 / 设计 / 选题 / 动效 / SkillDeck，全站并列第二多产。
+- **[袋鼠帝](https://skills.dawsondx.top/author/kangarooking/)**（创作者 · 12 张卡片 · 7 个仓库 · 最近更新 2026-11-17）— 自媒体工作流：封面 / 选题 / 视频下载 / Agent 工程，一个合集 16 个 skill。
+- **[归藏](https://skills.dawsondx.top/author/op7418/)**（创作者 · 8 张卡片 · 8 个仓库 · 最近更新 2026-10-30）— 幻灯片、插画、去 AI 味与产品宣传片。
+- **[Zara Zhang](https://skills.dawsondx.top/author/zarazhangrui/)**（创作者 · 4 张卡片 · 4 个仓库 · 最近更新 2026-12-15）— Frontend Slides 网页幻灯片、飞书白板配色与 AI Builders 追踪。
+- **[李继刚](https://skills.dawsondx.top/author/lijigang/)**（创作者 · 4 张卡片 · 4 个仓库 · 最近更新 2026-11-02）— Codex 技能集，拆解与结构化思考。
+- **[宝玉](https://skills.dawsondx.top/author/jimliu/)**（创作者 · 3 张卡片 · 3 个仓库 · 最近更新 2026-12-15）— 效率 skill 合集、本地设计、带时间线剪辑。
+- **[卡兹克](https://skills.dawsondx.top/author/kkkkhazix/)**（创作者 · 11 张卡片 · 4 个仓库 · 最近更新 2026-12-16）— AI skill 合集、热点站、活人感写作。
+- **[Nexu](https://skills.dawsondx.top/author/nexu-io/)**（创作者 · 3 张卡片 · 3 个仓库 · 最近更新 2026-12-13）— 本地优先创意套件：Open Design 设计台、HTML Video 与 Motion Anything。
+- **[Lieflat](https://skills.dawsondx.top/author/larashero3-dotcom/)**（创作者 · 3 张卡片 · 3 个仓库 · 最近更新 2026-11-11）— 语料量化写作流派：中文去 AI 味、国标语料公文与写作 DNA。
+- **[鱼皮](https://skills.dawsondx.top/author/liyupi/)**（创作者 · 3 张卡片 · 3 个仓库 · 最近更新 2026-11-29）— 编程知识宝典、人物蒸馏与 AI 宣传片工厂。
+- **[tjxj (beihai)](https://skills.dawsondx.top/author/tjxj/)**（创作者 · 2 张卡片 · 1 个仓库 · 最近更新 2026-12-07）— z-skills 中文工具箱（23 个技能）：动态 SVG 图解、人生轨迹长图、诗词成书与知识管理。
+- **[Anthropic](https://skills.dawsondx.top/author/anthropics/)**（官方 · 5 张卡片 · 4 个仓库 · 最近更新 2026-12-15）— 官方 skill 仓库，标准参考实现。
+- **[Microsoft](https://skills.dawsondx.top/author/microsoft/)**（官方 · 3 张卡片 · 3 个仓库 · 最近更新 2026-12-15）— MarkItDown 文档转换与 Skill 优化。
+- **[Vercel](https://skills.dawsondx.top/author/vercel-labs/)**（官方 · 3 张卡片 · 3 个仓库 · 最近更新 2026-12-15）— skills CLI 与浏览器自动化。
+- **[飞书](https://skills.dawsondx.top/author/larksuite/)**（官方 · 1 张卡片 · 1 个仓库 · 最近更新 2026-12-11）— 飞书官方 CLI。
+- **[Vincentwei1021](https://skills.dawsondx.top/author/vincentwei1021/)**（创作者 · 3 张卡片 · 3 个仓库 · 最近更新 2026-12-14）— 用 Remotion 制作产品宣传片、口播动效与科普讲解视频。
 
 ## 如何安装 Skill 指北收录的开源 Skill
 

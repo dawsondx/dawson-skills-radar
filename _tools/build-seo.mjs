@@ -79,7 +79,7 @@ function loadData() {
   ).map((a) => ({
     ...a,
     slug: a.owner.toLowerCase(),
-    count: SKILLS.filter((s) => s.ownerSlug === a.owner.toLowerCase()).length,
+    ...CT.authorStats(SKILLS.filter((s) => s.ownerSlug === a.owner.toLowerCase())),
     url: `${SITE_URL}author/${encodeURIComponent(a.owner.toLowerCase())}/`
   }));
 
@@ -213,7 +213,7 @@ function buildLlmsTxt({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
   const lines = [
     '# Skill 指北 (Skill Compass)',
     '',
-    `> Skill 指北（${SITE_URL}）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson（公众号「Dawson聊AI提效」主理人）维护。当前收录 ${SKILLS.length} 个开源 Skill 仓库、${CATS.length} 个产出物分类、${AUTHORS.length} 位知名创作者与一线官方、${GUIDES.length} 篇横向选型指南，按「你最终要做出什么」分类，附真实效果预览、中文用途说明与一键安装命令。数据快照每日自动更新（最新：${UPS_FETCHED}）。`,
+    `> Skill 指北（${SITE_URL}）是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 Dawson（公众号「Dawson聊AI提效」主理人）维护。当前收录 ${SKILLS.length} 张技能卡片，来自 ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个独立仓库、${CATS.length} 个产出物分类、${AUTHORS.length} 位知名创作者与一线官方、${GUIDES.length} 篇横向选型指南，按「你最终要做出什么」分类，附真实效果预览、中文用途说明与一键安装命令。数据快照每日自动更新（最新：${UPS_FETCHED}）。`,
     '',
     '## 核心入口',
     '',
@@ -253,7 +253,7 @@ function buildLlmsTxt({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
   lines.push('');
   for (const a of AUTHORS) {
     const kindLabel = a.kind === 'official' ? '官方' : '创作者';
-    lines.push(`- **[${a.name}](${a.url})**（${kindLabel} · ${a.count} 个收录）— ${a.note}。`);
+    lines.push(`- **[${a.name}](${a.url})**（${kindLabel} · ${a.count} 张卡片 · ${a.repoCount} 个仓库 · 最近更新 ${a.lastUpdated || "未知"}）— ${a.note}。`);
   }
   lines.push('');
 
@@ -274,7 +274,7 @@ function buildLlmsFullTxt({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
     '# Skill 指北 (Skill Compass) — 完整开源 Agent Skills 目录',
     '',
     `> 站点：${SITE_URL} | 选型指南：${SITE_URL}guides/ | 仓库：https://github.com/dawsondx/skill-compass | 数据快照：${UPS_FETCHED}`,
-    `> 收录规模：${SKILLS.length} 个开源 Agent Skill 仓库 · ${CATS.length} 个产出物分类 · ${AUTHORS.length} 位精选创作者与官方 · ${GUIDES.length} 篇场景选型指南`,
+    `> 收录规模：${SKILLS.length} 张技能卡片，来自 ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个独立仓库 · ${CATS.length} 个产出物分类 · ${AUTHORS.length} 位精选创作者与官方 · ${GUIDES.length} 篇场景选型指南`,
     `> 适用宿主：Claude Code、Cursor、Codex、Gemini CLI、OpenClaw 等遵循 Agent Skills 规范的工具`,
     '',
     '## 高频场景选型摘要',
@@ -357,6 +357,10 @@ function buildSkillsJson({ SKILLS, CATS, AUTHORS, GUIDES, UPS_FETCHED }) {
       kind: a.kind,
       note: a.note,
       count: a.count,
+      repoCount: a.repoCount,
+      skillCount: a.skillCount,
+      totalStars: a.totalStars,
+      lastUpdated: a.lastUpdated,
       url: a.url
     })),
     skills: SKILLS.map((s) => ({

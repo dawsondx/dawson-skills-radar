@@ -27,6 +27,7 @@ const SEED_JSON = path.join(ROOT, 'server', 'seed.json');
 const CACHE_JSON = path.join(ROOT, 'server', 'cache.json');   // 运行期缓存，能跨进程存活就跨
 
 const PORT = Number(process.env.PORT) || 3000;
+const PREVIEW = process.env.SKILL_COMPASS_PREVIEW === '1';
 // 默认 60 分钟一轮。因为抓取走 ETag 协商缓存，稳态下绝大多数请求只是 304，
 // 真正拉取正文的只有「这一小时里确实变过」的那几个仓库，所以这个频率对 GitHub 很轻。
 const TTL = Math.max(5, Number(process.env.UPSTREAM_TTL_MIN) || 60) * 60 * 1000;
@@ -38,6 +39,7 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.zip': 'application/zip',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -178,16 +180,18 @@ function sendJSON(res, code, obj, extra = {}) {
 }
 
 /**
- * 只允许访问 index.html 和 assets/ 下的东西。
+ * 只允许访问首页、assets/ 下的资源、Skill 指北目录和两个公开下载包。
  * 白名单而不是黑名单：server.mjs / package.json / server/seed.json 都在同一个目录里，
  * 黑名单一旦漏一条就等于把服务端源码和数据公开了。
  */
+const publicFiles = new Set(['/index.html', '/api/skill-compass.json',
+  '/downloads/skill-compass.zip', '/downloads/skill-compass-workbuddy.zip']);
 function safePath(urlPath) {
   let p;
   try { p = decodeURIComponent(urlPath.split('?')[0]); } catch { return null; }
   if (p === '/' || p === '') p = '/index.html';
-  if (p.indexOf('\0') > -1) return null;
-  if (p !== '/index.html' && !p.startsWith('/assets/')) return null;
+  if (p.includes('\0') || p.includes('\\') || p.split('/').includes('..')) return null;
+  if (!publicFiles.has(p) && !p.startsWith('/assets/')) return null;
   const full = path.normalize(path.join(ROOT, p));
   if (!full.startsWith(ROOT + path.sep)) return null;   // 防路径穿越
   return full;
@@ -216,7 +220,7 @@ async function serveStatic(req, res, urlPath) {
     'Cache-Control': isAsset ? 'public, max-age=604800' : 'no-cache',
     'Last-Modified': st.mtime.toUTCString()
   };
-  if (ext === '.html') headers['Cache-Control'] = 'no-cache';
+  if (ext === '.zip') headers['Content-Disposition'] = 'attachment; filename="' + path.basename(full) + '"';
 
   const ims = req.headers['if-modified-since'];
   if (ims && !isAsset && new Date(ims).getTime() >= Math.floor(st.mtime.getTime() / 1000) * 1000) {
@@ -233,6 +237,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = req.url || '/';
 
+    if (PREVIEW) return await serveStatic(req, res, url);
     if (url.startsWith('/api/upstream')) {
       const age = cache.at ? now() - cache.at : Infinity;
       const stale = age > TTL;
@@ -315,7 +320,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '0.0.0.0', () => log(`listening on 0.0.0.0:${PORT}`));
-boot();
+const bindHost = PREVIEW ? '127.0.0.1' : '0.0.0.0';
+server.listen(PORT, bindHost, () => log(`listening on ${bindHost}:${PORT}`));
+if (!PREVIEW) boot();
 
 process.on('unhandledRejection', (e) => log('unhandledRejection: ' + ((e && e.message) || e)));

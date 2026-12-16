@@ -1,27 +1,13 @@
 #!/usr/bin/env node
-/**
- * _tools/add-skill.mjs —— 跨 AI 通用「新增 Skill」确定性流水线（零依赖）
- *
- * 将「AI 擅长的高判断力工作」与「易出错的机械同步工作」彻底解耦：
- *   1. inspect <url...>       侦察 GitHub 仓库：解析 URL、防重、抓 stars/提交/版本/SKILL.md/README/作者状态
- *   2. commit <json | ->      校验 AI 决策单（含强制语义搜索意图），一条龙完成写入与全链路验证：
- *                               data.js (SKILLS / AUTHORS / UPS) → seed.json → search-enrich.json
- *                               → search-taxonomy.json → fetch-skillmd (--ids) → fetch-demo-images (--ids)
- *                               → build-search-index.mjs → prerender.mjs → README.md 计数同步
- *                               → eval-search.mjs --strict + 新条目即席搜索 Top-3 断言
- *
- * 用法：
- *   node _tools/add-skill.mjs inspect https://github.com/owner/repo
- *   node _tools/add-skill.mjs commit decision.json
- *   node _tools/add-skill.mjs commit decision.json --dry
- *   cat decision.json | node _tools/add-skill.mjs commit -
- */
-
+// 收录规范见 AGENTS.md。inspect 仅保存候选，commit 在副本中构建，verify 只读验收。
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { stageCollection } from './skill-stage.mjs';
+import { selectedCandidate, writeDemos } from './cover-review.mjs';
+import { authorCheck, ownerOf, parseGithubInput, skillKey, readmeStats, validateCard, validateEditorial, validateArt } from './skill-rules.mjs';
 import { fetchOne } from '../site/server/upstream.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,49 +36,17 @@ function escJS(s) {
   return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 }
 
-/* ---------- 加载当前 data.js 沙箱 ---------- */
+
 function loadCurrentData() {
-  const src = fs.readFileSync(DATA_PATH, 'utf8');
-  const sb = {};
-  vm.createContext(sb);
-  Object.defineProperty(sb, 'window', { value: sb, writable: true, configurable: true });
-  vm.runInContext(src, sb, { filename: 'data.js' });
-  return {
-    src,
-    SKILLS: sb.SKILLS || [],
-    CATS: sb.CATS || [],
-    AUTHORS: sb.AUTHORS || [],
-    UPS: sb.UPS || {},
-    UPS_FETCHED: sb.UPS_FETCHED || ''
-  };
+  const w = {};
+  w.window = w;
+  for (const name of ['data','cover-art','demo-images','card-template']) {
+    const filename = path.join(ROOT, 'site/assets/js', name + '.js');
+    vm.runInNewContext(fs.readFileSync(filename, 'utf8'), w, { filename });
+  }
+  return w;
 }
 
-/* ---------- 解析各种形态的 GitHub 链接 ---------- */
-function parseGithubInput(raw) {
-  const s = String(raw || '').trim();
-  // 允许简写 owner/repo
-  if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s)) {
-    const repo = s.replace(/\.git$/, '');
-    return { repo, path: '', skill: '' };
-  }
-  let u;
-  try { u = new URL(s); } catch { throw new Error(`无法解析 GitHub 链接：${raw}`); }
-  if (!/(^|\.)github\.com$/i.test(u.hostname)) {
-    throw new Error(`不是 GitHub 链接：${raw}`);
-  }
-  const parts = u.pathname.replace(/^\/+|\/+$/g, '').split('/');
-  if (parts.length < 2) throw new Error(`链接缺少 owner/repo：${raw}`);
-  const repo = `${parts[0]}/${parts[1].replace(/\.git$/, '')}`;
-  let subPath = '';
-  let skill = '';
-  if (parts[2] === 'tree' && parts.length >= 5) {
-    subPath = parts.slice(2).join('/');
-    skill = parts[parts.length - 1];
-  }
-  return { repo, path: subPath, skill };
-}
-
-/* ---------- 抓取 GitHub 仓库元信息 + SKILL.md / README ---------- */
 async function fetchRepoHtmlMeta(repo) {
   const url = `https://github.com/${repo}`;
   const res = await fetch(url, {
@@ -128,9 +82,9 @@ async function fetchRepoHtmlMeta(repo) {
     ok: true,
     status: 200,
     finalRepo,
-    stars: stars ?? 0,
+    stars,
     githubDesc: str('description') || '',
-    archived: /"isArchived":true/.test(html),
+    archived: /"isArchived":true|This repository was archived by the owner/i.test(html),
     isOrg
   };
 }
@@ -145,183 +99,78 @@ async function fetchRawFirst(candidates) {
       });
       if (res.ok) {
         const text = await res.text();
-        if (text && text.trim()) return { url, text };
+        if (text.trim() && !/^\s*(?:<!doctype\s+html\b|<html\b)/i.test(text)) return { url, text };
       }
     } catch {}
   }
   return null;
 }
 
-async function fetchRepoDocs(repo, subPath) {
-  const base = `https://raw.githubusercontent.com/${repo}`;
-  const cleanSub = subPath ? subPath.replace(/^tree\/[^/]+\//, '').replace(/^\/+|\/+$/g, '') : '';
-  const skillCandidates = [];
-  if (cleanSub) {
-    skillCandidates.push(`${base}/HEAD/${cleanSub}/SKILL.md`, `${base}/main/${cleanSub}/SKILL.md`);
-  }
-  skillCandidates.push(
-    `${base}/HEAD/SKILL.md`, `${base}/HEAD/skill.md`,
-    `${base}/main/SKILL.md`, `${base}/master/SKILL.md`
-  );
-  const skillMd = await fetchRawFirst(skillCandidates);
-  const readme = await fetchRawFirst([
-    `${base}/HEAD/README.md`, `${base}/HEAD/readme.md`,
-    `${base}/HEAD/README_CN.md`, `${base}/HEAD/README.zh-CN.md`,
-    `${base}/main/README.md`, `${base}/master/README.md`
+async function fetchRepoDocs(s) {
+  const base = 'https://raw.githubusercontent.com/' + s.repo + '/' + (s.path?.slice(5) || 'HEAD') + '/';
+  const tryFiles = names => fetchRawFirst(names.map(name => base + name));
+  const [skillMd, readme] = await Promise.all([
+    tryFiles(['SKILL.md','skill.md','SKILL.MD']),
+    tryFiles(['README.md','readme.md','README.MD','README_CN.md','README.zh-CN.md'])
   ]);
-  return {
-    hasSkillMd: !!skillMd,
-    skillMdPreview: skillMd ? skillMd.text.slice(0, 2200) : '',
-    readmePreview: readme ? readme.text.slice(0, 2600) : ''
-  };
+  return { hasSkillMd: !!skillMd, skillMdPreview: skillMd?.text.slice(0, 2200) || '',
+    readmePreview: readme?.text.slice(0, 2600) || '' };
 }
 
-/* ---------- 作者准入自动侦察（双轨克制门槛） ----------
-   轨道 A（个人创作者）：多产 + 口碑双达标
-     - 密度：站内独立仓库 >= 3（或站内卡片 >= 2 且含大型多子技能合集）
-     - 口碑：站内累计 Star >= 1,500 或单仓最高 >= 1,000（纯单卡爆款不占创作者坑位）
-   轨道 B（一级生态官方）：仅知名 AI / 开发 / 办公大厂官方组织，不把任意小团队 Org 自动放行 */
-const TIER1_OFFICIAL_ORGS = new Set([
-  'anthropics', 'microsoft', 'vercel-labs', 'vercel', 'larksuite', 'google', 'google-gemini',
-  'openai', 'github', 'aws', 'opensensenova', 'wecomteam', 'wechatpay-apiv3', 'alibaba', 'bytedance'
-]);
-
-function evaluateAuthor(owner, stars, repo, isDup, SKILLS, AUTHORS) {
-  const low = owner.toLowerCase();
-  const existingAuthor = AUTHORS.find((a) => a.owner.toLowerCase() === low);
-  if (existingAuthor) {
-    return {
-      status: 'already_listed',
-      author: existingAuthor,
-      reason: `创作者 ${existingAuthor.name} (${existingAuthor.owner}) 已在 AUTHORS 中，无需新增`
-    };
-  }
-  const ownerSkills = SKILLS.filter((s) => s.repo.split('/')[0].toLowerCase() === low);
-  const existingRepos = new Set(ownerSkills.map((s) => s.repo.toLowerCase()));
-  const repoLow = String(repo || '').toLowerCase();
-  const isNewRepo = repoLow && !existingRepos.has(repoLow);
-  const totalReposAfter = existingRepos.size + (isDup ? 0 : (isNewRepo ? 1 : 0));
-  const totalCardsAfter = ownerSkills.length + (isDup ? 0 : 1);
-  const maxStarAfter = ownerSkills.reduce((m, s) => Math.max(m, s.stars || 0), stars || 0);
-  const totalStarsAfter = ownerSkills.reduce((acc, s) => acc + (s.stars || 0), isDup ? 0 : (stars || 0));
-  const hasBigPack = ownerSkills.some((s) => s.cat === 'pack' || (s.subs && s.subs.length >= 15));
-
-  // 选一个和当前 AUTHORS 颜色尽量少重复的配色
-  const usedColors = {};
-  AUTHORS.forEach((a) => { usedColors[a.color] = (usedColors[a.color] || 0) + 1; });
-  const suggestedColor = AUTHOR_PALETTE.slice().sort((a, b) => (usedColors[a] || 0) - (usedColors[b] || 0))[0];
-
-  // 轨道 B：一级生态官方
-  if (TIER1_OFFICIAL_ORGS.has(low)) {
-    return {
-      status: 'suggest_add_author',
-      existingRepoCount: existingRepos.size,
-      totalReposAfter,
-      totalCardsAfter,
-      maxStarAfter,
-      totalStarsAfter,
-      suggested: { owner, name: owner, kind: 'official', color: suggestedColor, note: '' },
-      reason: '命中轨道 B（一线生态官方组织），建议评估作为 official 纳入 AUTHORS'
-    };
-  }
-
-  // 轨道 A：多产 + 口碑双达标
-  const passDensity = totalReposAfter >= 3 || (totalCardsAfter >= 2 && hasBigPack);
-  const passReputation = totalStarsAfter >= 1500 || maxStarAfter >= 1000;
-  if (passDensity && passReputation) {
-    return {
-      status: 'suggest_add_author',
-      existingRepoCount: existingRepos.size,
-      totalReposAfter,
-      totalCardsAfter,
-      maxStarAfter,
-      totalStarsAfter,
-      suggested: { owner, name: owner, kind: 'creator', color: suggestedColor, note: '' },
-      reason: `命中轨道 A（多产 + 口碑双达标）：站内 ${totalReposAfter} 仓 / ${totalCardsAfter} 卡 · 累计 ★ ${totalStarsAfter}（最高 ★ ${maxStarAfter}）`
-    };
-  }
-
-  let skipNote = `未达双轨门槛（当前 ${totalReposAfter} 仓 / ${totalCardsAfter} 卡，累计 ★ ${totalStarsAfter}；个人创作者需 ≥3 仓且累计 ≥1500★ 或单仓 ≥1000★，单卡爆款不占创作者坑位）`;
-  if (passDensity && !passReputation) {
-    skipNote = `已达作品集密度（${totalReposAfter} 仓），但累计 ★ ${totalStarsAfter} 暂未过 1,500 门槛；除非具备极鲜明垂直辨识度并由用户明确指定，否则暂不新增`;
-  }
-  return {
-    status: 'skip',
-    existingRepoCount: existingRepos.size,
-    totalReposAfter,
-    totalCardsAfter,
-    maxStarAfter,
-    totalStarsAfter,
-    reason: skipNote
-  };
+function parentFor(s, list) {
+  if (!s.path) return;
+  return list.find(x => !x.path && x.repo.toLowerCase() === s.repo.toLowerCase());
 }
 
-/* ---------- 子命令 1：inspect ---------- */
+function inspectCovers(items) {
+  if (!items.length) return [];
+  return JSON.parse(execFileSync(process.execPath, [
+    path.join(ROOT, '_tools/fetch-demo-images.mjs'), '--preview', '--stdin', '--ids', items.map(s => s.id).join(',')
+  ], { input: JSON.stringify(items), encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], maxBuffer: 8e6 }));
+}
+
 async function cmdInspect(inputs) {
-  if (!inputs.length) {
-    console.error('用法：node _tools/add-skill.mjs inspect <github-url> [url2 ...]');
-    process.exit(1);
-  }
-  const { SKILLS, CATS, AUTHORS } = loadCurrentData();
+  if (!inputs.length) throw Error('用法：node _tools/add-skill.mjs inspect <github-url> [url2 ...]');
+  const w = loadCurrentData();
   const taxonomy = JSON.parse(fs.readFileSync(TAXONOMY_PATH, 'utf8'));
-  const existingIds = new Set(SKILLS.map((s) => s.id));
-
+  const existingIds = new Set(w.SKILLS.map(s => s.id));
   const results = [];
-  for (const raw of inputs) {
-    const parsed = parseGithubInput(raw);
-    const meta = await fetchRepoHtmlMeta(parsed.repo);
-    const finalRepo = meta.finalRepo || parsed.repo;
-    const dup = SKILLS.find((s) =>
-      s.repo.toLowerCase() === finalRepo.toLowerCase() &&
-      String(s.skill || '').toLowerCase() === String(parsed.skill || '').toLowerCase()
-    );
-    const upsRes = meta.ok ? await fetchOne(finalRepo) : null;
-    const upsRow = (upsRes && Array.isArray(upsRes.row)) ? upsRes.row : ['', '', ''];
-    const docs = meta.ok ? await fetchRepoDocs(finalRepo, parsed.path) : { hasSkillMd: false, skillMdPreview: '', readmePreview: '' };
-    const owner = finalRepo.split('/')[0];
-    let suggestedId = slugify(parsed.skill ? `${finalRepo}-${parsed.skill}` : finalRepo);
-    if (existingIds.has(suggestedId)) suggestedId += '-new';
-
-    results.push({
-      input: raw,
-      accessible: meta.ok,
-      httpStatus: meta.status,
-      duplicate: dup ? { id: dup.id, name: dup.name, repo: dup.repo, cat: dup.cat } : null,
-      repo: finalRepo,
-      path: parsed.path || undefined,
-      skill: parsed.skill || undefined,
-      suggestedId,
-      stars: meta.stars,
-      archived: meta.archived,
-      githubDesc: meta.githubDesc,
-      upstream: { upd: upsRow[0] || '', ver: upsRow[1] || '', verAt: upsRow[2] || '' },
-      authorCheck: evaluateAuthor(owner, meta.stars, finalRepo, !!dup, SKILLS, AUTHORS),
-      hasSkillMd: docs.hasSkillMd,
-      skillMdPreview: docs.skillMdPreview,
-      readmePreview: docs.readmePreview
-    });
+  const additions = [];
+  for (const input of inputs) {
+    const parsed = parseGithubInput(input);
+    const meta = await fetchRepoHtmlMeta(parsed.repo).catch(e => ({
+      ok: false, finalRepo: parsed.repo, error: e.message
+    }));
+    const repo = meta.finalRepo;
+    const s = { ...parsed, repo };
+    const duplicate = [...w.SKILLS, ...additions].find(x => skillKey(x) === skillKey(s));
+    const baseId = slugify(s.skill ? repo + '-' + s.skill : repo);
+    let id = baseId;
+    for (let n = 2; existingIds.has(id); n++) id = baseId + '-' + n;
+    existingIds.add(id);
+    const [ups, docs] = meta.ok ? await Promise.all([fetchOne(repo), fetchRepoDocs(s)]) : [null, {}];
+    const item = { input, accessible: meta.ok, httpStatus: meta.status, error: meta.error,
+      duplicate: duplicate ? { id: duplicate.id, name: duplicate.name, repo: duplicate.repo, cat: duplicate.cat,
+        inBatch: additions.includes(duplicate) } : null,
+      repo, path: s.path || undefined, skill: s.skill || undefined, suggestedId: id, stars: meta.stars,
+      archived: meta.archived, githubDesc: meta.githubDesc, ...docs,
+      upstream: ups ? { upd: ups.row[0], ver: ups.row[1], verAt: ups.row[2], partial: ups.error } : null };
+    results.push(item);
+    if (meta.ok && !meta.archived && !duplicate) additions.push({ ...s, id, stars: meta.stars });
   }
-
-  const report = {
-    inspectedAt: todayStr(),
-    totalSkillsBefore: SKILLS.length,
-    categories: CATS.map((c) => ({ key: c.key, name: c.name, desc: c.desc })),
-    existingConcepts: (taxonomy.concepts || []).map((c) => ({ id: c.id, label: c.label, polarity: !!c.polarity })),
+  const covers = inspectCovers(additions);
+  for (const s of results) {
+    s.from = parentFor(s, [...w.SKILLS, ...additions])?.id;
+    s.authorCheck = authorCheck(w, s.repo.split('/')[0], additions);
+    s.coverReview = covers.find(r => r.id === s.suggestedId);
+  }
+  console.log(JSON.stringify({
+    inspectedAt: todayStr(), totalSkillsBefore: w.SKILLS.length,
+    categories: w.CATS.map(({key, name, desc}) => ({ key, name, desc })),
+    existingConcepts: taxonomy.concepts.map(({id, label}) => ({ id, label })),
     items: results,
-    commitSchemaHint: {
-      repo: 'owner/repo',
-      id: 'kebab-case-id',
-      name: '中文短名（建议 4-16 字）',
-      cat: '11 个分类 key 之一',
-      desc: '40-120 字人话描述：先说产出什么，再说什么时候用',
-      tags: ['标签1', '标签2', '标签3'],
-      searchIntents: ['至少 4 条（推荐 5-8 条）用户真实会搜的痛点/场景口语短语，不加多余空格'],
-      searchAliases: ['2-5 条中英文别名/缩写/拼音'],
-      newAuthor: '(可选) { owner, name, kind: "creator"|"official", color?, note, aliases?: [...] }',
-      newTaxonomyTerms: '(可选) [{ conceptId, terms: [...] }]'
-    }
-  };
-  console.log(JSON.stringify(report, null, 2));
+    decision: '见 AGENTS.md，选 demoKey 或定制 coverArt，提供 4 条以上真实意图与 2–6 个别名。'
+  }, null, 2));
 }
 
 /* ---------- 写入辅助函数（严格保持原文件风格与 CRLF） ---------- */
@@ -347,6 +196,8 @@ function insertSkillsInDataJs(src, items, eol) {
     if (s.path) extras.push(`path: '${escJS(s.path)}'`);
     if (s.skill) extras.push(`skill: '${escJS(s.skill)}'`);
     if (s.from) extras.push(`from: '${escJS(s.from)}'`);
+    if (s.subs) extras.push('subs: ' + JSON.stringify(s.subs));
+    if (s.fit) extras.push("fit: 'contain'");
     const extraLine = extras.length ? `${eol}    ${extras.join(', ')},` : '';
     return [
       '  {',
@@ -382,20 +233,6 @@ function updateUpsInDataJs(src, upsMap, newFetched, eol) {
   return next;
 }
 
-function updateReadmeCounts(skillCount, authorCount) {
-  if (!fs.existsSync(README_PATH)) return false;
-  let md = fs.readFileSync(README_PATH, 'utf8');
-  const before = md;
-  md = md.replace(/(收录 \*\*)\d+(\*\* 个仓库 · \*\*\d+\*\* 个产出物分类 · \*\*)\d+(\*\* 位创作者)/, `$1${skillCount}$2${authorCount}$3`);
-  md = md.replace(/(data\.js\s+← )\d+( 条仓库主数据)/, `$1${skillCount}$2`);
-  if (md !== before) {
-    fs.writeFileSync(README_PATH, md, 'utf8');
-    return true;
-  }
-  return false;
-}
-
-/* ---------- 运行子脚本 ---------- */
 function runNodeScript(relScript, args = []) {
   execFileSync(process.execPath, [path.join(ROOT, relScript), ...args], {
     cwd: ROOT,
@@ -403,295 +240,192 @@ function runNodeScript(relScript, args = []) {
   });
 }
 
-/* ---------- 新条目即席搜索验收（确保搜自己的核心意图词能进 Top 3） ---------- */
-function verifyLiveSearchForNewItems(items) {
-  const sb = {};
-  vm.createContext(sb);
-  Object.defineProperty(sb, 'window', { value: sb, writable: true, configurable: true });
-  for (const rel of [
-    'site/assets/js/data.js',
-    'site/assets/js/pulse.js',
-    'site/assets/js/search-index.js',
-    'site/assets/js/search-engine.js'
-  ]) {
-    const p = path.join(ROOT, rel);
-    if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, 'utf8'), sb, { filename: path.basename(rel) });
-  }
-  const catMap = Object.fromEntries((sb.CATS || []).map((c) => [c.key, c]));
-  const authorMap = Object.fromEntries((sb.AUTHORS || []).map((a) => [a.owner.toLowerCase(), a]));
-  (sb.SKILLS || []).forEach((s) => {
-    s.catName = (catMap[s.cat] || {}).name || s.cat;
-    s.owner = s.repo.split('/')[0];
-    s.author = authorMap[s.owner.toLowerCase()] || null;
-  });
-  const engine = sb.SkillSearch.createEngine(sb.SKILLS || [], {
-    cats: sb.CATS || [],
-    searchIndex: sb.SEARCH_INDEX,
-    pulse: sb.PULSE
-  });
-
-  console.log('\n🔍 新条目即席搜索验收：');
-  let allGood = true;
-  for (const item of items) {
-    const probes = [item.name, ...item.searchIntents.slice(0, 3)];
-    let top3Hits = 0;
-    const summary = probes.map((q) => {
-      const res = engine.search(q).items;
-      const rank = res.findIndex((x) => x.skill.id === item.id) + 1;
-      if (rank >= 1 && rank <= 3) top3Hits++;
-      return `「${q}」→#${rank || '未中'}`;
-    }).join(' · ');
-    const ok = top3Hits >= 2;
-    if (!ok) allGood = false;
-    console.log(`  ${ok ? '✓' : '⚠'} [${item.id}] ${summary}`);
-  }
-  return allGood;
-}
-
-/* ---------- 子命令 2：commit ---------- */
-async function cmdCommit(fileArg, flags) {
-  const dry = flags.has('--dry');
-  const skipFetch = flags.has('--skip-fetch');
-  if (!fileArg) {
-    console.error('用法：node _tools/add-skill.mjs commit <decision.json | -> [--dry] [--skip-fetch]');
-    process.exit(1);
-  }
-  const rawText = fileArg === '-'
-    ? fs.readFileSync(0, 'utf8')
-    : fs.readFileSync(path.resolve(fileArg), 'utf8');
-  const parsed = JSON.parse(rawText);
-  const inputItems = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : [parsed]);
-  if (!inputItems.length) throw new Error('决策 JSON 为空');
-
-  const { src: origDataSrc, SKILLS, CATS, AUTHORS, UPS, UPS_FETCHED } = loadCurrentData();
-  const catKeys = new Set(CATS.map((c) => c.key));
-  const existingIds = new Set(SKILLS.map((s) => s.id));
-  const existingRepoSkills = new Set(SKILLS.map((s) => `${s.repo.toLowerCase()}::${String(s.skill || '').toLowerCase()}`));
-  const existingAuthors = new Set(AUTHORS.map((a) => a.owner.toLowerCase()));
-
-  const problems = [];
-  const batchIds = new Set();
-  const batchRepoSkills = new Set();
-  const normalized = [];
-
-  for (const raw of inputItems) {
-    const item = Object.assign({}, raw);
-    if (!item.repo) { problems.push('缺少 repo 字段'); continue; }
-    // 允许直接传 GitHub URL
-    if (/^https?:\/\//i.test(item.repo)) {
-      const p = parseGithubInput(item.repo);
-      item.repo = p.repo;
-      if (!item.path && p.path) item.path = p.path;
-      if (!item.skill && p.skill) item.skill = p.skill;
-    }
-    item.id = item.id ? String(item.id).trim() : slugify(item.skill ? `${item.repo}-${item.skill}` : item.repo);
-    if (!/^[a-z0-9-]+$/.test(item.id)) problems.push(`id 只能包含小写字母/数字/连字符：${item.id}`);
-    if (existingIds.has(item.id) || batchIds.has(item.id)) problems.push(`id 冲突：${item.id}`);
-    batchIds.add(item.id);
-
-    const rk = `${item.repo.toLowerCase()}::${String(item.skill || '').toLowerCase()}`;
-    if (existingRepoSkills.has(rk) || batchRepoSkills.has(rk)) problems.push(`仓库已存在：${item.repo}${item.skill ? ' / ' + item.skill : ''}`);
-    batchRepoSkills.add(rk);
-
-    if (!catKeys.has(item.cat)) problems.push(`分类非法（${item.cat}），合法值：${[...catKeys].join(', ')}`);
-    if (!item.name || String(item.name).trim().length < 2) problems.push(`缺少 name：${item.id}`);
-    if (!item.desc || item.desc.length < 20 || item.desc.length > 150) {
-      problems.push(`desc 长度需在 20–150 字之间（当前 ${item.desc ? item.desc.length : 0}）：${item.id}`);
-    }
-    if (!Array.isArray(item.tags) || item.tags.length !== 3 || item.tags.some((t) => !String(t).trim())) {
-      problems.push(`tags 必须是 3 个非空标签：${item.id}`);
-    }
-    if (!Array.isArray(item.searchIntents) || item.searchIntents.filter((x) => String(x).trim()).length < 4) {
-      problems.push(`searchIntents 必须至少提供 4 条用户痛点/场景口语短语（保障语义搜索召回）：${item.id}`);
-    }
-    item.searchIntents = (item.searchIntents || []).map((x) => String(x).trim()).filter(Boolean).slice(0, 10);
-    item.searchAliases = Array.isArray(item.searchAliases)
-      ? item.searchAliases.map((x) => String(x).trim()).filter(Boolean).slice(0, 8)
-      : [];
-
-    if (item.newAuthor) {
-      const a = item.newAuthor;
-      if (!a.owner || !a.name || !a.note) problems.push(`newAuthor 缺少 owner/name/note：${item.id}`);
-      if (a.kind && a.kind !== 'creator' && a.kind !== 'official') problems.push(`newAuthor.kind 只能是 creator 或 official：${a.owner}`);
-      if (a.owner && existingAuthors.has(a.owner.toLowerCase())) {
-        // 已存在则忽略新增，避免误报错
-        item.newAuthor = null;
-      }
-    }
-    normalized.push(item);
-  }
-
-  if (problems.length) {
-    console.error('❌ 决策单校验未通过：');
-    problems.forEach((p) => console.error('  - ' + p));
-    process.exit(1);
-  }
-
-  // 自动补齐未提供的 GitHub stars 与 upstream 动态
-  for (const item of normalized) {
-    if (typeof item.stars !== 'number' || !item.upstream) {
-      if (!skipFetch) {
-        const meta = await fetchRepoHtmlMeta(item.repo);
-        if (meta.ok) {
-          if (typeof item.stars !== 'number') item.stars = meta.stars;
-          if (meta.finalRepo && meta.finalRepo !== item.repo) item.repo = meta.finalRepo;
-        }
-        const upsRes = await fetchOne(item.repo);
-        item.upstream = (upsRes && Array.isArray(upsRes.row)) ? upsRes.row : ['', '', ''];
-      } else {
-        if (typeof item.stars !== 'number') item.stars = 0;
-        if (!item.upstream) item.upstream = [todayStr(), '', ''];
-      }
-    } else if (!Array.isArray(item.upstream)) {
-      item.upstream = [item.upstream.upd || '', item.upstream.ver || '', item.upstream.verAt || ''];
-    }
-  }
-
-  console.log(`✅ 校验通过，准备收录 ${normalized.length} 条 Skill：`);
-  normalized.forEach((s) => {
-    console.log(`  + [${s.id}] ${s.name} (${s.cat}) · ★ ${s.stars} · 意图 ${s.searchIntents.length} 条${s.newAuthor ? ' · +创作者 ' + s.newAuthor.name : ''}`);
-  });
-
-  if (dry) {
-    console.log('\n· --dry 预览模式，未写入任何文件。');
-    return;
-  }
-
-  // 备份将被直接修改的文件，任何一步失败立刻完整回滚
-  const backups = new Map();
-  for (const p of [DATA_PATH, SEED_PATH, ENRICH_PATH, TAXONOMY_PATH, README_PATH]) {
-    if (fs.existsSync(p)) backups.set(p, fs.readFileSync(p, 'utf8'));
-  }
-
+function normalize(raw, w, taxonomy) {
+  const parsed = parseGithubInput(raw.repo);
+  const item = { ...raw, repo: parsed.repo, path: raw.path || parsed.path, skill: raw.skill || parsed.skill };
+  if (parsed.path && parsed.path !== item.path) throw Error('链接与 path 不匹配 ' + raw.repo);
+  if (item.path && !item.skill) item.skill = item.path.split('/').at(-1);
+  item.id ||= slugify(item.repo + '-' + item.skill);
   try {
-    const eol = origDataSrc.includes('\r\n') ? '\r\n' : '\n';
-    let nextData = origDataSrc;
-    const upsNext = Object.assign({}, UPS);
-    const enrich = fs.existsSync(ENRICH_PATH) ? JSON.parse(fs.readFileSync(ENRICH_PATH, 'utf8')) : {};
-    const taxonomy = JSON.parse(fs.readFileSync(TAXONOMY_PATH, 'utf8'));
-    const addedAuthors = new Set();
-
-    // 1. 写入新创作者（如有）
-    for (const item of normalized) {
-      if (item.newAuthor && !addedAuthors.has(item.newAuthor.owner.toLowerCase())) {
-        const a = item.newAuthor;
-        const usedColors = {};
-        AUTHORS.forEach((x) => { usedColors[x.color] = (usedColors[x.color] || 0) + 1; });
-        const color = a.color || AUTHOR_PALETTE.slice().sort((x, y) => (usedColors[x] || 0) - (usedColors[y] || 0))[0];
-        nextData = insertAuthorInDataJs(nextData, {
-          owner: a.owner,
-          name: a.name,
-          kind: a.kind || 'creator',
-          color,
-          note: a.note
-        }, eol);
-        addedAuthors.add(a.owner.toLowerCase());
-        // 同步到 authorAliases，保障搜创作者中文名/拼音直接命中
-        taxonomy.authorAliases = taxonomy.authorAliases || {};
-        const aKey = a.owner.toLowerCase();
-        const prevAl = taxonomy.authorAliases[aKey] || [];
-        const mergedAl = Array.from(new Set([...prevAl, a.name, a.owner, ...(a.aliases || [])].filter(Boolean)));
-        taxonomy.authorAliases[aKey] = mergedAl;
-      }
+    validateCard(item, new Set(w.CATS.map(c => c.key)));
+    validateEditorial(item, taxonomy);
+    if (item.img || !!item.demoKey === !!item.coverArt) throw Error('请选择一张候选 demoKey 或提供 coverArt');
+    if (item.coverArt) {
+      if (item.fit) throw Error('fit 仅适用于真实演示图');
+      w.COVER_ART[item.id] = item.coverArt;
+      validateArt(item, item.coverArt, w);
     }
+  } catch (e) { throw Error('[' + item.id + '] ' + e.message); }
+  return item;
+}
 
-    // 2. 写入 SKILLS 与 UPS
-    nextData = insertSkillsInDataJs(nextData, normalized, eol);
-    for (const item of normalized) {
-      upsNext[item.repo] = item.upstream;
-    }
-    const fetchedAt = UPS_FETCHED || todayStr();
-    nextData = updateUpsInDataJs(nextData, upsNext, fetchedAt, eol);
-
-    fs.writeFileSync(DATA_PATH, nextData, 'utf8');
-    execFileSync(process.execPath, ['--check', DATA_PATH], { stdio: 'pipe' });
-
-    // 3. 同步 seed.json
-    if (fs.existsSync(SEED_PATH)) {
-      const seed = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8'));
-      seed.data = Object.assign({}, seed.data || {}, Object.fromEntries(normalized.map((s) => [s.repo, s.upstream])));
-      fs.writeFileSync(SEED_PATH, JSON.stringify(seed), 'utf8');
-    }
-
-    // 4. 写入 search-enrich.json 与可选 search-taxonomy.json 扩展词
-    for (const item of normalized) {
-      enrich[item.id] = { i: item.searchIntents, a: item.searchAliases };
-      if (Array.isArray(item.newTaxonomyTerms)) {
-        for (const nt of item.newTaxonomyTerms) {
-          if (!nt || !nt.conceptId || !Array.isArray(nt.terms)) continue;
-          const target = (taxonomy.concepts || []).find((c) => c.id === nt.conceptId);
-          if (target) {
-            target.terms = Array.from(new Set([...target.terms, ...nt.terms.map((x) => String(x).trim()).filter(Boolean)]));
-          }
-        }
-      }
-    }
-    enrich._meta = Object.assign({}, enrich._meta, { updated: todayStr() });
-    fs.writeFileSync(ENRICH_PATH, JSON.stringify(enrich, null, 2) + '\n', 'utf8');
-    fs.writeFileSync(TAXONOMY_PATH, JSON.stringify(taxonomy, null, 2) + '\n', 'utf8');
-
-    // 5. 同步 README.md 统计数字
-    const newSkillCount = SKILLS.length + normalized.length;
-    const newAuthorCount = AUTHORS.length + addedAuthors.size;
-    updateReadmeCounts(newSkillCount, newAuthorCount);
-
-    // 6. 单条安全增量抓取 SKILL.md 与演示图
-    const idArg = normalized.map((s) => s.id).join(',');
-    if (!skipFetch) {
-      console.log(`\n📥 增量抓取 SKILL.md / README（--ids ${idArg}）…`);
-      try { runNodeScript('_tools/fetch-skillmd.mjs', ['--ids', idArg]); }
-      catch (e) { console.warn('⚠ 抓取 SKILL.md 失败（不阻断收录）：', e.message); }
-
-      console.log(`\n🖼  增量抓取演示图（--ids ${idArg}）…`);
-      try { runNodeScript('_tools/fetch-demo-images.mjs', ['--ids', idArg]); }
-      catch (e) { console.warn('⚠ 抓取演示图失败（不阻断收录）：', e.message); }
-    }
-
-    // 7. 重建离线语义搜索索引 + 预渲染首屏与 SEO
-    console.log('\n🧠 重建离线语义搜索索引…');
-    runNodeScript('_tools/build-search-index.mjs');
-
-    console.log('\n📄 预渲染首屏卡片与全量 JSON-LD…');
-    runNodeScript('_tools/prerender.mjs');
-
-    console.log('\n📚 生成 P1 静态页面矩阵（场景指南 / 分类 / 创作者 / 详情页）…');
-    runNodeScript('_tools/build-pages.mjs');
-
-    console.log('\n🌐 同步 SEO / GEO 静态资产（sitemap / llms.txt / skills.json）…');
-    runNodeScript('_tools/build-seo.mjs');
-
-    // 8. 全站回归评测 + 新条目即席搜索 Top-3 断言
-    console.log('\n🧪 运行全站搜索质量回归评测…');
-    runNodeScript('_tools/eval-search.mjs', ['--strict']);
-    const searchOk = verifyLiveSearchForNewItems(normalized);
-
-    console.log(`\n🎉 收录完成！当前全站共 ${newSkillCount} 条 Skill · ${newAuthorCount} 位创作者` +
-      (searchOk ? ' · 语义搜索验证全部通过' : ' · ⚠ 请检查上方搜索排名提示并按需补充意图词'));
-  } catch (err) {
-    // 任一环节失败则完整回滚核心数据文件
-    for (const [p, content] of backups.entries()) {
-      fs.writeFileSync(p, content, 'utf8');
-    }
-    console.error('\n❌ 收录流程异常，已自动回滚核心文件：', err.message || err);
-    process.exit(1);
+function checkUnique(w, list) {
+  const keys = new Set(w.SKILLS.map(skillKey));
+  const ids = new Set(w.SKILLS.map(s => s.id));
+  for (const s of list) {
+    if (ids.has(s.id)) throw Error('id 冲突 ' + s.id);
+    if (keys.has(skillKey(s))) throw Error('重复收录 ' + skillKey(s));
+    keys.add(skillKey(s));
+    ids.add(s.id);
   }
 }
 
-/* ---------- CLI 入口 ---------- */
-const [, , sub, ...rest] = process.argv;
-const flags = new Set(rest.filter((a) => a.startsWith('--')));
-const pos = rest.filter((a) => !a.startsWith('--'));
+async function refreshItems(w, list) {
+  const byRepo = new Map();
+  for (const s of list) {
+    const key = s.repo.toLowerCase();
+    if (!byRepo.has(key)) {
+      const meta = await fetchRepoHtmlMeta(s.repo);
+      if (!meta.ok || meta.archived) throw Error(s.repo + ' 不可访问或已归档，暂不收录');
+      const repo = w.SKILLS.find(x => x.repo.toLowerCase() === meta.finalRepo.toLowerCase())?.repo || meta.finalRepo;
+      if (!Number.isSafeInteger(meta.stars) || meta.stars < 0) throw Error(repo + ' 未能核实 Star 数，请重新 inspect');
+      const ups = await fetchOne(repo, { prevRow: w.UPS[repo] });
+      if (!ups.row[0]) throw Error(repo + ' 未能核实最近提交日期，请重试');
+      if (ups.error) console.warn(repo + ' 部分上游元数据不可用，沿用已知值或留空');
+      byRepo.set(key, { repo, stars: meta.stars, upstream: ups.row });
+    }
+    Object.assign(s, byRepo.get(key));
+  }
+  checkUnique(w, list);
+  for (const s of list) {
+    const from = parentFor(s, [...w.SKILLS, ...list])?.id;
+    if (s.from && from !== s.from) throw Error(s.id + ' 父卡不在同一仓库');
+    s.from = from;
+  }
+}
 
-if (sub === 'inspect') {
-  cmdInspect(pos).catch((e) => { console.error('❌ inspect 失败：', e.message || e); process.exit(1); });
-} else if (sub === 'commit') {
-  cmdCommit(pos[0], flags).catch((e) => { console.error('❌ commit 失败：', e.message || e); process.exit(1); });
-} else {
-  console.log([
-    'Skill 指北 · 新增 Skill 统一流水线',
-    '',
-    '用法：',
-    '  node _tools/add-skill.mjs inspect <github-url> [url2 ...]     # 侦察仓库与作者状态',
-    '  node _tools/add-skill.mjs commit <decision.json | -> [--dry]  # 校验、写入、同步搜索与预渲染'
-  ].join('\n'));
+function updateCovers(w, list, sourceRoot) {
+  const dir = path.join(ROOT, 'site/assets/js');
+  const artFile = path.join(dir, 'cover-art.js');
+  const artLines = [];
+  const sources = w.DEMO_SOURCES || {};
+  for (const item of list) {
+    if (item.coverArt) {
+      artLines.push('  ' + JSON.stringify(item.id) + ': ' + JSON.stringify(item.coverArt));
+    } else {
+      const { buf, file, source } = selectedCandidate(sourceRoot, item);
+      if (Object.values(sources).includes(source)) throw Error(item.id + ' 已有其他条目使用该原图，请另选');
+      fs.writeFileSync(path.join(ROOT, 'site/assets/img', file), buf, { flag: 'wx' });
+      w.DEMO_IMGS[item.id] = file;
+      sources[item.id] = source;
+    }
+  }
+  if (artLines.length) {
+    const src = fs.readFileSync(artFile, 'utf8');
+    const eol = src.includes('\r\n') ? '\r\n' : '\n';
+    if (!/\n};\s*$/.test(src)) throw Error('cover-art.js 结构异常');
+    fs.writeFileSync(artFile, src.replace(/,?\r?\n};\s*$/, () =>
+      ',' + eol + artLines.join(',' + eol) + eol + '};' + eol));
+  }
+  if (list.some(s => s.demoKey)) writeDemos(path.join(dir, 'demo-images.js'), w.DEMO_IMGS, sources);
+}
+
+function updateCatalog(w, items, taxonomy) {
+  let src = fs.readFileSync(DATA_PATH, 'utf8');
+  const eol = src.includes('\r\n') ? '\r\n' : '\n';
+  const enrichment = JSON.parse(fs.readFileSync(ENRICH_PATH, 'utf8'));
+  const seed = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8'));
+  const authors = new Set();
+  // 已有合集首次补齐明细，必须能逐一对应到同仓的子卡，避免把其他仓库的说明写进父卡。
+  for (const s of items.filter(item => item.parentCatalog)) {
+    const parent = w.SKILLS.find(p => p.id === s.from && p.repo === s.repo);
+    if (!parent || parent.cat !== 'pack' || parent.subs) throw Error('父卡不存在或已有明细 ' + s.id);
+    const { desc, subs } = s.parentCatalog;
+    validateCard({ ...parent, desc, subs, searchIntents:s.searchIntents, searchAliases:s.searchAliases },
+      new Set(w.CATS.map(c => c.key)));
+    const dirs = [...w.SKILLS, ...items].filter(x => x.from === parent.id).map(x => x.path.split('/').slice(2).join('/'));
+    if (!subs || subs.length !== dirs.length || !subs.every(x => dirs.includes(x.dir))) throw Error('合集明细与子卡不一致');
+    const start = src.indexOf("id: '" + parent.id + "', name:");
+    const previous = "desc: '" + escJS(parent.desc) + "',";
+    const at = src.indexOf(previous, start);
+    if (start < 0 || at < 0 || at > src.indexOf('tags:', start)) throw Error('未找到父卡文案 ' + parent.id);
+    src = src.slice(0, at) + "desc: '" + escJS(desc) + "'," + eol + '    subs: ' + JSON.stringify(subs) + ',' + src.slice(at + previous.length);
+    parent.subs = subs;
+  }
+  for (const s of items) {
+    const owner = ownerOf(s);
+    const check = authorCheck(w, s.repo.split('/')[0], items);
+    const a = s.newAuthor;
+    if (a) {
+      if (check.author || authors.has(owner)) throw Error('重复声明作者 ' + owner);
+      if (ownerOf({repo:a.owner}) !== owner || (check.suggested?.kind !== a.kind && s.authorOverride !== true)) {
+        throw Error(owner + ' 不符合该作者类型的准入条件，' + check.reason);
+      }
+      const used = w.AUTHORS.map(x => x.color);
+      const color = a.color || AUTHOR_PALETTE.find(x => !used.includes(x)) || AUTHOR_PALETTE[authors.size % AUTHOR_PALETTE.length];
+      src = insertAuthorInDataJs(src, { ...a, color }, eol);
+      authors.add(owner);
+      taxonomy.authorAliases[owner] = [...new Set([...(taxonomy.authorAliases[owner] || []), a.name, a.owner, ...(a.aliases || [])])];
+    }
+    w.UPS[s.repo] = seed.data[s.repo] = s.upstream;
+    enrichment[s.id] = { i: s.searchIntents, a: s.searchAliases };
+    for (const nt of s.newTaxonomyTerms || []) {
+      const target = taxonomy.concepts.find(c => c.id === nt.conceptId);
+      target.terms = [...new Set([...target.terms, ...nt.terms])];
+    }
+    console.log('[' + s.id + '] ' + s.name + ' · ' + owner + ' ' + check.before.count + ' → ' + check.after.count +
+      ' 张卡片，' + check.after.repoCount + ' 个仓库，★ ' + check.after.totalStars + ' · ' + check.status);
+  }
+  src = insertSkillsInDataJs(src, items, eol);
+  fs.writeFileSync(DATA_PATH, updateUpsInDataJs(src, w.UPS, w.UPS_FETCHED, eol));
+  fs.writeFileSync(SEED_PATH, JSON.stringify(seed));
+  enrichment._meta = { ...enrichment._meta, updated: todayStr() };
+  fs.writeFileSync(ENRICH_PATH, JSON.stringify(enrichment, null, 2) + '\n');
+  if (authors.size || items.some(s => s.newTaxonomyTerms?.length)) {
+    fs.writeFileSync(TAXONOMY_PATH, JSON.stringify(taxonomy, null, 2) + '\n');
+  }
+  const updated = loadCurrentData();
+  if (updated.SKILLS.length !== w.SKILLS.length + items.length || updated.AUTHORS.length !== w.AUTHORS.length + authors.size) {
+    throw Error('写入后卡片或作者数量不符');
+  }
+  const readme = fs.readFileSync(README_PATH, 'utf8');
+  if (!readme.includes(readmeStats(w))) throw Error('README 原计数与数据不符');
+  fs.writeFileSync(README_PATH, readme.replace(readmeStats(w), readmeStats(updated)));
+}
+
+// 通过动态导入让脚本、子进程与所有输出路径都指向隔离副本。
+export async function collect(input, sourceRoot) {
+  const w = loadCurrentData();
+  const taxonomy = JSON.parse(fs.readFileSync(TAXONOMY_PATH, 'utf8'));
+  const items = input.map(raw => normalize(raw, w, taxonomy));
+  checkUnique(w, items);
+  await refreshItems(w, items);
+  updateCovers(w, items, sourceRoot);
+  updateCatalog(w, items, taxonomy);
+  const ids = items.map(s => s.id).join(',');
+  const sources = [ids, ...items.filter(s => s.parentCatalog).map(s => s.from)];
+  runNodeScript('_tools/fetch-skillmd.mjs', ['--ids', sources.join(',')]);
+  runNodeScript('_tools/build-search-index.mjs');
+  runNodeScript('_tools/prerender.mjs');
+  runNodeScript('_tools/prerender.mjs', ['--check']);
+  runNodeScript('_tools/build-pages.mjs');
+  runNodeScript('_tools/build-seo.mjs');
+  runNodeScript('_tools/build-skill-compass.mjs');
+  runNodeScript('_tools/verify-skills.mjs', ['--ids', ids]);
+  runNodeScript('_tools/eval-search.mjs', ['--strict']);
+  execFileSync(process.execPath, ['--test', '_tools/skill-compass.test.mjs'], { cwd: ROOT, stdio: 'inherit' });
+}
+
+async function main([command, ...args]) {
+  if (command === 'inspect') return cmdInspect(args);
+  if (command === 'verify') return runNodeScript('_tools/verify-skills.mjs', args);
+  if (command !== 'commit') throw Error('用法：node _tools/add-skill.mjs inspect <url...> | commit <JSON 文件或 -> [--dry] | verify [--ids a,b]');
+  const dry = args.includes('--dry');
+  const files = args.filter(x => x !== '--dry');
+  if (files.length !== 1 || files[0].startsWith('--')) throw Error('请指定决策文件或 -，仅支持 --dry，不能跳过抓取与验收');
+  const data = JSON.parse(fs.readFileSync(files[0] === '-' ? 0 : files[0], 'utf8').replace(/^\uFEFF/, ''));
+  const input = Array.isArray(data) ? data : data.items || [data];
+  if (!Array.isArray(input) || !input.length) throw Error('决策列表为空');
+  await stageCollection(ROOT, dry, async stage => {
+    const worker = await import(pathToFileURL(path.join(stage, '_tools/add-skill.mjs')).href);
+    await worker.collect(input, ROOT);
+  });
+  console.log(dry ? '预演通过，未写回任何文件。' : '本地收录完成，共 ' + input.length + ' 张卡片，尚未发布。');
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2)).catch(e => {
+    console.error('收录操作失败，' + e.message);
+    process.exitCode = 1;
+  });
 }

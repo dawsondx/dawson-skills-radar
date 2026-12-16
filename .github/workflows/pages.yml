@@ -74,6 +74,22 @@ jobs:
       - name: 刷新本周安装热度风向标
         continue-on-error: true
         run: node _tools/fetch-pulse.mjs || echo '⚠ 风向标抓取失败，沿用上次快照'
+      - name: 生成 Skill 指北目录和两种下载包，验证选型
+        run: |
+          node _tools/build-skill-compass.mjs
+          node --test _tools/skill-compass.test.mjs
+      - name: 核对全站产物，并逐条验收本次新增的 Skill
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          node _tools/prerender.mjs --check
+          node _tools/eval-search.mjs --strict
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            node _tools/add-skill.mjs verify --base "$BASE_SHA"
+          else
+            node _tools/add-skill.mjs verify
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

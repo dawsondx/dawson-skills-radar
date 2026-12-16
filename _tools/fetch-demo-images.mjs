@@ -12,10 +12,12 @@
  * 用法：
  *   node _tools/fetch-demo-images.mjs --limit 10        # 先试 10 个
  *   node _tools/fetch-demo-images.mjs                   # 全量
- *   node _tools/fetch-demo-images.mjs --dry             # 只打印结果，不下载不写盘
+ *   node _tools/fetch-demo-images.mjs --dry             # 只验证，不写盘
+ *   node _tools/fetch-demo-images.mjs --preview --ids a,b # 候选仅存于 _data/cover-review
  *   node _tools/fetch-demo-images.mjs --ids a,b,c       # 指定条目
  */
 
+import { reviewCandidate, isImageSource, writeDemos } from './cover-review.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -30,6 +32,7 @@ const OUT_JSON = path.join(ROOT, '_data', 'demo-images.json');
 const args = process.argv.slice(2);
 const flag = (k) => args.includes(k);
 const val = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const PREVIEW = flag('--preview');
 const DRY = flag('--dry');
 const LIMIT = Number(val('--limit', 0)) || 0;
 const ONLY = (val('--ids', '') || '').split(',').filter(Boolean);
@@ -47,7 +50,7 @@ function loadSkills() {
   return sb.SKILLS || [];
 }
 
-const READMES = ['README.md', 'readme.md', 'Readme.md', 'README.MD', 'README.markdown', 'README.rst'];
+const READMES = ['README.md', 'README.zh-CN.md', 'README_CN.md', 'readme.md', 'Readme.md', 'README.MD', 'README.markdown', 'README.rst'];
 
 async function getText(url) {
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -72,6 +75,9 @@ function extractImages(md, base) {
     if (!u || u.startsWith('data:')) return;
     if (/^(mailto:|javascript:)/i.test(u)) return;
     try { u = new URL(u, base).href; } catch (e) { return; }
+    if (!isImageSource(u)) return;
+    u = u.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\//, 'https://raw.githubusercontent.com/$1/');
+    if (out.some(c => c.url === u)) return;
     out.push({ url: u, alt: alt || '' });
   };
   let m;
@@ -139,7 +145,9 @@ function dims(buf, ext) {
 function score(cand) {
   let u;
   try { u = new URL(cand.url); } catch (e) { return -99; }
-  const p = decodeURIComponent(u.pathname);
+  let p;
+  try { p = decodeURIComponent(u.hostname === 'raw.githubusercontent.com' ? u.pathname.split('/').slice(4).join('/') : u.pathname); }
+  catch { return -99; }
   const ext = (p.split('.').pop() || '').toLowerCase();
   // GitHub 的贴图地址（user-attachments / private-user-images）不带扩展名，只能靠 content-type 判断
   const attach = /\/user-attachments\/assets\//.test(p) || /private-user-images\.githubusercontent\.com/.test(u.host);
@@ -162,11 +170,21 @@ async function probe(url) {
     if (!ct.startsWith('image/')) return null;
     const len = Number(res.headers.get('content-length') || 0);
     if (len && (len < MIN_BYTES || len > MAX_BYTES)) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of res.body) {
+      if ((size += chunk.length) > MAX_BYTES) return null;
+      chunks.push(chunk);
+    }
+    const buf = Buffer.concat(chunks);
     if (buf.length < MIN_BYTES || buf.length > MAX_BYTES) return null;
-    const ext = (ct.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
-    if (ext === 'svg') return null;
+    const ext = ct.split(';')[0].split('/')[1].replace('jpeg', 'jpg');
+    const valid = { png: buf.toString('hex', 0, 8) === '89504e470d0a1a0a',
+      gif: /^GIF8[79]a/.test(buf.toString('ascii', 0, 6)), jpg: buf.toString('hex', 0, 3) === 'ffd8ff',
+      webp: buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP' };
+    if (valid[ext] !== true) return null;
     const d = dims(buf, ext);
+    if (!d) return null;
     // 尺寸闸门：宽度 <480、太扁（banner）或接近正方形的小图（收款码/logo）都判为不是效果图
     if (d) {
       if (d.w < 480 || d.h < 200) return null;
@@ -193,9 +211,9 @@ async function work(s) {
 }
 
 async function workInner(s) {
-  const repoBase = 'https://raw.githubusercontent.com/' + s.repo + '/HEAD/';
-  const subDir = s.path ? s.path.replace(/^tree\/[^/]+\//, '').replace(/^\/+|\/+$/g, '') : '';
-  const bases = subDir ? [repoBase + subDir + '/', repoBase] : [repoBase];
+  const dir = s.path ? s.path.replace(/^tree\//, '').replace(/\/+$/, '') : 'HEAD';
+  const repoBase = 'https://raw.githubusercontent.com/' + s.repo + '/' + dir + '/';
+  const bases = [repoBase];
   let md = null;
   let base = repoBase;
   let usedReadme = '';
@@ -216,14 +234,21 @@ async function workInner(s) {
 
   if (!cands.length) return { id: s.id, status: 'no-image' };
 
+  const candidates = [];
   for (const c of cands) {
     const got = await probe(c.url);
     if (!got) continue;
+    if (PREVIEW) {
+      const item = reviewCandidate(ROOT, s, got, c.url, base + usedReadme);
+      if (!candidates.some(a => a.demoKey === item.demoKey)) candidates.push(item);
+      if (candidates.length === 3) break;
+      continue;
+    }
     const file = safeName(s) + '.' + got.ext;
     if (!DRY) fs.writeFileSync(path.join(IMG_DIR, file), got.buf);
     return { id: s.id, status: DRY ? 'would-add' : 'added', file, bytes: got.buf.length, source: c.url, readme: usedReadme };
   }
-  return { id: s.id, status: 'all-404' };
+  return { id: s.id, status: candidates.length ? 'review' : 'all-404', candidates };
 }
 
 async function pool(items, n, fn) {
@@ -234,14 +259,18 @@ async function pool(items, n, fn) {
       const idx = i++;
       out[idx] = await fn(items[idx], idx);
       const r = out[idx];
-      process.stdout.write(r && r.status !== 'added' && r.status !== 'would-add' ? '·' : '+');
+      process.stderr.write(r && r.status !== 'added' && r.status !== 'would-add' ? '·' : '+');
     }
   });
   await Promise.all(runners);
   return out;
 }
 
-const SKILLS = loadSkills();
+if (flag('--stdin') && !PREVIEW) throw Error('--stdin 仅用于查看候选');
+const SKILLS = flag('--stdin') ? JSON.parse(fs.readFileSync(0, 'utf8')) : loadSkills();
+if ((flag('--ids') || PREVIEW) && (!ONLY.length || ONLY.some(id => !SKILLS.some(s => s.id === id)))) {
+  throw Error('请用 --ids 指定有效条目');
+}
 let targets = SKILLS.filter((s) => !s.img);
 if (ONLY.length) targets = targets.filter((s) => ONLY.includes(s.id));
 if (LIMIT) targets = targets.slice(0, LIMIT);
@@ -250,6 +279,9 @@ console.error(`待补图 ${targets.length} 个仓库，并发 ${CONCURRENCY}\n`)
 const results = await pool(targets, CONCURRENCY, work);
 console.error('\n');
 
+if (PREVIEW) {
+  console.log(JSON.stringify(results, null, 2));
+} else {
 const added = results.filter((r) => r && (r.status === 'added' || r.status === 'would-add'));
 const bucket = {};
 results.forEach((r) => { if (r) bucket[r.status] = (bucket[r.status] || 0) + 1; });
@@ -257,38 +289,18 @@ results.forEach((r) => { if (r) bucket[r.status] = (bucket[r.status] || 0) + 1; 
 console.log(JSON.stringify({ bucket, added: added.length }, null, 1));
 added.forEach((r) => console.log(`  + ${r.id.padEnd(28)} ${(r.bytes / 1024).toFixed(0)}KB  ${r.source.slice(0, 100)}`));
 
-function loadExistingDemoImgs() {
-  const map = {};
-  // 优先从已提交进仓库的 site/assets/js/demo-images.js 读取，避免干净克隆缺少 _data/ 时误清空全量映射
-  if (fs.existsSync(OUT_JS)) {
-    try {
-      const sb = {};
-      vm.createContext(sb);
-      Object.defineProperty(sb, 'window', { value: sb, writable: true, configurable: true });
-      vm.runInContext(fs.readFileSync(OUT_JS, 'utf8'), sb, { filename: 'demo-images.js' });
-      Object.assign(map, sb.DEMO_IMGS || {});
-    } catch (e) {}
+if (!DRY && added.length) {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(OUT_JS, 'utf8'), { window });
+  const { DEMO_IMGS: map, DEMO_SOURCES: sources = {} } = window;
+  for (const r of added) {
+    map[r.id] = r.file;
+    sources[r.id] = r.source;
   }
-  return map;
-}
-
-if (!DRY) {
-  // 已有映射（以仓库里的 demo-images.js 为真相源）+ 本轮新增，写成前端可直接吃的一张表
-  let prev = {};
-  try { prev = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')); } catch (e) {}
-  const map = loadExistingDemoImgs();
-  Object.keys(prev).forEach((k) => { if (!map[k] && prev[k] && prev[k].file) map[k] = prev[k].file; });
-  added.forEach((r) => { if (r.file) map[r.id] = r.file; });
+  writeDemos(OUT_JS, map, sources);
   fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
-  fs.writeFileSync(OUT_JSON, JSON.stringify(
-    Object.fromEntries(Object.entries(map).sort(([a], [b]) => a.localeCompare(b)).map(([id, file]) => {
-      const hit = added.find((a) => a.id === id);
-      return [id, { file, source: hit ? hit.source : (prev[id] && prev[id].source) || '' }];
-    })), null, 1), 'utf8');
-  const sortedMap = Object.fromEntries(Object.entries(map).sort(([a], [b]) => a.localeCompare(b)));
-  fs.writeFileSync(OUT_JS,
-    '/* 补图清单 · 由 _tools/fetch-demo-images.mjs 生成，别手改\n' +
-    '   只收录 data.js 里本来没有 img 的仓库；加载后由 app.js 合并进 SKILLS */\n' +
-    'window.DEMO_IMGS = ' + JSON.stringify(sortedMap, null, 0) + ';\n', 'utf8');
-  console.log(`\n→ ${path.relative(ROOT, OUT_JS)}（${Object.keys(sortedMap).length} 条）`);
+  fs.writeFileSync(OUT_JSON, JSON.stringify(Object.fromEntries(
+    Object.entries(map).map(([id, file]) => [id, { file, source: sources[id] || '' }])
+  ), null, 1));
+}
 }

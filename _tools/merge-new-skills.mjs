@@ -1,26 +1,13 @@
 #!/usr/bin/env node
-/**
- * 把 _data/new_batch_*.json 里的新条目并进 site/assets/js/data.js
- *
- * 做四件事：
- *   1. 修正已改名的仓库地址（旧链接仍会 301，但站点应指向现用地址）
- *   2. 校验新条目：分类合法 / 不与现有 repo 冲突 / id 唯一 / 字段齐全
- *   3. 按现有代码风格追加到 SKILLS 数组末尾（单独一段，标日期）
- *   4. 自检 data.js 语法
- *
- * 用法：
- *   node _tools/merge-new-skills.mjs           # 预览，不写盘
- *   node _tools/merge-new-skills.mjs --write   # 写盘
- */
+// 旧批次只提供只读预览。正式新增统一走 add-skill.mjs。
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'site', 'assets', 'js', 'data.js');
-const WRITE = process.argv.includes('--write');
+if (process.argv.includes('--write')) throw Error('请使用 node _tools/add-skill.mjs inspect 和 commit，旧脚本仅供预览');
 
 /* ---------- 1. 已改名的仓库：旧地址 -> 现用地址 ---------- */
 const RENAMED = {
@@ -133,18 +120,5 @@ const next = head + crlf(',' + block) + src.slice(skillsEnd);
 const total = (next.match(/\bid:\s*'/g) || []).length;
 console.log(`条目总数：${(src.match(/\bid:\s*'/g) || []).length} -> ${total}`);
 
-if (!WRITE) {
-  console.log('\n预览模式，未写盘。加 --write 生效。');
-  console.log(block.slice(0, 600) + '\n  …');
-  process.exit(0);
-}
-
-fs.writeFileSync(DATA, next, 'utf8');
-try {
-  execFileSync(process.execPath, ['--check', DATA], { stdio: 'pipe' });
-  console.log('已写入 data.js，语法自检通过。');
-} catch (e) {
-  fs.writeFileSync(DATA, src, 'utf8');
-  console.error('语法自检失败，已回滚：\n' + (e.stderr || e.message));
-  process.exit(1);
-}
+console.log('仅预览，收录请使用 _tools/add-skill.mjs。');
+console.log(block.slice(0, 600) + '\n  …');

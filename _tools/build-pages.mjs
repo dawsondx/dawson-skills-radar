@@ -102,13 +102,11 @@ export function loadSiteBundle() {
   ).map((a) => {
     const slug = a.owner.toLowerCase();
     const list = SKILLS.filter((s) => s.ownerSlug === slug).sort((x, y) => (y.stars || 0) - (x.stars || 0));
-    const totalStars = list.reduce((sum, s) => sum + (s.stars || 0), 0);
     return {
       ...a,
       slug,
       skills: list,
-      count: list.length,
-      totalStars,
+      ...CT.authorStats(list),
       pagePath: `/author/${encodeURIComponent(slug)}/`,
       pageUrl: `${SITE_URL}author/${encodeURIComponent(slug)}/`
     };
@@ -675,7 +673,7 @@ function renderCategoryPage(cat, bundle) {
 
   const bodyHtml = `${renderBreadcrumbHtml(crumbs)}
 <section class="sp-hero">
-  <div class="sp-kicker"><i class="sp-dot" style="background:${esc(cat.color)}"></i>按产出物分类 · 共 ${list.length} 个仓库</div>
+  <div class="sp-kicker"><i class="sp-dot" style="background:${esc(cat.color)}"></i>按产出物分类 · 共 ${list.length} 张技能卡片</div>
   <h1>${esc(cat.name)}开源 Agent Skills 精选合集</h1>
   <p class="sp-lead">${esc(cat.desc)}。本页汇总 Skill 指北收录的全部 ${list.length} 个「${esc(cat.name)}」开源 Skill（按 GitHub Stars 排序），代表项目包括 ${esc(topNames)}。</p>
   <div class="sp-meta-row">
@@ -723,7 +721,7 @@ function renderAuthorPage(author, bundle) {
     { name: `${author.name} 作品集`, href: author.pagePath, url: canonical }
   ];
   const topNames = author.skills.slice(0, 4).map((s) => s.name).join('、');
-  const desc = `${author.name}（GitHub @${author.owner}）在 Skill 指北共收录 ${author.count} 个开源 Agent Skills，累计 ★ ${fmtStars(author.totalStars)}。代表方向：${author.note}，涵盖 ${topNames} 等，附完整速查表与一键安装命令。`;
+  const desc = `${author.name}（GitHub @${author.owner}）在 Skill 指北共收录 ${author.count} 张技能卡片，来自 ${author.repoCount} 个独立仓库，累计 ★ ${fmtStars(author.totalStars)}。代表方向：${author.note}，涵盖 ${topNames} 等，附完整速查表与一键安装命令。`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -775,7 +773,7 @@ function renderAuthorPage(author, bundle) {
 <section class="sp-hero">
   <div class="sp-kicker" style="background:var(--paper-2);color:${esc(author.color)};border:1px solid var(--line)">${esc(kindLabel)} · @${esc(author.owner)}</div>
   <h1>${esc(author.name)} 开源 Agent Skills 全集汇总</h1>
-  <p class="sp-lead">${esc(author.note)}。本站共收录 <b>${author.count} 个</b> ${esc(author.name)} 开源仓库（累计 <b>★ ${esc(fmtStars(author.totalStars))}</b>），按 Stars 整理成一页速查表与一键安装入口。</p>
+  <p class="sp-lead">${esc(author.note)}。本站共收录 <b>${author.count} 张技能卡片</b>，来自 ${author.repoCount} 个独立仓库，合计 <b>★ ${esc(fmtStars(author.totalStars))}</b>。${author.lastUpdated ? '最近一次作品更新于 ' + esc(author.lastUpdated) + '。' : ''}</p>
   <div class="sp-meta-row">
     <span>GitHub：<a href="https://github.com/${esc(author.owner)}" target="_blank" rel="noopener">github.com/${esc(author.owner)} ↗</a></span>
     <span>最近同步：<b>${esc(UPS_FETCHED)}</b></span>
@@ -819,7 +817,7 @@ function renderAuthorPage(author, bundle) {
 </section>`;
 
   return renderShell({
-    title: `${author.name} 开源 Agent Skills 汇总（共 ${author.count} 个仓库）· Skill 指北`,
+    title: `${author.name} 开源 Agent Skills 汇总（${author.count} 张卡片 · ${author.repoCount} 个仓库）· Skill 指北`,
     description: desc,
     keywords: [author.name, `${author.name} Skills`, `${author.name} 开源 Skill`, author.owner, 'Agent Skills', ...author.skills.slice(0, 4).map((s) => s.name)],
     canonical,
@@ -986,7 +984,7 @@ function renderAboutPage(bundle) {
     { name: 'Skill 指北', href: '/', url: SITE_URL },
     { name: '关于本站与收录标准', href: '/about/', url: canonical }
   ];
-  const desc = `Skill 指北（skills.dawsondx.top）是由 Dawson 独立选题、设计与长期维护的开源 Agent Skills 中文精选导航库：收录 ${SKILLS.length} 个仓库、${CATS.length} 类产出物、${AUTHORS.length} 位创作者与官方，每日自动刷新上游快照。`;
+  const desc = `Skill 指北（skills.dawsondx.top）是由 Dawson 独立选题、设计与长期维护的开源 Agent Skills 中文精选导航库：收录 ${SKILLS.length} 张技能卡片、${CATS.length} 类产出物、${AUTHORS.length} 位创作者与官方，每日自动刷新上游快照。`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1019,7 +1017,7 @@ function renderAboutPage(bundle) {
   <h1>什么是 Skill 指北（skills.dawsondx.top）？</h1>
   <p class="sp-lead"><strong>Skill 指北</strong>是面向 Claude Code、Cursor、Codex、Gemini CLI 等 AI Agent 的开源 Skills 中文精选导航库，由 <strong>Dawson</strong>（公众号「Dawson聊AI提效」主理人）独立选题、整理、设计与长期维护。</p>
   <div class="sp-meta-row">
-    <span>收录规模：<b>${SKILLS.length} 个开源仓库</b></span>
+    <span>收录规模：<b>${SKILLS.length} 张卡片 · ${new Set(SKILLS.map(s => s.repo.toLowerCase())).size} 个仓库</b></span>
     <span>分类维度：<b>${CATS.length} 个最终交付物</b></span>
     <span>精选创作者与官方：<b>${AUTHORS.length} 位</b></span>
     <span>最新快照：<b>${esc(UPS_FETCHED)}</b></span>

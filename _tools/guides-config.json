@@ -11,6 +11,12 @@
       "seoDesc": "实测精选 8 个 Claude Code、Cursor、Codex 做 PPT 的开源 Agent Skills：涵盖可编辑原生 PPTX（PPT Master、Anthropic 官方 PPTX、Gorden PPT）与发布会级 HTML 网页幻灯片（Frontend Slides、归藏 PPT、HTML PPT Studio），附横向对比表与一键安装命令。",
       "keywords": ["做 PPT Skill", "Claude Code 做 PPT", "原生可编辑 PPTX Skill", "HTML 网页幻灯片", "PPT Master", "Frontend Slides", "归藏 PPT"],
       "query": "做PPT",
+      "selections": [
+        { "queries": ["做PPT", "制作幻灯片"], "picks": ["ppt-master", "frontend-slides"], "signals": [["PPT", "幻灯片", "演示文稿"]] },
+        { "queries": ["可编辑PPTX", "可编辑PPT", "原生PPTX"], "picks": ["ppt-master", "anthropics-pptx"], "signals": [["PPTX", "PowerPoint", "可编辑PPT"], ["可编辑", "原生", "编辑PPT"]] },
+        { "queries": ["公司模板", "套PPT模板", "企业模板"], "picks": ["ppt-master", "anthropics-pptx"], "signals": [["公司模板", "企业模板", "模板复用", "套模板", "套用模板", "公司PPT模板", "potx"]] },
+        { "queries": ["网页幻灯片", "网页PPT", "HTML演示"], "picks": ["frontend-slides", "guizang-ppt", "html-ppt"], "signals": [["HTML", "网页", "浏览器"], ["幻灯片", "PPT", "演示", "deck"]] }
+      ],
       "relatedCats": ["slides"],
       "tldr": "AI 做 PPT 分两条路线：甲方或团队要继续编辑的原生 .pptx 原件，首选 PPT Master（支持喂公司模板复用）或 Anthropic 官方 PPTX，国企大厂中文汇报选 Gorden PPT；线上分享、技术演示或发布会追求高视觉质感，首选 Frontend Slides、归藏 PPT 或 HTML PPT Studio。",
       "decisions": [
@@ -54,6 +60,11 @@
       "seoDesc": "精选 8 个中文与英文去 AI 味、消除模板腔、提升活人感的开源 Agent Skills：对比中文去 AI 味（Humanizer-zh）、Lieflat 去 AI 味、活人感写作、Oil Tone、Humanizer、Stop Slop 与 Hallmark 网页去 AI 味，附场景选型与一键安装。",
       "keywords": ["去 AI 味 Skill", "中文去 AI 味", "降 AI 率 Skill", "活人感写作", "Humanizer-zh", "Lieflat 去 AI 味", "Stop Slop"],
       "query": "去AI味",
+      "selections": [
+        { "queries": ["中文去AI味", "去AI味", "去AI腔"], "picks": ["humanizer-zh", "larashero3-dotcom-lieflat-less-ai-tone", "human-writing"], "signals": [["中文", "汉化", "汉语"], ["去AI味", "去AI腔", "去模板", "活人感", "改稿", "AI痕迹"]] },
+        { "queries": ["英文去AI味", "英文去AI腔"], "picks": ["blader-humanizer", "stop-slop"], "signals": [["英文", "英语", "English"], ["去AI味", "去AI腔", "去模板", "改稿", "AI痕迹"]] },
+        { "queries": ["网页去AI味", "网页去模板感"], "picks": ["hallmark"], "signals": [["网页", "前端", "网站", "UI"], ["去AI味", "反模板", "去模板", "AI感"]] }
+      ],
       "relatedCats": ["writing", "design"],
       "tldr": "中文长文去 AI 味与降 AI 率，首选「中文去 AI 味（Humanizer-zh）」做全量洗稿，怕改动过大选「Lieflat 去 AI 味」走最小改写+AI腔检测报告，想写得像真人聊天选「活人感写作」或「Oil Tone 中文文风」；英文写作选 Humanizer 或 Stop Slop；做网站/落地页视觉去 AI 味选 Hallmark。",
       "decisions": [
@@ -97,6 +108,9 @@
       "seoDesc": "对比 8 个口碑最高的 AI 画架构图、流程图与技术图开源 Agent Skills：Archify 交互架构图、Diagram Design 编辑风 SVG、Fireworks 技术图、draw.io 代码转图、Excalidraw 手绘风、Guage SVG 与 Anatomy 等轴测图解，附选型表与安装命令。",
       "keywords": ["画架构图 Skill", "无 Mermaid 味图表", "draw.io Skill", "Excalidraw Skill", "Archify", "Diagram Design", "Fireworks 技术图"],
       "query": "画架构图",
+      "selections": [
+        { "queries": ["画架构图", "架构图"], "picks": ["tt-a1i-archify", "diagram-design"], "signals": [["架构图", "架构可视化", "系统架构"]] }
+      ],
       "relatedCats": ["diagram"],
       "tldr": "要一句话或读代码直接出可点击交互的系统架构图选 Archify；要告别丑 Mermaid 味、给文章和汇报配出版级 SVG 图选 Diagram Design、Fireworks 技术图（带 UML 和 AI 品牌图标）或 Guage SVG（四道防溢出几何门禁）；后续要手工拖拽二次修改必选 draw.io 生成器或 Excalidraw 图表。",
       "decisions": [
@@ -140,6 +154,9 @@
       "seoDesc": "汇总 7 个实测能明显压低 API 消耗与上下文膨胀的开源 Agent Skills：Caveman 砍掉约 65% 输出 Token、Claude Mem 跨会话压缩记忆、Agent Scripts 给 Skill 减肥、Answer me with HTML 省 87% 生成开销，以及减少返工浪费的工程准则。",
       "keywords": ["省 Token Skill", "Claude Code 省 Token", "Caveman 省 Token", "Claude Mem", "Agent 上下文瘦身", "降低 API 费用"],
       "query": "省token",
+      "selections": [
+        { "queries": ["省token", "节省Token"], "picks": ["caveman", "claude-mem"], "signals": [["省Token", "节省Token", "上下文压缩", "压缩上下文", "Token消耗"]] }
+      ],
       "relatedCats": ["meta", "knowledge"],
       "tldr": "想直接把回复输出 Token 砍掉约 65%，首选 Caveman 省 Token；长期大项目不想每次开新会话重复贴背景，装 Claude Mem 做跨会话压缩记忆；Skill 装太多导致系统提示词臃肿变贵，用 Agent Scripts 给 Skill 减肥；让 Agent 用页面讲复杂方案选 Answer me with HTML（比手写 HTML 省约 87% Token）；从源头避免写歪返工必装 Karpathy 编程准则与 Grill Me。",
       "decisions": [
@@ -182,6 +199,10 @@
       "seoDesc": "精选 7 个微信公众号运营高频开源 Agent Skills：覆盖 Markdown 一键微信排版（gzh-design）、抓热点写稿到草稿箱全流程（WeWrite / AI 公众号工作流）、21:9 封面与正文插图（归藏社媒卡片、小黑怪诞配图）及竞品公众号转 Markdown。",
       "keywords": ["公众号排版 Skill", "Markdown 转公众号", "WeWrite", "AI 写公众号工作流", "公众号封面 Skill", "公众号转 Markdown"],
       "query": "写公众号",
+      "selections": [
+        { "queries": ["写公众号", "公众号写作"], "picks": ["ai-wechat", "wewrite"], "signals": [["公众号", "微信"], ["写作", "写稿", "撰写", "成稿", "写公众号"]] },
+        { "queries": ["公众号排版", "微信排版"], "picks": ["gzh-design", "wewrite"], "signals": [["公众号排版", "微信排版", "公众号文章排版", "粘进微信编辑器", "排版到公众号"]] }
+      ],
       "relatedCats": ["writing", "image"],
       "tldr": "已有成稿只想省掉手工调样式，首选「公众号排版（gzh-design）」（Markdown 一键出可粘微信编辑器的 HTML + 双关卡校验）；想要从热点采集、写稿到推送微信草稿箱全流程自动化选 WeWrite 或 AI 公众号工作流；配封面与长文插图选归藏社媒卡片（21:9 封面+方图）和小黑怪诞配图；抓竞品公众号存档选公众号转 MD。",
       "decisions": [
@@ -224,6 +245,9 @@
       "seoDesc": "精选 7 个小红书创作者高频使用的开源 Agent Skills：涵盖图文轮播出图（归藏社媒卡片、小红书视觉导演、小红书排版工厂）、视频挑帧封面（Oil Cover）以及小红书热门选题调研（Agent Reach、Creator Buddy）。",
       "keywords": ["小红书封面 Skill", "小红书图文卡片", "小红书运营 Skill", "归藏社媒卡片", "Agent Reach", "小红书排版"],
       "query": "小红书封面",
+      "selections": [
+        { "queries": ["小红书封面", "小红书首图"], "picks": ["social-card", "oil-cover"], "signals": [["小红书", "xhs"], ["封面", "首图"]] }
+      ],
       "relatedCats": ["image", "writing", "intel"],
       "tldr": "纯出高质感小红书图文轮播图，首选「归藏社媒卡片」（28 种版式 10 套主题单文件转 PNG）或「小红书视觉导演」（先定内容策略再出整套视觉方案）；想固定自己账号专属画风选「小红书排版工厂」；给视频挑帧做 3:4 竖版封面选 Oil Cover；抓小红书热门笔记做选题调研选 Agent Reach 或 Creator Buddy。",
       "decisions": [
@@ -262,6 +286,9 @@
       "seoDesc": "精选 7 个高星思维蒸馏与深度学习开源 Agent Skills：女娲蒸馏人物心智模型、同事 Skill（Distilly）沉淀团队经验、仓颉把书和播客变成可执行技能、书变 Skill 与材料转学习页，附场景对比与安装方式。",
       "keywords": ["思维蒸馏 Skill", "女娲 Skill", "仓颉 Skill", "同事 Skill", "书变 Skill", "拆书 Agent Skill"],
       "query": "思维蒸馏",
+      "selections": [
+        { "queries": ["思维蒸馏", "人物蒸馏"], "picks": ["nuwa", "human-distillation"], "signals": [["蒸馏", "提炼思维"], ["人物", "思维", "人格"]] }
+      ],
       "relatedCats": ["knowledge"],
       "tldr": "想请某位行业高手或思想家「入驻」你的 Agent，首选花叔的「女娲 思维蒸馏」；想把团队资深同事的判断方法留下来复用，选「同事 Skill（Distilly）」；想把厚书、长视频或播客转化成可执行动作，选「书变 Skill」或袋鼠帝的「仓颉 内容蒸馏」；单纯啃论文/教材做可追溯笔记选「材料转学习页」。",
       "decisions": [
@@ -300,6 +327,10 @@
       "seoDesc": "喂给大模型前先洗干净材料：对比微软官方 MarkItDown、URL 转 Markdown、公众号转 MD、MD 与 HTML 互转、Any2PDF 与 Kami 排版 6 个高实用文档格式转换开源 Agent Skills。",
       "keywords": ["PDF 转 Markdown Skill", "MarkItDown", "网页转 Markdown", "公众号转 MD", "文档格式转换 Skill"],
       "query": "PDF转Markdown",
+      "selections": [
+        { "queries": ["PDF转Markdown", "PDF转MD"], "picks": ["markitdown"], "signals": [["PDF转Markdown", "PDF转MD", "PDF转成Markdown", "PDF转成MD", "PDF提取为Markdown", "PDFtoMarkdown"]] },
+        { "queries": ["Markdown转PDF", "MD转PDF"], "picks": ["lovstudio-any2pdf"], "signals": [["Markdown转PDF", "MD转PDF", "Markdown导出PDF", "Markdown转成PDF", "MDtoPDF"]] }
+      ],
       "relatedCats": ["knowledge", "writing"],
       "tldr": "本地 PDF、Word、PPT、Excel、图片统一转干净 Markdown 喂给 AI，微软官方 MarkItDown 是事实标准；抓取任意公网网页去广告转 Markdown 选 URL 转 Markdown；专门抓微信公众号文章选公众号转 MD；需要 Markdown 与精美 HTML/PDF 反向导出排版选 MD 与 HTML 互转、Kami 排版或 Any2PDF。",
       "decisions": [
@@ -337,6 +368,9 @@
       "seoDesc": "对比 8 个热门开源 AI 视频与动效 Agent Skills：HeyGen HyperFrames、花叔 Motion、鱼皮 AI 宣传片工厂、ShotCraft、Remotion Skills 及 SRT 白板动画/手绘动效，帮你按产品发布或口播科普快速选型。",
       "keywords": ["AI 宣传片 Skill", "白板手绘动画 Skill", "HyperFrames", "花叔 Motion", "AI 宣传片工厂", "Remotion Skills"],
       "query": "宣传片",
+      "selections": [
+        { "queries": ["宣传片", "做宣传片", "产品宣传片"], "picks": ["huashu-motion", "ai-promo-video"], "signals": [["宣传片", "产品介绍视频", "产品演示视频"]] }
+      ],
       "relatedCats": ["video"],
       "tldr": "给开源项目或 SaaS 做产品发布宣传片：想丢个网址自动截 4K 页面配旁白选「AI 宣传片工厂」，想自动作曲且能指着画面局部修改选「花叔 Motion」，想零积分反复改 HTML 动画渲染 MP4 选 HeyGen 的 HyperFrames 或 Remotion Skills；做口播/科普讲解画面首选「SRT 白板动画」或「白板手绘动效」。",
       "decisions": [
@@ -376,6 +410,9 @@
       "seoDesc": "精选 8 个高星前端与 UI 设计开源 Agent Skills：UI/UX Pro Max 跨平台设计智能、DESIGN.md 品牌规范库、Taste 审美自检、Impeccable 设计词汇、Hallmark 网页去 AI 味、Open Design 与花叔 Design 全案视觉。",
       "keywords": ["UI 设计 Skill", "反模板落地页", "UI/UX Pro Max", "DESIGN.md", "Hallmark 反 AI 味", "前端设计 Skill"],
       "query": "UI设计",
+      "selections": [
+        { "queries": ["UI设计", "网页设计"], "picks": ["ui-ux-pro-max", "taste"], "signals": [["UI设计", "网页设计", "界面设计", "设计系统", "前端设计"]] }
+      ],
       "relatedCats": ["design"],
       "tldr": "从零做网页/App/小程序要配色和组件规范现成，首选 UI/UX Pro Max；想直接照着知名大厂产品的视觉语言做页面，挑一份 DESIGN.md 品牌库丢进项目；专治紫渐变、大圆角一眼假 AI 官网选 Hallmark；对审美有要求但说不清哪里不对，用 Taste 审美（浏览器自检）+ Impeccable 设计词汇 + 界面手感清单收尾打磨。",
       "decisions": [

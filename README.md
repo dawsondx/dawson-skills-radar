@@ -3,7 +3,7 @@
 > **别再从收藏夹里翻链接了。**
 > 给 AI Agent（Claude Code、Cursor、Codex、Gemini CLI）用的开源 Skills 精选库：按「你最后要做出什么」分类，附真实效果预览与一行命令即插即用。
 
-🌐 **[在线站点：skills.dawsondx.top](https://skills.dawsondx.top/)** · 收录 **323** 个仓库 · **11** 个产出物分类 · **17** 位创作者 · 纯静态、零前端依赖
+🌐 **[在线站点：skills.dawsondx.top](https://skills.dawsondx.top/)** · 收录 **337** 张技能卡片 · **323** 个独立仓库 · **11** 个产出物分类 · **18** 位创作者 · 纯静态、零前端依赖
 
 ![Skill 指北首页](docs/img/hero-home.webp)
 
@@ -23,6 +23,49 @@
 ![画廊视图：真实截图与逐仓绘制的示意图混排](docs/img/gallery.webp)
 
 ---
+
+<a id="install"></a>
+
+## 在对话里用 Skill 指北
+
+从[首页安装入口](https://skills.dawsondx.top/#install)选择平台，装好 [skill-compass](skills/skill-compass/SKILL.md) 后就可以问「我有一份 Word 方案，想套公司模板，交给客户继续改，用哪个 PPT Skill？」它会按需求推荐 1–3 个候选，说明取舍，附上预览或详情、原作者链接和安装指引。检索本身不会安装第三方工具。
+
+| 使用环境 | 安装方式 |
+|---|---|
+| Codex | 将[通用包](https://skills.dawsondx.top/downloads/skill-compass.zip)解压到项目的 `.agents/skills/` |
+| DeepSeek Harness（DSH） | 将同一通用包解压到项目的 `.dsh/skills/` |
+| Claude Code | 将同一通用包解压到项目的 `.claude/skills/` |
+| WorkBuddy | 下载 [WorkBuddy 专用 ZIP](https://skills.dawsondx.top/downloads/skill-compass-workbuddy.zip)，在「技能 → 添加技能 → 上传技能」中选择原 ZIP |
+
+通用包已包含 `skill-compass/` 这一层。也可以直接复制仓库中的 `skills/skill-compass/` 整个目录。打开项目新对话，输入「用 Skill 指北帮我挑一个公众号排版技能」。
+
+脚本需要 Node.js 20+，无需安装 npm 依赖。无脚本环境可查 [10 篇选型简表](skills/skill-compass/references/guides.md)。在仓库根目录可以直接试跑。
+
+```sh
+node skills/skill-compass/scripts/search.mjs --offline "PPT 做好后想发链接给客户看"
+node skills/skill-compass/scripts/search.mjs --host codex "可编辑PPTX"
+node skills/skill-compass/scripts/search.mjs --check-update --host workbuddy
+node skills/skill-compass/scripts/search.mjs --version
+```
+
+**更新与离线**　v0.1 用户需要先换一次 v0.2 安装包。此后正常查询都会请求公开目录 `/api/skill-compass.json`，成功后保存本机副本。失联、超时或目录校验失败时，优先使用上次成功缓存，再回退到随包快照。`--offline` 只读本地。输出的 `source` 为 online、cache 或 bundled，`generatedAt` 表示目录生成时间，`updatedAt` 是上游仓库数据的快照日期。程序有新版时返回 `update` 和对应平台的下载链接，不会自动覆盖已安装文件。
+
+**本地数据**　查询词和本机清单不发给本站。指定 `--host codex|dsh|workbuddy|claude` 时，脚本只读常见技能目录内的 `SKILL.md` 文件头，提示同名技能。`--no-scan` 可跳过。同名不能证明来源或可用性。缓存只含公开目录，Windows 默认在 `%LOCALAPPDATA%/skill-compass/catalog-v1.json`，其他系统在 `$XDG_CACHE_HOME/skill-compass/` 或 `~/.cache/skill-compass/`。删除该文件即可清空缓存。
+
+<details>
+<summary>维护者如何更新推荐和下载包</summary>
+
+1. 日常收录沿用 `_tools/add-skill.mjs`。它重建搜索索引后自动生成公开目录和两种 ZIP。推送到 main 并成功部署 Pages 后，已安装的 v0.2 在下一次联网查询时获取新数据。
+2. 在 [guides-config.json](_tools/guides-config.json) 中维护指南的 `selections`。每条规则的 `queries` 是同一需求的多种说法，第一条是标准查询。`picks` 按优先顺序引用当前指南 `items` 的 ID，可留空。`signals` 的每一组至少匹配一个词。动态候选来自指南的 `relatedCats`，要求搜索意图精确命中或满足全部信号组。合集单独按名称查找。
+3. 有合适的动态候选时，最多显示两条精选并保留至少一个动态名额。匹配到名称、作者或具体仓库时支持直接查询。推荐变动无需升级程序，客户端逻辑有改动时更新 [CLIENT_VERSION](skills/skill-compass/scripts/catalog.mjs)。
+4. 仅修改指南或程序后执行下方打包与测试命令。脚本只用 Node 内置模块，生成站点接口和两份 ZIP。随仓提交 `skills/skill-compass/` 中的离线快照与代码。下载地址在含本改动的站点部署后生效。
+
+```sh
+node _tools/build-skill-compass.mjs
+node --test _tools/skill-compass.test.mjs
+```
+
+</details>
 
 ## 高频场景选型指南（精选直达）
 
@@ -148,16 +191,16 @@ node _tools/prerender.mjs
 │   └── assets/
 │       ├── css/style.css       ← 全部样式与主题变量
 │       ├── js/
-│       │   ├── data.js         ← 323 条仓库主数据（唯一真相源）
+│       │   ├── data.js         ← 技能卡片、分类、作者与版本快照
 │       │   ├── demo-images.js  ← 从仓库 README 补抓的演示图清单
-│       │   ├── cover-art.js    ← 135 个无图仓库的逐仓插画设计稿
+│       │   ├── cover-art.js    ← 按各个项目的用途定制的示意图
 │       │   ├── card-template.js← 卡片 HTML 模板（前端 + 预渲染共用）
 │       │   ├── skillmd-index.js / skillmd.js  ← 源码快照索引 / 正文（按需加载）
 │       │   ├── search-index.js ← 离线构建的语义搜索索引（JTBD 意图 / 概念簇 / Top-5 近邻）
 │       │   ├── search-engine.js← 零依赖混合搜索引擎（归一化 / 分词 / 极性保护 / 加权排序）
 │       │   ├── pulse.js        ← 每周安装热度
 │       │   └── app.js          ← 全部交互
-│       └── img/                ← 163 张自托管演示图（已压成 WebP）
+│       └── img/                ← 自托管的仓库原图和动图
 ├── _tools/                     ← 零依赖抓取与构建脚本（Node 内置模块，无需 npm install）
 ├── docs/
 │   ├── drawer-spec.md          ← 详情抽屉的系统研究与迁移对照说明
@@ -187,18 +230,26 @@ node _tools/prerender.mjs
 
 ---
 
+## 给贡献者和 Agent 的收录流程
+
+新增、批量收录和仓库子目录都遵循 [AGENTS.md](AGENTS.md) 和 [add-skill 操作说明](.agents/skills/add-skill/SKILL.md)。先核对原仓、作者和候选图，填写分类、场景、别名及封面决策。脚本在临时副本中构建并验收，成功后更新本地站点、作品集和选型包。发布前还会自动复验本次新增卡片。
+
 ## 常用命令
 
 | 命令 | 作用 |
 |---|---|
 | `node _tools/add-skill.mjs inspect <url>` | 侦察新仓库（GitHub 取数 / 防重 / 作者准入侦察） |
-| `node _tools/add-skill.mjs commit <json>` | 一键收录新 Skill（写入数据 / 补图与 SKILL.md / 语义搜索 / 预渲染 / 验收） |
+| `node _tools/add-skill.mjs commit <json>` | 本地收录并验收。加 `--dry` 可完整预演，保留原目录 |
+| `node _tools/add-skill.mjs verify --ids id1,id2` | 复核指定卡片的场景、别名、封面、源码和关联页面。省略参数可检查全站一致性 |
+| `node --test _tools/add-skill.test.mjs` | 离线模拟收录、预演、失败保护和复验 |
 | `node _tools/build-search-index.mjs` | 重建离线语义搜索索引（可选 `--llm` 为新增条目增量扩充意图） |
+| `node _tools/build-skill-compass.mjs` | 同步技能快照、生成在线目录及 `site/downloads/` 中的通用包和 WorkBuddy 包 |
+| `node --test _tools/skill-compass.test.mjs` | 在打包后验证推荐、平台指引、本地识别和离线回退 |
 | `node _tools/eval-search.mjs --strict` | 跑 34 条黄金查询集的搜索质量 A/B 评测 |
 | `node _tools/prerender.mjs` | 重生成首屏卡片 / JSON-LD / noscript / 静态目录导航（改模板后必跑） |
 | `node _tools/prerender.mjs --check` | 只校验不写盘，CI 可用 |
-| `node _tools/build-pages.mjs` | 生成 P1 静态页面矩阵（10 场景指南 / 11 分类 / 17 创作者 / 323 详情页 / 关于页，内置死链与 Schema 体检） |
-| `node _tools/build-seo.mjs` | 生成 `robots.txt`、`sitemap.xml`（全站 364 URL）、`llms.txt`、`llms-full.txt`、`api/skills.json` |
+| `node _tools/build-pages.mjs` | 生成场景指南、分类、作者作品集、详情页和关于页，检查死链与结构化数据 |
+| `node _tools/build-seo.mjs` | 生成 `robots.txt`、`sitemap.xml`、`llms.txt`、`llms-full.txt`、`api/skills.json` |
 | `node _tools/ping-indexnow.mjs` | 向 IndexNow（Bing / AI 搜索）推送最新 URL（支持 `--dry` 预览） |
 | `node _tools/fetch-upstream.mjs --write` | 刷新仓库最近提交 / 版本 / Star |
 | `node _tools/fetch-demo-images.mjs` | 补抓演示图（`--limit 10` 先试跑） |
@@ -214,7 +265,7 @@ node _tools/prerender.mjs
 `.github/workflows/pages.yml` 在 `push`、每天定时和手动触发时跑：
 
 1. **refresh**（仅定时 / 手动）—— 刷新上游快照与源码快照，有变化才提交回 `main`
-2. **build** —— `prerender.mjs` 重生成静态首屏与 SEO 数据，顺手刷一次安装热度，上传 `site/` 作为 Pages 产物
+2. **build** —— 重建搜索索引、静态首屏、SEO 数据与热度榜，生成 Skill 指北在线目录和两个安装包，通过选型与同步测试后上传 `site/` 作为 Pages 产物
 3. **deploy** —— 发布到自定义域 `skills.dawsondx.top`
 
 `push` 事件会跳过 refresh，直接用仓库里已提交的快照，保证每次部署都快且可复现。

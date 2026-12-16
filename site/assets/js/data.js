@@ -36,7 +36,8 @@ window.AUTHORS = [
   { owner: 'anthropics',        name: 'Anthropic',     kind: 'official', color: '#17130E', note: '官方 skill 仓库，标准参考实现' },
   { owner: 'microsoft',         name: 'Microsoft',     kind: 'official', color: '#0891B2', note: 'MarkItDown 文档转换与 Skill 优化' },
   { owner: 'vercel-labs',       name: 'Vercel',        kind: 'official', color: '#166534', note: 'skills CLI 与浏览器自动化' },
-  { owner: 'larksuite',         name: '飞书',          kind: 'official', color: '#1D4ED8', note: '飞书官方 CLI' }
+  { owner: 'larksuite',         name: '飞书',          kind: 'official', color: '#1D4ED8', note: '飞书官方 CLI' },
+  { owner: 'Vincentwei1021', name: 'Vincentwei1021', kind: 'creator', color: '#C2410C', note: '用 Remotion 制作产品宣传片、口播动效与科普讲解视频' }
 ];
 
 window.SKILLS = [
@@ -552,7 +553,8 @@ window.SKILLS = [
   {
     id: 'khazix', name: '卡兹克 Skills', repo: 'KKKKhazix/khazix-skills',
     cat: 'pack', stars: 21729, img: '',
-    desc: '数字生命卡兹克的开源合集：leader 帮你定目标、neat-freak 洁癖式整理、khazix-writer 写作、hv-analysis 横纵分析。',
+    desc: '卡兹克的七个技能，覆盖多模型协作、目标拆解、项目收尾、磁盘分析、AI 资讯查询、横纵研究和公众号长文。想按任务单独挑选或成套安装时用。',
+    subs: [{"dir":"agent-cast","cat":"meta","name":"Agent Cast 多模型协作","one":"调度本机多个助手独立出方案或审查代码"},{"dir":"aihot","cat":"intel","name":"AIHOT 资讯查询","one":"在对话中查询 AIHOT 新闻和日报"},{"dir":"hv-analysis","cat":"business","name":"横纵分析法","one":"结合历史演进与横向竞品写研究报告"},{"dir":"khazix-writer","cat":"writing","name":"卡兹克长文写作","one":"把链接、简报和语音稿写成公众号长文"},{"dir":"leader","cat":"meta","name":"Leader 目标任务书","one":"把一句想法拆成可执行的任务书"},{"dir":"neat-freak","cat":"meta","name":"Neat Freak 项目收尾","one":"交接前同步文档、规则与记忆"},{"dir":"storage-analyzer","cat":"meta","name":"磁盘空间分析","one":"只读检查磁盘占用并给出清理风险分级"}],
     tags: ['中文', '写作', '分析']
   },
   {
@@ -2063,6 +2065,104 @@ window.SKILLS = [
     path: 'tree/main/z-life-trajectory', skill: 'z-life-trajectory', from: 'tjxj-z-skills',
     desc: '把任意一位名人的一生做成 3:4 超长动态 SVG 人生线路图（可直接粘进公众号）并录制成 3:4 竖屏视频，内置 22 种数据卡片与 50 个动态图标及排版自检。做人物辞职、退休、获奖、周年等生平回顾长图或传记短视频时用它。',
     tags: ['人生轨迹', '动态 SVG', '公众号长图']
+  },
+
+  /* ---------- 2026-12-16 新增：由 add-skill.mjs 自动收录 14 条 ---------- */
+  {
+    id: 'image-layer-extract', name: '图片拆层转 PSD', repo: 'codyxue06/image-layer-extract',
+    cat: 'image', stars: 4, img: '',
+    fit: 'contain',
+    desc: '把单张海报拆成对齐原画布的透明 PNG 前景和补全遮挡的背景，打包为分层 PSD，再和原图比对。只有成品图、想单独挪动主体或换背景时用它。',
+    tags: ['图片拆层', '透明前景', '分层PSD']
+  },
+  {
+    id: 'xiaoer-wx-svg', name: '小耳公众号 SVG', repo: 'Jane-xiaoer/xiaoer-wx-svg',
+    cat: 'writing', stars: 267, img: '',
+    desc: '把选题做成可粘贴进微信公众号编辑器的 SVG 动效长图，滚动阅读时能看到线稿展开、数字跳动和场景拼合。适合做品牌推文或年度数据回顾。',
+    tags: ['公众号动效', 'SVG长图', '微信排版']
+  },
+  {
+    id: 'oil-write', name: 'Oil Write 采访写作', repo: 'oil-oil/oil-write',
+    cat: 'writing', stars: 53, img: '',
+    path: 'tree/main/skills/oil-write', skill: 'oil-write',
+    desc: '通过逐轮采访记录你的原话，先确定核心观点和叙事顺序，再把你确认过的例子、判断整理成文。适合把一次实战经历写成有个人观点的教程或复盘。',
+    tags: ['采访写作', '原话成文', '实战复盘']
+  },
+  {
+    id: 'cyberppt', name: 'CyberPPT 咨询汇报', repo: 'crazyykhllc-bit/CyberPPT',
+    cat: 'slides', stars: 1996, img: '',
+    fit: 'contain',
+    desc: '将 Word、PDF、Excel 等材料整理成结论先行的咨询风 PPTX，保留论据、可编辑图表和渲染质检。行业研究、董事会汇报或需要在一页呈现多组数据时用。',
+    tags: ['咨询风PPT', '高信息密度', '图表可编辑']
+  },
+  {
+    id: 'google-stitch-skills', name: 'Google Stitch 设计套件', repo: 'google-labs-code/stitch-skills',
+    cat: 'pack', stars: 18243, img: '',
+    subs: [{"dir":"plugins/stitch-build/skills/react-components","cat":"design","name":"React 组件","one":"将设计拆成可复用的 React 组件"},{"dir":"plugins/stitch-build/skills/react-native","cat":"design","name":"移动端组件","one":"把设计转为 React Native 界面"},{"dir":"plugins/stitch-build/skills/react-vite-dashboard","cat":"design","name":"数据看板","one":"用 React 和 Vite 实现仪表盘"},{"dir":"plugins/stitch-build/skills/remotion","cat":"video","name":"产品演示","one":"将界面串成带转场的演示视频"},{"dir":"plugins/stitch-build/skills/shadcn-ui","cat":"design","name":"组件库","one":"使用 shadcn/ui 构建界面"},{"dir":"plugins/stitch-design/skills/code-to-design","cat":"design","name":"代码转设计","one":"从现有代码还原设计稿"},{"dir":"plugins/stitch-design/skills/extract-design-md","cat":"design","name":"导出设计规范","one":"提取项目的 DESIGN.md"},{"dir":"plugins/stitch-design/skills/extract-static-html","cat":"design","name":"导出网页","one":"从设计导出静态 HTML"},{"dir":"plugins/stitch-design/skills/generate-design","cat":"design","name":"生成界面","one":"根据需求创建或调整页面"},{"dir":"plugins/stitch-design/skills/manage-design-system","cat":"design","name":"管理设计系统","one":"统一跨页面的配色和字体"},{"dir":"plugins/stitch-design/skills/upload-to-stitch","cat":"design","name":"上传素材","one":"将素材上传到 Stitch"},{"dir":"plugins/stitch-utilities/skills/design-md","cat":"design","name":"编写设计文档","one":"将设计语言写进 DESIGN.md"},{"dir":"plugins/stitch-utilities/skills/enhance-prompt","cat":"design","name":"完善提示词","one":"把模糊需求细化成界面描述"},{"dir":"plugins/stitch-utilities/skills/site-md","cat":"design","name":"站点规划","one":"用 SITE.md 规划站点结构"},{"dir":"plugins/stitch-utilities/skills/stitch-loop","cat":"design","name":"多页迭代","one":"逐页生成并衔接网站"},{"dir":"plugins/stitch-utilities/skills/taste-design","cat":"design","name":"视觉打磨","one":"改善界面的版式和视觉层次"}],
+    desc: '借助 Stitch MCP 把原型里的配色、字型和组件规则提取成 DESIGN.md，再生成 React 或 React Native 界面。适合解决 AI 做网页千篇一律、多个页面风格不统一的问题。',
+    tags: ['设计系统', '原型转代码', '前端还原']
+  },
+  {
+    id: 'khazix-agent-cast', name: 'Agent Cast 多模型协作', repo: 'KKKKhazix/khazix-skills',
+    cat: 'meta', stars: 23923, img: '',
+    path: 'tree/main/agent-cast', skill: 'agent-cast', from: 'khazix',
+    desc: '让当前编程助手调度本机已安装并登录的 Claude、Codex 或 Gemini，分别出方案、分工实现或交叉审查。想让第二个模型独立评估改动时用它。',
+    tags: ['多模型协作', '交叉审查', '任务分派']
+  },
+  {
+    id: 'khazix-aihot', name: 'AIHOT 资讯查询', repo: 'KKKKhazix/khazix-skills',
+    cat: 'intel', stars: 23923, img: '',
+    path: 'tree/main/aihot', skill: 'aihot', from: 'khazix',
+    desc: '让 Agent 直接查询 aihot.news 的 AI 日报、周报与关键词动态，追踪热点事件的来龙去脉，无需 API Key。适合在对话里查模型更新和最近的行业新闻。',
+    tags: ['AI日报', '热点追踪', '资讯查询']
+  },
+  {
+    id: 'khazix-hv-analysis', name: '横纵分析法', repo: 'KKKKhazix/khazix-skills',
+    cat: 'business', stars: 23923, img: '',
+    path: 'tree/main/hv-analysis', skill: 'hv-analysis', from: 'khazix',
+    desc: '联网查证一个产品、公司或技术的发展历程，再横向比较当下竞品，把历史原因和现状交叉写成 PDF 报告与 Markdown 源稿。适合做竞品研究和行业判断。',
+    tags: ['横纵分析', '竞品研究', '研究报告']
+  },
+  {
+    id: 'khazix-writer', name: '卡兹克长文写作', repo: 'KKKKhazix/khazix-skills',
+    cat: 'writing', stars: 23923, img: '',
+    path: 'tree/main/khazix-writer', skill: 'khazix-writer', from: 'khazix',
+    desc: '把 PDF、新闻链接、需求简报或语音转写稿整理成公众号长文，也能接着已有段落续写、扩写。手头素材分散，想按卡兹克的写作方式组织成篇时用。',
+    tags: ['公众号长文', '素材成稿', '续写扩写']
+  },
+  {
+    id: 'khazix-leader', name: 'Leader 目标任务书', repo: 'KKKKhazix/khazix-skills',
+    cat: 'meta', stars: 23923, img: '',
+    path: 'tree/main/leader', skill: 'leader', from: 'khazix',
+    desc: '把一句想法拆成可交给 Agent 独立执行的目标任务书，写清工作范围、交付物和验收要求。要用 /goal 启动长任务或给多个助手并行分工时用。',
+    tags: ['任务书', '目标拆解', '并行分工']
+  },
+  {
+    id: 'khazix-neat-freak', name: 'Neat Freak 项目收尾', repo: 'KKKKhazix/khazix-skills',
+    cat: 'meta', stars: 23923, img: '',
+    path: 'tree/main/neat-freak', skill: 'neat-freak', from: 'khazix',
+    desc: '对照代码和实际运行情况，梳理项目文档、AGENTS.md、助手记忆和临时文件，找出过期或冲突的说明。开发告一段落、准备交给新会话接手时用。',
+    tags: ['项目交接', '文档同步', '记忆整理']
+  },
+  {
+    id: 'khazix-storage-analyzer', name: '磁盘空间分析', repo: 'KKKKhazix/khazix-skills',
+    cat: 'meta', stars: 23923, img: '',
+    path: 'tree/main/storage-analyzer', skill: 'storage-analyzer', from: 'khazix',
+    desc: '只读扫描 Windows、macOS 或 Linux 的磁盘占用，按清理风险分级，生成可展开查看的 HTML 报告。硬盘快满、需要先查明哪些文件占空间时用。',
+    tags: ['磁盘占用', '清理分级', '大文件排查']
+  },
+  {
+    id: 'khazix-agent-autoloop', name: 'Agent Autoloop', repo: 'KKKKhazix/agent-autoloop',
+    cat: 'meta', stars: 7457, img: '',
+    path: 'tree/main/skills/agent-autoloop', skill: 'agent-autoloop',
+    desc: '为 Agent Autoloop 中台配置定时任务、事件来源与通知渠道，让命令行助手在后台跟进工作，遇到需要判断的事项再发卡片。适合接入工单和告警，需先部署中台。',
+    tags: ['事件触发', '后台任务', '通知审批']
+  },
+  {
+    id: 'vincentwei1021-anything2explainer', name: 'Anything2Explainer', repo: 'Vincentwei1021/anything2explainer',
+    cat: 'video', stars: 4126, img: '',
+    desc: '给一个主题，用 Remotion 绘制黑底动态图形，配上中英文旁白、字幕和章节进度条，输出科普讲解视频。适合把抽象概念讲成几分钟的短片，仓库标注限非商业使用。',
+    tags: ['科普视频', '黑底动效', '配音字幕']
   }
 ];
 
@@ -2136,12 +2236,14 @@ window.UPS = {
   'CK42BB/vox-explainer-skill': ['2026-07-11', '', ''],
   'Cocoon-AI/architecture-diagram-generator': ['2026-05-13', '', ''],
   'code-yeongyu/oh-my-openagent': ['2026-12-15', 'v5.1.129', '2026-12-15'],
+  'codyxue06/image-layer-extract': ['2026-12-15', '', ''],
   'coleam00/excalidraw-diagram-skill': ['2026-03-01', '', ''],
   'comeonzhj/auto-redbook-skills': ['2026-08-13', '', ''],
   'composiohq/awesome-claude-skills': ['2026-07-24', '', ''],
   'conardli/garden-skills': ['2026-12-13', 'v0.1.0', '2026-12-13'],
   'conorbronsdon/avoid-ai-writing': ['2026-12-15', 'v3.42.0', '2026-12-13'],
   'coreyhaines31/marketingskills': ['2026-12-14', 'v2.14.63', '2026-12-14'],
+  'crazyykhllc-bit/CyberPPT': ['2026-07-20', '', ''],
   'dacnay816y62-hub/photo-revival': ['2026-11-20', 'v1.0.0', '2026-11-20'],
   'deanpeters/product-manager-skills': ['2026-12-11', 'v0.87', '2026-12-10'],
   'debpalash/voicestudio': ['2026-12-13', 'v0.6.1', '2026-12-12'],
@@ -2163,6 +2265,7 @@ window.UPS = {
   'gnipbao/knowledge-cat-ppt-skill': ['2026-06-28', '', ''],
   'gnipbao/minimax-h3-video-reverse-skill': ['2026-10-02', '', ''],
   'gnipbao/story-to-handdrawn-video': ['2026-09-22', '', ''],
+  'google-labs-code/stitch-skills': ['2026-12-15', '', ''],
   'google/skills': ['2026-12-15', '', ''],
   'GordenSun/GordenPPTSkill': ['2026-06-22', '', ''],
   'gordensun/gordensuperpptskills': ['2026-06-07', '', ''],
@@ -2194,6 +2297,7 @@ window.UPS = {
   'jakubkrehel/make-interfaces-feel-better': ['2026-12-10', '', ''],
   'jakubkrehel/skills': ['2026-12-12', '', ''],
   'jamesrochabrun/skills': ['2026-01-14', '2.1.1', '2026-01-14'],
+  'Jane-xiaoer/xiaoer-wx-svg': ['2026-11-10', '', ''],
   'jcodesmore/ai-website-cloner-template': ['2026-12-12', 'v0.6.2', '2026-11-26'],
   'jesseovo/last30days-skill-cn': ['2026-11-17', 'v4.0.0', '2026-10-05'],
   'JimLiu/baocut': ['2026-12-15', 'v3.23.2', '2026-12-15'],
@@ -2216,6 +2320,7 @@ window.UPS = {
   'karanb192/awesome-claude-skills': ['2026-12-15', '', ''],
   'kepano/obsidian-skills': ['2026-12-14', '1.2.4', '2026-12-14'],
   'kingkk469/creator-distiller': ['2026-08-22', '', ''],
+  'KKKKhazix/agent-autoloop': ['2026-12-16', '1.13.3', '2026-12-16'],
   'KKKKhazix/AIHOT': ['2026-12-15', '', ''],
   'KKKKhazix/human-writing': ['2026-11-15', '1.2.0', '2026-11-08'],
   'KKKKhazix/khazix-skills': ['2026-12-09', 'v1.4.3', '2026-12-09'],
@@ -2286,6 +2391,7 @@ window.UPS = {
   'oil-oil/oil-ppt': ['2026-11-25', '', ''],
   'oil-oil/oil-tone': ['2026-11-28', '', ''],
   'oil-oil/oil-visual': ['2026-11-25', '', ''],
+  'oil-oil/oil-write': ['2026-12-14', '', ''],
   'oil-oil/screen-studio-editor': ['2026-11-25', '', ''],
   'oil-oil/see-skill': ['2026-12-04', '', ''],
   'oil-oil/video-publisher-skill': ['2026-12-14', '', ''],
@@ -2355,6 +2461,7 @@ window.UPS = {
   'vercel-labs/agent-browser': ['2026-12-14', 'v0.45.1', '2026-12-15'],
   'vercel-labs/agent-skills': ['2026-12-11', '', ''],
   'vercel-labs/skills': ['2026-12-15', 'v1.11.0', '2026-12-15'],
+  'Vincentwei1021/anything2explainer': ['2026-12-14', '', ''],
   'vincentwei1021/video-shotcraft': ['2026-12-14', '', ''],
   'vincentwei1021/video-talkcraft': ['2026-12-14', '', ''],
   'virgiliojr94/book-to-skill': ['2026-12-09', 'v2.1.0', '2026-12-03'],

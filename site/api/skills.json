@@ -8,12 +8,12 @@
     "aboutUrl": "https://skills.dawsondx.top/about/",
     "repo": "https://github.com/dawsondx/skill-compass",
     "maintainer": "Dawson",
-    "description": "收录 323 个开源 Agent Skills，按最终交付物分为 11 类，提供 10 篇高频场景选型指南、中文用途说明、真实效果预览与一键安装命令。",
+    "description": "收录 337 个开源 Agent Skills，按最终交付物分为 11 类，提供 10 篇高频场景选型指南、中文用途说明、真实效果预览与一键安装命令。",
     "llmsTxt": "https://skills.dawsondx.top/llms.txt",
     "llmsFullTxt": "https://skills.dawsondx.top/llms-full.txt"
   },
-  "updatedAt": "2026-12-01",
-  "total": 323,
+  "updatedAt": "2026-12-15",
+  "total": 337,
   "guides": [
     {
       "slug": "ppt-slides",
@@ -202,7 +202,7 @@
       "key": "slides",
       "name": "幻灯片与演示",
       "desc": "PPT、网页 deck、发布会稿",
-      "count": 34,
+      "count": 35,
       "url": "https://skills.dawsondx.top/category/slides/"
     },
     {
@@ -216,21 +216,21 @@
       "key": "video",
       "name": "视频与动效",
       "desc": "宣传片、白板动画、动效",
-      "count": 37,
+      "count": 38,
       "url": "https://skills.dawsondx.top/category/video/"
     },
     {
       "key": "image",
       "name": "插画与图像",
       "desc": "配图、插画、海报、Logo",
-      "count": 37,
+      "count": 38,
       "url": "https://skills.dawsondx.top/category/image/"
     },
     {
       "key": "writing",
       "name": "写作与内容",
       "desc": "公众号、长文、书稿、去 AI 味",
-      "count": 32,
+      "count": 35,
       "url": "https://skills.dawsondx.top/category/writing/"
     },
     {
@@ -244,28 +244,28 @@
       "key": "intel",
       "name": "情报与信息源",
       "desc": "热点、RSS、跨平台读取",
-      "count": 17,
+      "count": 18,
       "url": "https://skills.dawsondx.top/category/intel/"
     },
     {
       "key": "meta",
       "name": "元技能与工具链",
       "desc": "skill 的 skill：进化、省钱、编排",
-      "count": 51,
+      "count": 56,
       "url": "https://skills.dawsondx.top/category/meta/"
     },
     {
       "key": "pack",
       "name": "套装与合集",
       "desc": "一次装一堆，或先逛目录",
-      "count": 30,
+      "count": 31,
       "url": "https://skills.dawsondx.top/category/pack/"
     },
     {
       "key": "business",
       "name": "商业与职场",
       "desc": "求职、商业诊断、产品管理",
-      "count": 20,
+      "count": 21,
       "url": "https://skills.dawsondx.top/category/business/"
     }
   ],
@@ -277,6 +277,10 @@
       "kind": "creator",
       "note": "设计 / 艺术动画 / 研报 / 办公自动化，全站最多产",
       "count": 15,
+      "repoCount": 15,
+      "skillCount": 15,
+      "totalStars": 99618,
+      "lastUpdated": "2026-12-15",
       "url": "https://skills.dawsondx.top/author/alchaincyf/"
     },
     {
@@ -285,7 +289,11 @@
       "name": "欧呦",
       "kind": "creator",
       "note": "自媒体全流程：写作 / 剪辑 / 封面 / 分发",
-      "count": 12,
+      "count": 13,
+      "repoCount": 13,
+      "skillCount": 13,
+      "totalStars": 4006,
+      "lastUpdated": "2026-12-14",
       "url": "https://skills.dawsondx.top/author/oil-oil/"
     },
     {
@@ -295,6 +303,10 @@
       "kind": "creator",
       "note": "高产全栈工具箱：产品 / 设计 / 选题 / 动效 / SkillDeck，全站并列第二多产",
       "count": 12,
+      "repoCount": 12,
+      "skillCount": 12,
+      "totalStars": 3657,
+      "lastUpdated": "2026-11-18",
       "url": "https://skills.dawsondx.top/author/spacezephyr/"
     },
     {
@@ -304,6 +316,10 @@
       "kind": "creator",
       "note": "自媒体工作流：封面 / 选题 / 视频下载 / Agent 工程，一个合集 16 个 skill",
       "count": 12,
+      "repoCount": 7,
+      "skillCount": 22,
+      "totalStars": 13077,
+      "lastUpdated": "2026-11-17",
       "url": "https://skills.dawsondx.top/author/kangarooking/"
     },
     {
@@ -313,6 +329,10 @@
       "kind": "creator",
       "note": "幻灯片、插画、去 AI 味与产品宣传片",
       "count": 8,
+      "repoCount": 8,
+      "skillCount": 8,
+      "totalStars": 66214,
+      "lastUpdated": "2026-10-30",
       "url": "https://skills.dawsondx.top/author/op7418/"
     },
     {
@@ -322,6 +342,10 @@
       "kind": "creator",
       "note": "Frontend Slides 网页幻灯片、飞书白板配色与 AI Builders 追踪",
       "count": 4,
+      "repoCount": 4,
+      "skillCount": 4,
+      "totalStars": 44317,
+      "lastUpdated": "2026-12-15",
       "url": "https://skills.dawsondx.top/author/zarazhangrui/"
     },
     {
@@ -331,6 +355,10 @@
       "kind": "creator",
       "note": "Codex 技能集，拆解与结构化思考",
       "count": 4,
+      "repoCount": 4,
+      "skillCount": 4,
+      "totalStars": 8959,
+      "lastUpdated": "2026-11-02",
       "url": "https://skills.dawsondx.top/author/lijigang/"
     },
     {
@@ -340,6 +368,10 @@
       "kind": "creator",
       "note": "效率 skill 合集、本地设计、带时间线剪辑",
       "count": 3,
+      "repoCount": 3,
+      "skillCount": 3,
+      "totalStars": 34204,
+      "lastUpdated": "2026-12-15",
       "url": "https://skills.dawsondx.top/author/jimliu/"
     },
     {
@@ -348,7 +380,11 @@
       "name": "卡兹克",
       "kind": "creator",
       "note": "AI skill 合集、热点站、活人感写作",
-      "count": 3,
+      "count": 11,
+      "repoCount": 4,
+      "skillCount": 10,
+      "totalStars": 44625,
+      "lastUpdated": "2026-12-16",
       "url": "https://skills.dawsondx.top/author/kkkkhazix/"
     },
     {
@@ -358,6 +394,10 @@
       "kind": "creator",
       "note": "本地优先创意套件：Open Design 设计台、HTML Video 与 Motion Anything",
       "count": 3,
+      "repoCount": 3,
+      "skillCount": 3,
+      "totalStars": 112054,
+      "lastUpdated": "2026-12-13",
       "url": "https://skills.dawsondx.top/author/nexu-io/"
     },
     {
@@ -367,6 +407,10 @@
       "kind": "creator",
       "note": "语料量化写作流派：中文去 AI 味、国标语料公文与写作 DNA",
       "count": 3,
+      "repoCount": 3,
+      "skillCount": 3,
+      "totalStars": 13009,
+      "lastUpdated": "2026-11-11",
       "url": "https://skills.dawsondx.top/author/larashero3-dotcom/"
     },
     {
@@ -376,6 +420,10 @@
       "kind": "creator",
       "note": "编程知识宝典、人物蒸馏与 AI 宣传片工厂",
       "count": 3,
+      "repoCount": 3,
+      "skillCount": 3,
+      "totalStars": 9904,
+      "lastUpdated": "2026-11-29",
       "url": "https://skills.dawsondx.top/author/liyupi/"
     },
     {
@@ -385,6 +433,10 @@
       "kind": "creator",
       "note": "z-skills 中文工具箱（23 个技能）：动态 SVG 图解、人生轨迹长图、诗词成书与知识管理",
       "count": 2,
+      "repoCount": 1,
+      "skillCount": 2,
+      "totalStars": 680,
+      "lastUpdated": "2026-12-07",
       "url": "https://skills.dawsondx.top/author/tjxj/"
     },
     {
@@ -394,6 +446,10 @@
       "kind": "official",
       "note": "官方 skill 仓库，标准参考实现",
       "count": 5,
+      "repoCount": 4,
+      "skillCount": 5,
+      "totalStars": 272536,
+      "lastUpdated": "2026-12-15",
       "url": "https://skills.dawsondx.top/author/anthropics/"
     },
     {
@@ -403,6 +459,10 @@
       "kind": "official",
       "note": "MarkItDown 文档转换与 Skill 优化",
       "count": 3,
+      "repoCount": 3,
+      "skillCount": 3,
+      "totalStars": 217393,
+      "lastUpdated": "2026-12-15",
       "url": "https://skills.dawsondx.top/author/microsoft/"
     },
     {
@@ -412,6 +472,10 @@
       "kind": "official",
       "note": "skills CLI 与浏览器自动化",
       "count": 3,
+      "repoCount": 3,
+      "skillCount": 3,
+      "totalStars": 115498,
+      "lastUpdated": "2026-12-15",
       "url": "https://skills.dawsondx.top/author/vercel-labs/"
     },
     {
@@ -421,7 +485,24 @@
       "kind": "official",
       "note": "飞书官方 CLI",
       "count": 1,
+      "repoCount": 1,
+      "skillCount": 1,
+      "totalStars": 17876,
+      "lastUpdated": "2026-12-11",
       "url": "https://skills.dawsondx.top/author/larksuite/"
+    },
+    {
+      "owner": "Vincentwei1021",
+      "slug": "vincentwei1021",
+      "name": "Vincentwei1021",
+      "kind": "creator",
+      "note": "用 Remotion 制作产品宣传片、口播动效与科普讲解视频",
+      "count": 3,
+      "repoCount": 3,
+      "skillCount": 3,
+      "totalStars": 23614,
+      "lastUpdated": "2026-12-14",
+      "url": "https://skills.dawsondx.top/author/vincentwei1021/"
     }
   ],
   "skills": [
@@ -432,7 +513,7 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 142226,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "version": "v2.15.0",
       "tags": [
         "UI 设计",
@@ -452,7 +533,7 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 124351,
-      "updatedAt": "2026-10-28",
+      "updatedAt": "2026-12-11",
       "tags": [
         "设计规范",
         "品牌风格",
@@ -491,8 +572,8 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 93654,
-      "updatedAt": "2026-12-01",
-      "version": "v0.1.34",
+      "updatedAt": "2026-12-15",
+      "version": "4.13.18",
       "tags": [
         "设计评审",
         "交互细节",
@@ -532,7 +613,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 28026,
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-12-10",
       "version": "v3.5.0",
       "tags": [
         "全案设计",
@@ -552,7 +633,7 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 3868,
-      "updatedAt": "2026-11-18",
+      "updatedAt": "2026-12-10",
       "tags": [
         "交互细节",
         "打磨",
@@ -592,8 +673,8 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 70515,
-      "updatedAt": "2026-12-01",
-      "version": "v6.10.1",
+      "updatedAt": "2026-12-15",
+      "version": "v7.1.0",
       "tags": [
         "原生 PPTX",
         "模板复用",
@@ -751,7 +832,7 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 1453,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-15",
       "tags": [
         "整页出图",
         "模板克隆",
@@ -812,7 +893,7 @@
       "author": "Anthropic",
       "authorUrl": "https://skills.dawsondx.top/author/anthropics/",
       "stars": 184602,
-      "updatedAt": "2026-11-16",
+      "updatedAt": "2026-12-04",
       "tags": [
         "Anthropic 官方",
         "原生 PPTX",
@@ -831,7 +912,7 @@
       "category": "diagram",
       "categoryName": "图表与可视化",
       "stars": 62614,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-14",
       "tags": [
         "SVG 图表",
         "编辑风",
@@ -890,7 +971,7 @@
       "category": "diagram",
       "categoryName": "图表与可视化",
       "stars": 10433,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-13",
       "version": "v3.5.0",
       "tags": [
         "draw.io",
@@ -989,7 +1070,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 1870,
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-12-10",
       "version": "v0.6.1",
       "tags": [
         "宣传片",
@@ -1091,7 +1172,7 @@
       "category": "image",
       "categoryName": "插画与图像",
       "stars": 35211,
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-12-14",
       "version": "v1.0.4",
       "tags": [
         "提示词",
@@ -1111,7 +1192,7 @@
       "category": "image",
       "categoryName": "插画与图像",
       "stars": 12944,
-      "updatedAt": "2026-10-27",
+      "updatedAt": "2026-12-15",
       "version": "v1.0.0",
       "tags": [
         "正文配图",
@@ -1309,7 +1390,7 @@
       "category": "writing",
       "categoryName": "写作与内容",
       "stars": 3546,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-14",
       "version": "v4.2.1",
       "tags": [
         "公众号",
@@ -1428,8 +1509,8 @@
       "author": "Microsoft",
       "authorUrl": "https://skills.dawsondx.top/author/microsoft/",
       "stars": 192778,
-      "updatedAt": "2026-11-07",
-      "version": "0.1.9",
+      "updatedAt": "2026-12-14",
+      "version": "0.1.10",
       "tags": [
         "文档转换",
         "Markdown",
@@ -1448,8 +1529,8 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 104124,
-      "updatedAt": "2026-12-01",
-      "version": "v17.1.3",
+      "updatedAt": "2026-12-15",
+      "version": "v17.11.0",
       "tags": [
         "记忆",
         "跨会话",
@@ -1470,7 +1551,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 36676,
-      "updatedAt": "2026-11-21",
+      "updatedAt": "2026-12-10",
       "version": "v2.0.2",
       "tags": [
         "思维蒸馏",
@@ -1571,7 +1652,7 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 758,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "tags": [
         "目录",
         "蒸馏",
@@ -1649,8 +1730,8 @@
       "category": "intel",
       "categoryName": "情报与信息源",
       "stars": 105859,
-      "updatedAt": "2026-11-24",
-      "version": "v1.6.1",
+      "updatedAt": "2026-12-12",
+      "version": "v1.6.2",
       "tags": [
         "社媒读取",
         "跨平台",
@@ -1669,7 +1750,7 @@
       "category": "intel",
       "categoryName": "情报与信息源",
       "stars": 241,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-11",
       "tags": [
         "热点",
         "API",
@@ -1709,7 +1790,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 306018,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-15",
       "version": "v1.3.2",
       "tags": [
         "提问",
@@ -1748,7 +1829,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 115889,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-08",
       "version": "5.1.0",
       "tags": [
         "省 Token",
@@ -1770,8 +1851,8 @@
       "author": "Vercel",
       "authorUrl": "https://skills.dawsondx.top/author/vercel-labs/",
       "stars": 44802,
-      "updatedAt": "2026-11-30",
-      "version": "v0.45.0",
+      "updatedAt": "2026-12-14",
+      "version": "v0.45.1",
       "tags": [
         "浏览器自动化",
         "CLI",
@@ -1792,8 +1873,8 @@
       "author": "Vercel",
       "authorUrl": "https://skills.dawsondx.top/author/vercel-labs/",
       "stars": 37077,
-      "updatedAt": "2026-12-01",
-      "version": "v1.9.1",
+      "updatedAt": "2026-12-15",
+      "version": "v1.11.0",
       "tags": [
         "CLI",
         "安装",
@@ -1832,8 +1913,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 19250,
-      "updatedAt": "2026-12-01",
-      "version": "v0.52.757",
+      "updatedAt": "2026-12-14",
+      "version": "v0.52.801",
       "tags": [
         "WebUI",
         "移动端",
@@ -1854,8 +1935,8 @@
       "author": "飞书",
       "authorUrl": "https://skills.dawsondx.top/author/larksuite/",
       "stars": 17876,
-      "updatedAt": "2026-11-18",
-      "version": "v1.0.100",
+      "updatedAt": "2026-12-11",
+      "version": "v1.0.102",
       "tags": [
         "飞书",
         "官方 CLI",
@@ -1876,8 +1957,8 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 6693,
-      "updatedAt": "2026-11-18",
-      "version": "v3.0.2",
+      "updatedAt": "2026-12-11",
+      "version": "v3.0.3",
       "tags": [
         "自我进化",
         "评估",
@@ -2015,7 +2096,7 @@
       "author": "Anthropic",
       "authorUrl": "https://skills.dawsondx.top/author/anthropics/",
       "stars": 184602,
-      "updatedAt": "2026-11-16",
+      "updatedAt": "2026-12-04",
       "tags": [
         "官方",
         "文档处理",
@@ -2058,14 +2139,14 @@
       "author": "卡兹克",
       "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
       "stars": 21729,
-      "updatedAt": "2026-11-18",
-      "version": "v1.3.1",
+      "updatedAt": "2026-12-09",
+      "version": "v1.4.3",
       "tags": [
         "中文",
         "写作",
         "分析"
       ],
-      "desc": "数字生命卡兹克的开源合集：leader 帮你定目标、neat-freak 洁癖式整理、khazix-writer 写作、hv-analysis 横纵分析。",
+      "desc": "卡兹克的七个技能，覆盖多模型协作、目标拆解、项目收尾、磁盘分析、AI 资讯查询、横纵研究和公众号长文。想按任务单独挑选或成套安装时用。",
       "url": "https://skills.dawsondx.top/skill/khazix/",
       "github": "https://github.com/KKKKhazix/khazix-skills",
       "installCli": "npx skills add KKKKhazix/khazix-skills",
@@ -2118,8 +2199,8 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 5955,
-      "updatedAt": "2026-11-26",
-      "version": "v2026.10",
+      "updatedAt": "2026-12-15",
+      "version": "v2026.12",
       "tags": [
         "官方",
         "办公",
@@ -2159,7 +2240,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 5034,
-      "updatedAt": "2026-10-20",
+      "updatedAt": "2026-12-08",
       "tags": [
         "教程",
         "橙皮书",
@@ -2180,7 +2261,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 2102,
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-14",
       "tags": [
         "中文",
         "52 skill",
@@ -2199,7 +2280,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 1325,
-      "updatedAt": "2026-10-14",
+      "updatedAt": "2026-12-11",
       "tags": [
         "中文",
         "决策",
@@ -2296,7 +2377,7 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 78482,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "version": "v0.19.0",
       "tags": [
         "求职",
@@ -2316,8 +2397,8 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 10937,
-      "updatedAt": "2026-11-27",
-      "version": "v3.9.1",
+      "updatedAt": "2026-12-10",
+      "version": "v4.5.0",
       "tags": [
         "商业分析",
         "诊断",
@@ -2380,7 +2461,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 478,
-      "updatedAt": "2026-11-15",
+      "updatedAt": "2026-12-08",
       "version": "v1.1.0",
       "tags": [
         "研究报告",
@@ -2402,7 +2483,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 278,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "version": "v2.3.1",
       "tags": [
         "贴纸素材",
@@ -2463,7 +2544,7 @@
       "author": "欧呦",
       "authorUrl": "https://skills.dawsondx.top/author/oil-oil/",
       "stars": 1928,
-      "updatedAt": "2026-11-24",
+      "updatedAt": "2026-12-05",
       "tags": [
         "README",
         "SVG",
@@ -2484,7 +2565,7 @@
       "author": "欧呦",
       "authorUrl": "https://skills.dawsondx.top/author/oil-oil/",
       "stars": 284,
-      "updatedAt": "2026-11-25",
+      "updatedAt": "2026-12-11",
       "tags": [
         "视频封面",
         "多尺寸",
@@ -2505,7 +2586,7 @@
       "author": "欧呦",
       "authorUrl": "https://skills.dawsondx.top/author/oil-oil/",
       "stars": 267,
-      "updatedAt": "2026-11-25",
+      "updatedAt": "2026-12-14",
       "tags": [
         "多平台",
         "草稿",
@@ -2547,7 +2628,7 @@
       "author": "欧呦",
       "authorUrl": "https://skills.dawsondx.top/author/oil-oil/",
       "stars": 232,
-      "updatedAt": "2026-10-01",
+      "updatedAt": "2026-12-04",
       "tags": [
         "子 Agent",
         "并行",
@@ -2696,8 +2777,8 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 5830,
-      "updatedAt": "2026-11-28",
-      "version": "v1.3.1",
+      "updatedAt": "2026-12-11",
+      "version": "v1.3.2",
       "tags": [
         "艺术风格",
         "解说动画",
@@ -2718,7 +2799,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 933,
-      "updatedAt": "2026-11-15",
+      "updatedAt": "2026-12-08",
       "version": "v1.0.1",
       "tags": [
         "格式转换",
@@ -2740,8 +2821,8 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 551,
-      "updatedAt": "2026-11-15",
-      "version": "1.3.0",
+      "updatedAt": "2026-12-15",
+      "version": "1.4.2",
       "tags": [
         "浏览器自动化",
         "登录态",
@@ -2762,7 +2843,7 @@
       "author": "花叔",
       "authorUrl": "https://skills.dawsondx.top/author/alchaincyf/",
       "stars": 455,
-      "updatedAt": "2026-11-15",
+      "updatedAt": "2026-12-08",
       "version": "v1.1.1",
       "tags": [
         "Excel",
@@ -2868,8 +2949,8 @@
       "author": "宝玉",
       "authorUrl": "https://skills.dawsondx.top/author/jimliu/",
       "stars": 5523,
-      "updatedAt": "2026-12-01",
-      "version": "v0.19.2",
+      "updatedAt": "2026-12-15",
+      "version": "v0.28.4",
       "tags": [
         "UI 稿",
         "交互原型",
@@ -2890,8 +2971,8 @@
       "author": "宝玉",
       "authorUrl": "https://skills.dawsondx.top/author/jimliu/",
       "stars": 1633,
-      "updatedAt": "2026-12-01",
-      "version": "3.21.1",
+      "updatedAt": "2026-12-15",
+      "version": "v3.23.2",
       "tags": [
         "时间线",
         "字幕翻译",
@@ -2910,7 +2991,7 @@
       "category": "video",
       "categoryName": "视频与动效",
       "stars": 234,
-      "updatedAt": "2026-11-12",
+      "updatedAt": "2026-12-05",
       "tags": [
         "分镜脚本",
         "上美影风格",
@@ -2931,7 +3012,7 @@
       "author": "卡兹克",
       "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
       "stars": 8956,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "tags": [
         "热点聚合",
         "日报",
@@ -3147,8 +3228,8 @@
       "author": "Nexu",
       "authorUrl": "https://skills.dawsondx.top/author/nexu-io/",
       "stars": 106199,
-      "updatedAt": "2026-12-01",
-      "version": "0.27.2",
+      "updatedAt": "2026-12-13",
+      "version": "0.27.4",
       "tags": [
         "设计工作台",
         "本地优先",
@@ -3167,7 +3248,7 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 53950,
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-13",
       "tags": [
         "动效",
         "交互手感",
@@ -3186,7 +3267,7 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 38714,
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-12",
       "version": "v0.6.2",
       "tags": [
         "网站克隆",
@@ -3225,7 +3306,7 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 10699,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-15",
       "version": "v0.2.3",
       "tags": [
         "设计工程",
@@ -3306,7 +3387,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 9146,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-13",
       "version": "v1.111.0",
       "tags": [
         "Git",
@@ -3326,7 +3407,7 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 15960,
-      "updatedAt": "2026-11-25",
+      "updatedAt": "2026-12-14",
       "version": "0.9.0",
       "tags": [
         "PPT 应用",
@@ -3386,7 +3467,7 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 5205,
-      "updatedAt": "2026-11-08",
+      "updatedAt": "2026-12-14",
       "version": "v1.1.38",
       "tags": [
         "研究框架",
@@ -3427,8 +3508,8 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 3642,
-      "updatedAt": "2026-12-01",
-      "version": "v0.5.1",
+      "updatedAt": "2026-12-15",
+      "version": "v0.6.0",
       "tags": [
         "文档转 PPT",
         "平台",
@@ -3447,7 +3528,7 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 3073,
-      "updatedAt": "2026-06-05",
+      "updatedAt": "2026-12-10",
       "tags": [
         "Gamma 平替",
         "在线生成",
@@ -3543,8 +3624,8 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 652,
-      "updatedAt": "2026-12-01",
-      "version": "6.3.0",
+      "updatedAt": "2026-12-15",
+      "version": "6.5.0",
       "tags": [
         "可编辑",
         "自我评审",
@@ -3666,8 +3747,8 @@
       "category": "video",
       "categoryName": "视频与动效",
       "stars": 102253,
-      "updatedAt": "2026-12-01",
-      "version": "v0.5.9",
+      "updatedAt": "2026-12-13",
+      "version": "v0.6.1",
       "tags": [
         "配音",
         "音色克隆",
@@ -3686,8 +3767,8 @@
       "category": "video",
       "categoryName": "视频与动效",
       "stars": 79776,
-      "updatedAt": "2026-12-01",
-      "version": "v0.10.6",
+      "updatedAt": "2026-12-15",
+      "version": "v0.10.46",
       "tags": [
         "HTML 转视频",
         "零积分",
@@ -3706,7 +3787,7 @@
       "category": "video",
       "categoryName": "视频与动效",
       "stars": 6443,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-14",
       "tags": [
         "React 视频",
         "官方",
@@ -3788,7 +3869,7 @@
       "category": "video",
       "categoryName": "视频与动效",
       "stars": 2597,
-      "updatedAt": "2026-08-21",
+      "updatedAt": "2026-12-10",
       "tags": [
         "Logo 动画",
         "SVG",
@@ -3806,8 +3887,10 @@
       "repo": "vincentwei1021/video-shotcraft",
       "category": "video",
       "categoryName": "视频与动效",
+      "author": "Vincentwei1021",
+      "authorUrl": "https://skills.dawsondx.top/author/vincentwei1021/",
       "stars": 17356,
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-14",
       "tags": [
         "产品片",
         "分镜",
@@ -3825,8 +3908,10 @@
       "repo": "vincentwei1021/video-talkcraft",
       "category": "video",
       "categoryName": "视频与动效",
+      "author": "Vincentwei1021",
+      "authorUrl": "https://skills.dawsondx.top/author/vincentwei1021/",
       "stars": 2132,
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-14",
       "tags": [
         "口播",
         "配音同步",
@@ -4025,8 +4110,8 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 14379,
-      "updatedAt": "2026-11-19",
-      "version": "v0.2.1",
+      "updatedAt": "2026-12-13",
+      "version": "v0.1.0",
       "tags": [
         "中文",
         "生产级",
@@ -4047,7 +4132,7 @@
       "author": "tjxj (beihai)",
       "authorUrl": "https://skills.dawsondx.top/author/tjxj/",
       "stars": 638,
-      "updatedAt": "2026-11-21",
+      "updatedAt": "2026-12-07",
       "tags": [
         "中文",
         "20 个",
@@ -4104,7 +4189,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 664,
-      "updatedAt": "2026-11-24",
+      "updatedAt": "2026-12-01",
       "version": "v0.2.0",
       "tags": [
         "路由",
@@ -4124,7 +4209,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 251,
-      "updatedAt": "2026-10-15",
+      "updatedAt": "2026-12-13",
       "tags": [
         "中文",
         "建站",
@@ -4355,7 +4440,7 @@
       "category": "image",
       "categoryName": "插画与图像",
       "stars": 6090,
-      "updatedAt": "2026-11-13",
+      "updatedAt": "2026-12-07",
       "version": "v1.4.5",
       "tags": [
         "Logo",
@@ -4375,7 +4460,7 @@
       "category": "image",
       "categoryName": "插画与图像",
       "stars": 1438,
-      "updatedAt": "2026-11-04",
+      "updatedAt": "2026-12-08",
       "version": "v2.0.0",
       "tags": [
         "封面",
@@ -4475,8 +4560,8 @@
       "category": "writing",
       "categoryName": "写作与内容",
       "stars": 12290,
-      "updatedAt": "2026-12-01",
-      "version": "V1.20.0",
+      "updatedAt": "2026-12-05",
+      "version": "V1.21.0",
       "tags": [
         "文档排版",
         "模板",
@@ -4495,8 +4580,8 @@
       "category": "writing",
       "categoryName": "写作与内容",
       "stars": 5452,
-      "updatedAt": "2026-12-01",
-      "version": "v3.41.0",
+      "updatedAt": "2026-12-15",
+      "version": "v3.42.0",
       "tags": [
         "去 AI 味",
         "审计",
@@ -4709,8 +4794,8 @@
       "category": "writing",
       "categoryName": "写作与内容",
       "stars": 65393,
-      "updatedAt": "2026-11-19",
-      "version": "v4.0.0",
+      "updatedAt": "2026-12-13",
+      "version": "v5.0.0",
       "tags": [
         "去 AI 味",
         "英文",
@@ -4769,8 +4854,8 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 37104,
-      "updatedAt": "2026-12-01",
-      "version": "v2.0.1",
+      "updatedAt": "2026-12-09",
+      "version": "v2.1.0",
       "tags": [
         "书",
         "PDF",
@@ -4789,8 +4874,8 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 50863,
-      "updatedAt": "2026-11-26",
-      "version": "1.2.3",
+      "updatedAt": "2026-12-14",
+      "version": "1.2.4",
       "tags": [
         "Obsidian",
         "笔记",
@@ -4811,7 +4896,7 @@
       "author": "Anthropic",
       "authorUrl": "https://skills.dawsondx.top/author/anthropics/",
       "stars": 613,
-      "updatedAt": "2026-10-14",
+      "updatedAt": "2026-12-07",
       "tags": [
         "教育",
         "备课",
@@ -4970,8 +5055,8 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 91022,
-      "updatedAt": "2026-11-25",
-      "version": "v2.9.8",
+      "updatedAt": "2026-12-15",
+      "version": "v2.10.1",
       "tags": [
         "代码库",
         "知识图谱",
@@ -4990,8 +5075,8 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 143170,
-      "updatedAt": "2026-11-30",
-      "version": "v0.9.124",
+      "updatedAt": "2026-12-13",
+      "version": "v0.9.130",
       "tags": [
         "知识图谱",
         "代码理解",
@@ -5010,8 +5095,8 @@
       "category": "knowledge",
       "categoryName": "知识与记忆",
       "stars": 42776,
-      "updatedAt": "2026-12-01",
-      "version": "0.2.5",
+      "updatedAt": "2026-12-15",
+      "version": "0.1.1",
       "tags": [
         "教育",
         "多智能体",
@@ -5145,8 +5230,8 @@
       "category": "intel",
       "categoryName": "情报与信息源",
       "stars": 66779,
-      "updatedAt": "2026-12-01",
-      "version": "v4.8.1",
+      "updatedAt": "2026-12-15",
+      "version": "v4.10.0",
       "tags": [
         "近 30 天",
         "跨平台",
@@ -5243,7 +5328,7 @@
       "category": "intel",
       "categoryName": "情报与信息源",
       "stars": 323,
-      "updatedAt": "2026-11-25",
+      "updatedAt": "2026-12-11",
       "version": "v2.2.0",
       "tags": [
         "知识星球",
@@ -5282,8 +5367,8 @@
       "category": "intel",
       "categoryName": "情报与信息源",
       "stars": 30927,
-      "updatedAt": "2026-11-07",
-      "version": "v2.0.3",
+      "updatedAt": "2026-12-15",
+      "version": "v2.1.0",
       "tags": [
         "网站转 CLI",
         "登录态",
@@ -5323,7 +5408,7 @@
       "author": "Zara Zhang",
       "authorUrl": "https://skills.dawsondx.top/author/zarazhangrui/",
       "stars": 7079,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-15",
       "tags": [
         "信息源",
         "AI  builders",
@@ -5361,8 +5446,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 313225,
-      "updatedAt": "2026-11-03",
-      "version": "v7.0.2",
+      "updatedAt": "2026-12-12",
+      "version": "v7.1.0",
       "tags": [
         "框架",
         "方法论",
@@ -5381,7 +5466,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 298079,
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-15",
       "version": "v2.2.3",
       "tags": [
         "Claude Code",
@@ -5401,8 +5486,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 113595,
-      "updatedAt": "2026-11-24",
-      "version": "0.6.18",
+      "updatedAt": "2026-12-03",
+      "version": "0.6.19",
       "tags": [
         "工程实践",
         "代码审查",
@@ -5421,8 +5506,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 435755,
-      "updatedAt": "2026-12-01",
-      "version": "7.0.0",
+      "updatedAt": "2026-12-15",
       "tags": [
         "逆向",
         "Agent",
@@ -5441,8 +5525,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 140220,
-      "updatedAt": "2026-12-01",
-      "version": "v1.106.1.0",
+      "updatedAt": "2026-12-15",
+      "version": "v1.111.7.0",
       "tags": [
         "代码审查",
         "配置",
@@ -5483,7 +5567,7 @@
       "author": "Microsoft",
       "authorUrl": "https://skills.dawsondx.top/author/microsoft/",
       "stars": 18917,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "version": "v0.2.0",
       "tags": [
         "skill 优化",
@@ -5525,7 +5609,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 7463,
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-12-12",
       "version": "0.12.0",
       "tags": [
         "脚本",
@@ -5624,8 +5708,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 124,
-      "updatedAt": "2026-12-01",
-      "version": "v1.3.4",
+      "updatedAt": "2026-12-15",
+      "version": "v1.5.0",
       "tags": [
         "桌面工具",
         "管理",
@@ -5644,8 +5728,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 166,
-      "updatedAt": "2026-11-28",
-      "version": "v3.8.0",
+      "updatedAt": "2026-12-12",
+      "version": "v3.10.0",
       "tags": [
         "桌面控制台",
         "多 Agent",
@@ -5744,7 +5828,7 @@
       "categoryName": "元技能与工具链",
       "stars": 8,
       "updatedAt": "2026-10-01",
-      "version": "v0.3.9",
+      "version": "v0.4.0",
       "tags": [
         "文献",
         "自动整理",
@@ -5763,7 +5847,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 15577,
-      "updatedAt": "2026-10-22",
+      "updatedAt": "2026-12-11",
       "tags": [
         "提示词",
         "多工具",
@@ -5784,7 +5868,7 @@
       "author": "欧呦",
       "authorUrl": "https://skills.dawsondx.top/author/oil-oil/",
       "stars": 161,
-      "updatedAt": "2026-09-10",
+      "updatedAt": "2026-12-04",
       "tags": [
         "视觉",
         "图片分析",
@@ -5805,7 +5889,7 @@
       "author": "Vercel",
       "authorUrl": "https://skills.dawsondx.top/author/vercel-labs/",
       "stars": 33619,
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-11",
       "tags": [
         "Vercel",
         "上线检查",
@@ -5824,7 +5908,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 3416,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "tags": [
         "AWS",
         "MCP",
@@ -5845,7 +5929,7 @@
       "author": "Anthropic",
       "authorUrl": "https://skills.dawsondx.top/author/anthropics/",
       "stars": 46253,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "tags": [
         "官方",
         "插件",
@@ -5883,7 +5967,7 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 3307,
-      "updatedAt": "2026-11-16",
+      "updatedAt": "2026-12-14",
       "tags": [
         "企业微信",
         "CLI",
@@ -5942,8 +6026,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 60280,
-      "updatedAt": "2026-12-01",
-      "version": "v0.4.1",
+      "updatedAt": "2026-12-10",
+      "version": "v0.5.0",
       "tags": [
         "输出风格",
         "先给答案",
@@ -5962,8 +6046,8 @@
       "category": "meta",
       "categoryName": "元技能与工具链",
       "stars": 70738,
-      "updatedAt": "2026-12-01",
-      "version": "v5.1.90",
+      "updatedAt": "2026-12-15",
+      "version": "v5.1.129",
       "tags": [
         "配置",
         "开箱",
@@ -5982,8 +6066,8 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 25949,
-      "updatedAt": "2026-11-30",
-      "version": "v3.40.0",
+      "updatedAt": "2026-12-15",
+      "version": "v3.41.0",
       "tags": [
         "插件",
         "工程流程",
@@ -6002,7 +6086,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 22553,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "tags": [
         "官方",
         "Google",
@@ -6040,7 +6124,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 583,
-      "updatedAt": "2026-11-25",
+      "updatedAt": "2026-12-15",
       "tags": [
         "目录",
         "已验证",
@@ -6059,7 +6143,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 35676,
-      "updatedAt": "2026-08-31",
+      "updatedAt": "2026-12-10",
       "version": "v1.3.0",
       "tags": [
         "安全",
@@ -6098,8 +6182,8 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 58798,
-      "updatedAt": "2026-12-01",
-      "version": "v2.14.30",
+      "updatedAt": "2026-12-14",
+      "version": "v2.14.63",
       "tags": [
         "营销",
         "增长",
@@ -6137,8 +6221,8 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 7899,
-      "updatedAt": "2026-11-13",
-      "version": "v0.86",
+      "updatedAt": "2026-12-11",
+      "version": "v0.87",
       "tags": [
         "产品经理",
         "46 个",
@@ -6217,7 +6301,7 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 17031,
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-12-12",
       "version": "v1.0.0",
       "tags": [
         "价值投资",
@@ -6300,7 +6384,7 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 13000,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-13",
       "tags": [
         "专利",
         "交底书",
@@ -6338,8 +6422,8 @@
       "category": "diagram",
       "categoryName": "图表与可视化",
       "stars": 94016,
-      "updatedAt": "2026-12-01",
-      "version": "v3.3.4",
+      "updatedAt": "2026-12-15",
+      "version": "v3.3.5",
       "tags": [
         "架构图",
         "交互",
@@ -6358,8 +6442,8 @@
       "category": "design",
       "categoryName": "设计与前端",
       "stars": 25660,
-      "updatedAt": "2026-11-29",
-      "version": "v0.11.21",
+      "updatedAt": "2026-12-15",
+      "version": "v0.11.30",
       "tags": [
         "CAD",
         "3D",
@@ -6378,7 +6462,7 @@
       "category": "writing",
       "categoryName": "写作与内容",
       "stars": 11012,
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-13",
       "version": "v1.8.0",
       "tags": [
         "小说",
@@ -6438,8 +6522,8 @@
       "category": "image",
       "categoryName": "插画与图像",
       "stars": 7221,
-      "updatedAt": "2026-11-27",
-      "version": "v1.9.14",
+      "updatedAt": "2026-12-14",
+      "version": "v1.9.15",
       "tags": [
         "手绘风格",
         "提示词库",
@@ -6612,7 +6696,7 @@
       "category": "video",
       "categoryName": "视频与动效",
       "stars": 104,
-      "updatedAt": "2026-11-11",
+      "updatedAt": "2026-12-08",
       "tags": [
         "批量出片",
         "数据驱动",
@@ -6728,8 +6812,8 @@
       "category": "business",
       "categoryName": "商业与职场",
       "stars": 1,
-      "updatedAt": "2026-11-10",
-      "version": "2026.11.10",
+      "updatedAt": "2026-12-07",
+      "version": "2026.12.07",
       "tags": [
         "问卷统计",
         "交叉分析",
@@ -6748,7 +6832,7 @@
       "category": "slides",
       "categoryName": "幻灯片与演示",
       "stars": 6516,
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-15",
       "version": "v0.6.4",
       "tags": [
         "HTML 讲解页",
@@ -6788,7 +6872,7 @@
       "category": "image",
       "categoryName": "插画与图像",
       "stars": 2888,
-      "updatedAt": "2026-11-06",
+      "updatedAt": "2026-12-09",
       "version": "v2.11.0",
       "tags": [
         "视频截帧",
@@ -6808,7 +6892,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 54002,
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-13",
       "tags": [
         "科研写作",
         "学术绘图",
@@ -6827,7 +6911,7 @@
       "category": "pack",
       "categoryName": "套装与合集",
       "stars": 12358,
-      "updatedAt": "2026-11-19",
+      "updatedAt": "2026-12-12",
       "tags": [
         "界面工程",
         "UI 打磨",
@@ -6888,7 +6972,7 @@
       "author": "tjxj (beihai)",
       "authorUrl": "https://skills.dawsondx.top/author/tjxj/",
       "stars": 680,
-      "updatedAt": "2026-11-21",
+      "updatedAt": "2026-12-07",
       "tags": [
         "人生轨迹",
         "动态 SVG",
@@ -6899,6 +6983,309 @@
       "github": "https://github.com/tjxj/z-skills/tree/main/z-life-trajectory",
       "installCli": "npx skills add tjxj/z-skills --skill z-life-trajectory",
       "installPrompt": "请帮我安装这个合集里的 z-life-trajectory Skill：https://github.com/tjxj/z-skills/tree/main/z-life-trajectory"
+    },
+    {
+      "id": "image-layer-extract",
+      "name": "图片拆层转 PSD",
+      "repo": "codyxue06/image-layer-extract",
+      "category": "image",
+      "categoryName": "插画与图像",
+      "stars": 4,
+      "updatedAt": "2026-12-15",
+      "tags": [
+        "图片拆层",
+        "透明前景",
+        "分层PSD"
+      ],
+      "desc": "把单张海报拆成对齐原画布的透明 PNG 前景和补全遮挡的背景，打包为分层 PSD，再和原图比对。只有成品图、想单独挪动主体或换背景时用它。",
+      "url": "https://skills.dawsondx.top/skill/image-layer-extract/",
+      "github": "https://github.com/codyxue06/image-layer-extract",
+      "installCli": "npx skills add codyxue06/image-layer-extract",
+      "installPrompt": "请帮我安装这个 Skill：https://github.com/codyxue06/image-layer-extract"
+    },
+    {
+      "id": "xiaoer-wx-svg",
+      "name": "小耳公众号 SVG",
+      "repo": "Jane-xiaoer/xiaoer-wx-svg",
+      "category": "writing",
+      "categoryName": "写作与内容",
+      "stars": 267,
+      "updatedAt": "2026-11-10",
+      "tags": [
+        "公众号动效",
+        "SVG长图",
+        "微信排版"
+      ],
+      "desc": "把选题做成可粘贴进微信公众号编辑器的 SVG 动效长图，滚动阅读时能看到线稿展开、数字跳动和场景拼合。适合做品牌推文或年度数据回顾。",
+      "url": "https://skills.dawsondx.top/skill/xiaoer-wx-svg/",
+      "github": "https://github.com/Jane-xiaoer/xiaoer-wx-svg",
+      "installCli": "npx skills add Jane-xiaoer/xiaoer-wx-svg",
+      "installPrompt": "请帮我安装这个 Skill：https://github.com/Jane-xiaoer/xiaoer-wx-svg"
+    },
+    {
+      "id": "oil-write",
+      "name": "Oil Write 采访写作",
+      "repo": "oil-oil/oil-write",
+      "skill": "oil-write",
+      "category": "writing",
+      "categoryName": "写作与内容",
+      "author": "欧呦",
+      "authorUrl": "https://skills.dawsondx.top/author/oil-oil/",
+      "stars": 53,
+      "updatedAt": "2026-12-14",
+      "tags": [
+        "采访写作",
+        "原话成文",
+        "实战复盘"
+      ],
+      "desc": "通过逐轮采访记录你的原话，先确定核心观点和叙事顺序，再把你确认过的例子、判断整理成文。适合把一次实战经历写成有个人观点的教程或复盘。",
+      "url": "https://skills.dawsondx.top/skill/oil-write/",
+      "github": "https://github.com/oil-oil/oil-write/tree/main/skills/oil-write",
+      "installCli": "npx skills add oil-oil/oil-write --skill oil-write",
+      "installPrompt": "请帮我安装这个合集里的 oil-write Skill：https://github.com/oil-oil/oil-write/tree/main/skills/oil-write"
+    },
+    {
+      "id": "cyberppt",
+      "name": "CyberPPT 咨询汇报",
+      "repo": "crazyykhllc-bit/CyberPPT",
+      "category": "slides",
+      "categoryName": "幻灯片与演示",
+      "stars": 1996,
+      "updatedAt": "2026-07-20",
+      "tags": [
+        "咨询风PPT",
+        "高信息密度",
+        "图表可编辑"
+      ],
+      "desc": "将 Word、PDF、Excel 等材料整理成结论先行的咨询风 PPTX，保留论据、可编辑图表和渲染质检。行业研究、董事会汇报或需要在一页呈现多组数据时用。",
+      "url": "https://skills.dawsondx.top/skill/cyberppt/",
+      "github": "https://github.com/crazyykhllc-bit/CyberPPT",
+      "installCli": "npx skills add crazyykhllc-bit/CyberPPT",
+      "installPrompt": "请帮我安装这个 Skill：https://github.com/crazyykhllc-bit/CyberPPT"
+    },
+    {
+      "id": "google-stitch-skills",
+      "name": "Google Stitch 设计套件",
+      "repo": "google-labs-code/stitch-skills",
+      "category": "pack",
+      "categoryName": "套装与合集",
+      "stars": 18243,
+      "updatedAt": "2026-12-15",
+      "tags": [
+        "设计系统",
+        "原型转代码",
+        "前端还原"
+      ],
+      "desc": "借助 Stitch MCP 把原型里的配色、字型和组件规则提取成 DESIGN.md，再生成 React 或 React Native 界面。适合解决 AI 做网页千篇一律、多个页面风格不统一的问题。",
+      "url": "https://skills.dawsondx.top/skill/google-stitch-skills/",
+      "github": "https://github.com/google-labs-code/stitch-skills",
+      "installCli": "npx skills add google-labs-code/stitch-skills",
+      "installPrompt": "请帮我安装这个 Skill：https://github.com/google-labs-code/stitch-skills"
+    },
+    {
+      "id": "khazix-agent-cast",
+      "name": "Agent Cast 多模型协作",
+      "repo": "KKKKhazix/khazix-skills",
+      "skill": "agent-cast",
+      "category": "meta",
+      "categoryName": "元技能与工具链",
+      "author": "卡兹克",
+      "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
+      "stars": 23923,
+      "updatedAt": "2026-12-09",
+      "version": "v1.4.3",
+      "tags": [
+        "多模型协作",
+        "交叉审查",
+        "任务分派"
+      ],
+      "desc": "让当前编程助手调度本机已安装并登录的 Claude、Codex 或 Gemini，分别出方案、分工实现或交叉审查。想让第二个模型独立评估改动时用它。",
+      "url": "https://skills.dawsondx.top/skill/khazix-agent-cast/",
+      "github": "https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast",
+      "installCli": "npx skills add KKKKhazix/khazix-skills --skill agent-cast",
+      "installPrompt": "请帮我安装这个合集里的 agent-cast Skill：https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast"
+    },
+    {
+      "id": "khazix-aihot",
+      "name": "AIHOT 资讯查询",
+      "repo": "KKKKhazix/khazix-skills",
+      "skill": "aihot",
+      "category": "intel",
+      "categoryName": "情报与信息源",
+      "author": "卡兹克",
+      "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
+      "stars": 23923,
+      "updatedAt": "2026-12-09",
+      "version": "v1.4.3",
+      "tags": [
+        "AI日报",
+        "热点追踪",
+        "资讯查询"
+      ],
+      "desc": "让 Agent 直接查询 aihot.news 的 AI 日报、周报与关键词动态，追踪热点事件的来龙去脉，无需 API Key。适合在对话里查模型更新和最近的行业新闻。",
+      "url": "https://skills.dawsondx.top/skill/khazix-aihot/",
+      "github": "https://github.com/KKKKhazix/khazix-skills/tree/main/aihot",
+      "installCli": "npx skills add KKKKhazix/khazix-skills --skill aihot",
+      "installPrompt": "请帮我安装这个合集里的 aihot Skill：https://github.com/KKKKhazix/khazix-skills/tree/main/aihot"
+    },
+    {
+      "id": "khazix-hv-analysis",
+      "name": "横纵分析法",
+      "repo": "KKKKhazix/khazix-skills",
+      "skill": "hv-analysis",
+      "category": "business",
+      "categoryName": "商业与职场",
+      "author": "卡兹克",
+      "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
+      "stars": 23923,
+      "updatedAt": "2026-12-09",
+      "version": "v1.4.3",
+      "tags": [
+        "横纵分析",
+        "竞品研究",
+        "研究报告"
+      ],
+      "desc": "联网查证一个产品、公司或技术的发展历程，再横向比较当下竞品，把历史原因和现状交叉写成 PDF 报告与 Markdown 源稿。适合做竞品研究和行业判断。",
+      "url": "https://skills.dawsondx.top/skill/khazix-hv-analysis/",
+      "github": "https://github.com/KKKKhazix/khazix-skills/tree/main/hv-analysis",
+      "installCli": "npx skills add KKKKhazix/khazix-skills --skill hv-analysis",
+      "installPrompt": "请帮我安装这个合集里的 hv-analysis Skill：https://github.com/KKKKhazix/khazix-skills/tree/main/hv-analysis"
+    },
+    {
+      "id": "khazix-writer",
+      "name": "卡兹克长文写作",
+      "repo": "KKKKhazix/khazix-skills",
+      "skill": "khazix-writer",
+      "category": "writing",
+      "categoryName": "写作与内容",
+      "author": "卡兹克",
+      "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
+      "stars": 23923,
+      "updatedAt": "2026-12-09",
+      "version": "v1.4.3",
+      "tags": [
+        "公众号长文",
+        "素材成稿",
+        "续写扩写"
+      ],
+      "desc": "把 PDF、新闻链接、需求简报或语音转写稿整理成公众号长文，也能接着已有段落续写、扩写。手头素材分散，想按卡兹克的写作方式组织成篇时用。",
+      "url": "https://skills.dawsondx.top/skill/khazix-writer/",
+      "github": "https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer",
+      "installCli": "npx skills add KKKKhazix/khazix-skills --skill khazix-writer",
+      "installPrompt": "请帮我安装这个合集里的 khazix-writer Skill：https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer"
+    },
+    {
+      "id": "khazix-leader",
+      "name": "Leader 目标任务书",
+      "repo": "KKKKhazix/khazix-skills",
+      "skill": "leader",
+      "category": "meta",
+      "categoryName": "元技能与工具链",
+      "author": "卡兹克",
+      "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
+      "stars": 23923,
+      "updatedAt": "2026-12-09",
+      "version": "v1.4.3",
+      "tags": [
+        "任务书",
+        "目标拆解",
+        "并行分工"
+      ],
+      "desc": "把一句想法拆成可交给 Agent 独立执行的目标任务书，写清工作范围、交付物和验收要求。要用 /goal 启动长任务或给多个助手并行分工时用。",
+      "url": "https://skills.dawsondx.top/skill/khazix-leader/",
+      "github": "https://github.com/KKKKhazix/khazix-skills/tree/main/leader",
+      "installCli": "npx skills add KKKKhazix/khazix-skills --skill leader",
+      "installPrompt": "请帮我安装这个合集里的 leader Skill：https://github.com/KKKKhazix/khazix-skills/tree/main/leader"
+    },
+    {
+      "id": "khazix-neat-freak",
+      "name": "Neat Freak 项目收尾",
+      "repo": "KKKKhazix/khazix-skills",
+      "skill": "neat-freak",
+      "category": "meta",
+      "categoryName": "元技能与工具链",
+      "author": "卡兹克",
+      "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
+      "stars": 23923,
+      "updatedAt": "2026-12-09",
+      "version": "v1.4.3",
+      "tags": [
+        "项目交接",
+        "文档同步",
+        "记忆整理"
+      ],
+      "desc": "对照代码和实际运行情况，梳理项目文档、AGENTS.md、助手记忆和临时文件，找出过期或冲突的说明。开发告一段落、准备交给新会话接手时用。",
+      "url": "https://skills.dawsondx.top/skill/khazix-neat-freak/",
+      "github": "https://github.com/KKKKhazix/khazix-skills/tree/main/neat-freak",
+      "installCli": "npx skills add KKKKhazix/khazix-skills --skill neat-freak",
+      "installPrompt": "请帮我安装这个合集里的 neat-freak Skill：https://github.com/KKKKhazix/khazix-skills/tree/main/neat-freak"
+    },
+    {
+      "id": "khazix-storage-analyzer",
+      "name": "磁盘空间分析",
+      "repo": "KKKKhazix/khazix-skills",
+      "skill": "storage-analyzer",
+      "category": "meta",
+      "categoryName": "元技能与工具链",
+      "author": "卡兹克",
+      "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
+      "stars": 23923,
+      "updatedAt": "2026-12-09",
+      "version": "v1.4.3",
+      "tags": [
+        "磁盘占用",
+        "清理分级",
+        "大文件排查"
+      ],
+      "desc": "只读扫描 Windows、macOS 或 Linux 的磁盘占用，按清理风险分级，生成可展开查看的 HTML 报告。硬盘快满、需要先查明哪些文件占空间时用。",
+      "url": "https://skills.dawsondx.top/skill/khazix-storage-analyzer/",
+      "github": "https://github.com/KKKKhazix/khazix-skills/tree/main/storage-analyzer",
+      "installCli": "npx skills add KKKKhazix/khazix-skills --skill storage-analyzer",
+      "installPrompt": "请帮我安装这个合集里的 storage-analyzer Skill：https://github.com/KKKKhazix/khazix-skills/tree/main/storage-analyzer"
+    },
+    {
+      "id": "khazix-agent-autoloop",
+      "name": "Agent Autoloop",
+      "repo": "KKKKhazix/agent-autoloop",
+      "skill": "agent-autoloop",
+      "category": "meta",
+      "categoryName": "元技能与工具链",
+      "author": "卡兹克",
+      "authorUrl": "https://skills.dawsondx.top/author/kkkkhazix/",
+      "stars": 7457,
+      "updatedAt": "2026-12-16",
+      "version": "1.13.3",
+      "tags": [
+        "事件触发",
+        "后台任务",
+        "通知审批"
+      ],
+      "desc": "为 Agent Autoloop 中台配置定时任务、事件来源与通知渠道，让命令行助手在后台跟进工作，遇到需要判断的事项再发卡片。适合接入工单和告警，需先部署中台。",
+      "url": "https://skills.dawsondx.top/skill/khazix-agent-autoloop/",
+      "github": "https://github.com/KKKKhazix/agent-autoloop/tree/main/skills/agent-autoloop",
+      "installCli": "npx skills add KKKKhazix/agent-autoloop --skill agent-autoloop",
+      "installPrompt": "请帮我安装这个合集里的 agent-autoloop Skill：https://github.com/KKKKhazix/agent-autoloop/tree/main/skills/agent-autoloop"
+    },
+    {
+      "id": "vincentwei1021-anything2explainer",
+      "name": "Anything2Explainer",
+      "repo": "Vincentwei1021/anything2explainer",
+      "category": "video",
+      "categoryName": "视频与动效",
+      "author": "Vincentwei1021",
+      "authorUrl": "https://skills.dawsondx.top/author/vincentwei1021/",
+      "stars": 4126,
+      "updatedAt": "2026-12-14",
+      "tags": [
+        "科普视频",
+        "黑底动效",
+        "配音字幕"
+      ],
+      "desc": "给一个主题，用 Remotion 绘制黑底动态图形，配上中英文旁白、字幕和章节进度条，输出科普讲解视频。适合把抽象概念讲成几分钟的短片，仓库标注限非商业使用。",
+      "url": "https://skills.dawsondx.top/skill/vincentwei1021-anything2explainer/",
+      "github": "https://github.com/Vincentwei1021/anything2explainer",
+      "installCli": "npx skills add Vincentwei1021/anything2explainer",
+      "installPrompt": "请帮我安装这个 Skill：https://github.com/Vincentwei1021/anything2explainer"
     }
   ]
 }

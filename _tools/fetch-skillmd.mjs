@@ -3,8 +3,8 @@
  * _tools/fetch-skillmd.mjs —— 抓每个仓库的 SKILL.md 源码（零依赖）
  *
  * 抽屉里第二个 tab「SKILL.md 源码透视」用。仓库未必有，所以：
- *   · 先试根目录 SKILL.md / skill.md / SKILL.MD
- *   · 带 path 的子条目，再试 {path}/SKILL.md
+ *   · 优先精确目录下的 SKILL.md / skill.md / SKILL.MD
+ *   · 子条目只尝试对应分支、目录，避免拿错合集说明
  *   · 全都没命中就退一步抓 README，洗成可读的纯文本摘要（丢掉 <img> / 徽章 /
  *     代码块 / 链接语法），前端用正文排版展示，不再把 HTML 源码当「节选」给用户看
  * SKILL.md 截前 24 行 / 2KB；README 扫全篇取前 18 句有意义正文 / 2KB。
@@ -59,7 +59,7 @@ async function getText(url) {
       if (!res.ok) return null;
       const txt = await res.text();
       // 有些仓库把 HTML 错误页当 200 返，排掉
-      if (/^\s*<!DOCTYPE|<html/i.test(txt)) return null;
+      if (/^\s*(?:<!doctype\s+html\b|<html\b)/i.test(txt)) return null;
       if (txt.length < 40) return null;
       return txt;
     } catch (e) {
@@ -134,24 +134,21 @@ function cleanReadme(txt) {
 }
 
 function candidates(s) {
-  const base = `https://raw.githubusercontent.com/${s.repo}/HEAD/`;
-  const out = ['SKILL.md', 'skill.md', 'SKILL.MD'];
-  if (s.path) {
-    const sub = String(s.path).replace(/^tree\/[^/]+\//, '').replace(/^\/+|\/+$/g, '');
-    if (sub) ['SKILL.md', 'skill.md'].forEach((f) => out.push(sub + '/' + f));
-  }
-  // 合集类仓库根目录没有 SKILL.md，退一步给 README 节选（前端会把 tab 名换成 README 节选）
-  ['README.md', 'readme.md', 'README.MD'].forEach((f) => out.push(f));
-  return out.map((f) => ({ file: base + f, isReadme: /readme/i.test(f) }));
+  const location = s.path ? s.path.replace(/^tree\//, '') : 'HEAD';
+  const base = 'https://raw.githubusercontent.com/' + s.repo + '/' + location + '/';
+  return ['SKILL.md','skill.md','SKILL.MD','README.md','readme.md','README.MD','README_CN.md','README.zh-CN.md']
+    .map(f => ({ file: base + f, isReadme: /^readme/i.test(f) }));
 }
 
 async function work(s) {
   for (const c of candidates(s)) {
     const txt = await getText(c.file);
     if (!txt) continue;
+    const text = c.isReadme ? cleanReadme(txt) : clip(txt);
+    if (!text.trim()) continue;
     return {
       id: s.id,
-      text: c.isReadme ? cleanReadme(txt) : clip(txt),
+      text,
       from: c.file.replace(/^https:\/\/raw\.githubusercontent\.com\//, '')
     };
   }
@@ -170,18 +167,23 @@ function loadExistingSkillMd() {
       meta: Object.assign({}, sb.SKILLMD_FROM || {})
     };
   } catch (e) {
-    return { found: {}, meta: {} };
+    throw new Error('现有源码快照无法读取，停止合并：' + e.message);
   }
 }
 
 async function main() {
   let list = loadSkills();
-  const isPartial = ONLY.length > 0 || LIMIT > 0;
+  if (flag('--ids') && (!ONLY.length || ONLY.some(id => !list.some(s => s.id === id)))) throw Error('请指定有效的 --ids');
+  const activeIds = new Set(list.map(s => s.id));
   if (ONLY.length) list = list.filter((s) => ONLY.includes(s.id));
   if (LIMIT) list = list.slice(0, LIMIT);
 
   // 局部抓取（--ids / --limit）时必须先加载现有全量快照再增量合并，严禁覆盖清空其他条目
-  const prev = isPartial ? loadExistingSkillMd() : { found: {}, meta: {} };
+  const prev = loadExistingSkillMd();
+  // 定时全量刷新时也保留暂时无法访问的仓库上次的有效内容。
+  for (const key of Object.keys(prev.found)) {
+    if (!activeIds.has(key) && !ONLY.length && !LIMIT) { delete prev.found[key]; delete prev.meta[key]; }
+  }
   const found = prev.found;
   const meta = prev.meta;
   let done = 0, hits = 0, cursor = 0;
@@ -193,6 +195,7 @@ async function main() {
       try { r = await work(s); } catch (e) { /* 单条失败不影响整批 */ }
       done++;
       if (r) { found[r.id] = r.text; meta[r.id] = r.from; hits++; }
+      else if (ONLY.length) console.warn(s.id + (found[s.id] ? ' 抓取失败，保留原快照' : ' 无可用快照'));
       if (done % 25 === 0 || done === list.length) {
         console.log(`  ${done}/${list.length} · 命中 ${hits}`);
       }

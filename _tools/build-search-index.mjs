@@ -423,6 +423,21 @@ async function main() {
     docs[s.id] = entry;
   }
 
+  // 作者中文名和全称作为完整词参与查询，避免中文分词把「卡兹克」拆成三个单字。
+  // 仅用于查询切词，不参与正文概念匹配和语义近邻计算。
+  const authorPhrases = AUTHORS.flatMap(a => {
+    const owner = a.owner.toLowerCase();
+    const names = [a.name, ...(authorAliases[owner] || [])].map(normCompact)
+      .filter(t => t.length >= 2 && /[\u4e00-\u9fff]/.test(t) && t.includes(normCompact(a.name)));
+    if (!names.length) return [];
+    // 「作者名 Skills」也是合集全名，须保留尾部的 Skills，不能作为停用词丢掉。
+    const packs = SKILLS.filter(s => s.cat === 'pack' && s.repo.split('/')[0].toLowerCase() === owner &&
+      names.some(n => normCompact(s.name) === n + 'skills'));
+    return [
+      { id: 'author_' + owner, l: a.name, t: [...new Set(names)], at: 1 },
+      ...packs.map(s => ({ id: 'pack_' + s.id, l: s.name, t: [normCompact(s.name)], at: 1 }))
+    ];
+  });
   const payload = {
     v: 1,
     builtAt: new Date().toISOString().slice(0, 10),
@@ -434,7 +449,7 @@ async function main() {
       if (c.polarity) obj.p = 1;
       if (c.related.length) obj.r = c.related;
       return obj;
-    }),
+    }).concat(authorPhrases),
     docs
   };
 
