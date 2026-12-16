@@ -72,7 +72,7 @@ const files = {
 };
 const extra = `display_name: dawson-skills-radar
 display_name_en: dawson-skills-radar
-description_zh: 按交付物挑选开源技能，对比效果并提供安装指引。
+description_zh: 不知道用哪个 Skill？直接告诉我你想做什么，我会从 300+ 个精选开源技能中，为你推荐合适的工具，对比实际效果，提供源码和安装指引。技能库持续更新。
 description_en: Compare curated open-source skills by deliverable and get setup guidance.
 version: ${CLIENT_VERSION}
 author: Dawson
