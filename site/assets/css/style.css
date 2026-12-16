@@ -207,6 +207,7 @@ kbd {
   background: var(--paper); color: var(--ink-2); cursor: pointer;
   transition: border-color .15s, color .15s, background .15s;
 }
+.repo-link { border-color: transparent; background: transparent; color: var(--ink); }
 .icon-btn:hover { border-color: var(--line-hi); color: var(--ink); background: var(--paper-2); }
 .icon-btn:focus-visible { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
 .icon-btn .i-sun { display: none; }
@@ -1985,7 +1986,7 @@ body:has(.compass-dialog[open]) { overflow: hidden; }
   /* 手机上没键盘，快捷键说明纯占地方；版本条整条收起来，把首屏还给内容 */
   .topbar-strip { display: none; }
   .dash { grid-template-columns: 1fr; }
-  /* 一行装下「站名 + 收藏夹 + 提交 + 主题」：先舍副标题，别让工具组掉到第二行 */
+  /* 手机端优先保留站名和右侧工具，包括 GitHub 入口。 */
   .brand { gap: 7px; }
   .brand-mark { width: 23px; height: 23px; }
   .brand-name { font-size: 15px; }
@@ -2012,17 +2013,14 @@ body:has(.compass-dialog[open]) { overflow: hidden; }
   .modal-act { flex-direction: column; }
 }
 
-/* 375 / 360 这种窄屏再收一档：日期徽章宽 3px 就是「工具组掉不掉到第二行」的分界线 */
-@media (max-width: 380px) {
+/* 窄屏隐藏日期，确保工具组和站名同排。完整日期仍可在上游动态查看。 */
+@media (max-width: 425px) {
   .brand { gap: 5px; }
-  /* 到 375 就差这 6px：去掉徽章的边和内边距，退化成一行窄体小字 */
-  .brand-vol { font-size: 8px; letter-spacing: -.02em; padding: 1px 0; border-color: transparent; }
+  .brand-vol { display: none; }
   .topbar-tools { gap: 4px; }
 }
-@media (max-width: 366px) {
-  /* 360 这类老机型余量为负：日期徽章让位，保住「站名 + 工具组」一行。
-     完整数据日期在「上游动态」面板里，没有丢信息。 */
-  .brand-vol { display: none; }
+@media (max-width: 365px) {
+  #fav-btn .t-label { display: none; }
 }
 
 /* ================= 逐仓插画母题（第二批） =================
