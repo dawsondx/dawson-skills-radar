@@ -248,7 +248,7 @@ node _tools/prerender.mjs
 | `node _tools/eval-search.mjs --strict` | 跑 34 条黄金查询集的搜索质量 A/B 评测 |
 | `node _tools/prerender.mjs` | 重生成首屏卡片 / JSON-LD / noscript / 静态目录导航（改模板后必跑） |
 | `node _tools/prerender.mjs --check` | 只校验不写盘，CI 可用 |
-| `node _tools/build-pages.mjs` | 生成场景指南、分类、作者作品集、详情页和关于页，检查死链与结构化数据 |
+| `node _tools/build-pages.mjs` | 生成指南、分类、作品集、详情页和关于页，检查死链与结构化数据，并为 ESA 等静态托管环境生成选型目录和两个下载包。加 `--check` 只检查页面 |
 | `node _tools/build-seo.mjs` | 生成 `robots.txt`、`sitemap.xml`、`llms.txt`、`llms-full.txt`、`api/skills.json` |
 | `node _tools/ping-indexnow.mjs` | 向 IndexNow（Bing / AI 搜索）推送最新 URL（支持 `--dry` 预览） |
 | `node _tools/fetch-upstream.mjs --write` | 刷新仓库最近提交 / 版本 / Star |

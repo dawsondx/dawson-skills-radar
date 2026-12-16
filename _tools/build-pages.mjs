@@ -1216,4 +1216,6 @@ function main() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main();
+  // ESA 直接构建站点，不使用 GitHub Pages 的部署产物。页面中的下载链接要同时可用。
+  if (!CHECK_ONLY) await import('./build-skill-compass.mjs');
 }
