@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="Skill 指北数据流：四类上游数据汇入 JS 快照，再经构建期预渲染与浏览器渲染，最终发布到 GitHub Pages">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Skill 指北的网站与选型技能如何共用目录</title>
+  <desc id="desc">上游数据和编辑内容汇入静态快照，生成网站、在线选型目录、WorkBuddy 版与通用版安装包。</desc>
   <rect x="1" y="1" width="1198" height="328" rx="16" fill="#FFFCF6" stroke="#E4D9C6" stroke-width="2"/>
   <text x="28" y="32" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#17130E">数据是怎么进站点的</text>
   <text x="28" y="52" font-family="ui-monospace, 'JetBrains Mono', Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#8A8271">BUILD-TIME SNAPSHOT → STATIC HTML → BROWSER</text>
@@ -58,8 +60,8 @@
 
   <rect x="890" y="188" width="282" height="88" rx="12" fill="#FFF" stroke="#D9553A" stroke-width="2"/>
   <text x="910" y="216" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#B23C24">skills.dawsondx.top</text>
-  <text x="910" y="238" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10" fill="#57503F">push → Actions refresh → build → deploy</text>
-  <text x="910" y="258" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#57503F">同一份 card-template.js，两端渲染不跑偏</text>
+  <text x="910" y="238" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" fill="#57503F">/api/skill-compass.json</text>
+  <text x="910" y="258" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#57503F">在线选型目录 · WorkBuddy 版和通用版 ZIP</text>
 
   <text x="28" y="308" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#8A8271">所有抓取脚本零依赖（Node 内置模块），快照提交进仓库，外部站点抖动不会挡住部署。</text>
 </svg>

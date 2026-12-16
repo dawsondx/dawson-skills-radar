@@ -1,71 +1,79 @@
 # Skill 指北
 
-> **别再从收藏夹里翻链接了。**
-> 给 AI Agent（Claude Code、Cursor、Codex、Gemini CLI）用的开源 Skills 精选库：按「你最后要做出什么」分类，附真实效果预览与一行命令即插即用。
+**按需求挑选开源 Skill。** 在网站上看效果、查源码，或装进 AI 助手，在对话里比较方案。
 
-🌐 **[在线站点：skills.dawsondx.top](https://skills.dawsondx.top/)** · 收录 **337** 张技能卡片 · **323** 个独立仓库 · **11** 个产出物分类 · **18** 位创作者 · 纯静态、零前端依赖
+**[官网](https://skills.dawsondx.top/)** · **[WorkBuddy 下载](https://skills.dawsondx.top/downloads/skill-compass-workbuddy.zip)** · **[通用版下载](https://skills.dawsondx.top/downloads/skill-compass.zip)** · [安装教程](#install)
 
-![Skill 指北首页](docs/img/hero-home.webp)
+收录 **337** 张技能卡片 · **323** 个独立仓库 · **11** 个产出物分类 · **18** 位创作者
 
----
+[![Skill 指北新版首页，包含场景搜索、安装入口、快速安装和本周热度榜](docs/img/hero-home.webp)](https://skills.dawsondx.top/)
 
-## 这是什么
+## 在对话里挑 Skill
 
-开源 Agent Skill 越来越多，但找起来很费劲：仓库名看不出能干嘛，README 里全是徽章，装之前也不知道效果长什么样。
+装好 [Skill 指北](skills/skill-compass/SKILL.md) 后，告诉助手你手里有什么、最后要交付什么。它会从网站目录里挑出 **1–3 个候选**，解释各自适合的场景，附上效果预览或详情、原仓库和安装指引。
 
-这个站点做的就是把它们**装裱成一本可以翻的目录**：
+同样是做 PPT，交付方式会影响推荐结果。
 
-- 不按技术栈分类，按**最终交付物**分类 —— 做 PPT、画图表、剪视频、写公众号、管知识、做设计……
-- 优先给**真实效果预览**：能拿到仓库自己的演示图就用真图，拿不到的就按这个仓库的定位单独画一张示意图
-- 每条都配一句人话说明、标签、Star 数、最近提交，以及一条可以直接复制的安装命令
-- 数据快照提交进仓库，**外部站点挂了也不影响站点本身**
+| 可以直接这样问 | 当前目录的首选 | 为什么选它 |
+|---|---|---|
+| 我有 Word 方案和公司模板，客户还要自己改 PPT，用哪个 Skill？ | [PPT Master](https://skills.dawsondx.top/skill/ppt-master/) | 能套用公司模板，交付可编辑的 `.pptx` 文件 |
+| 我要做一个能发链接给客户看的 PPT | [Frontend Slides](https://skills.dawsondx.top/skill/frontend-slides/) | 先看三套视觉预览，再做成网页幻灯片 |
+| 公众号文章已经写好了，只想排好版粘进微信编辑器呢？ | [公众号排版](https://skills.dawsondx.top/skill/gzh-design/) | 可直接套主题，保留已有文稿 |
 
-![画廊视图：真实截图与逐仓绘制的示意图混排](docs/img/gallery.webp)
-
----
+**安装包里只有「Skill 指北」这一个选型助手。** 它可以提示本机已有的同名技能，查询时不会自动安装第三方工具。选中具体工具后，再按原作者的说明单独安装。
 
 <a id="install"></a>
 
-## 在对话里用 Skill 指北
+## 安装 Skill 指北
 
-从[首页安装入口](https://skills.dawsondx.top/#install)选择平台，装好 [skill-compass](skills/skill-compass/SKILL.md) 后就可以问「我有一份 Word 方案，想套公司模板，交给客户继续改，用哪个 PPT Skill？」它会按需求推荐 1–3 个候选，说明取舍，附上预览或详情、原作者链接和安装指引。检索本身不会安装第三方工具。
+两个版本使用同一份目录和推荐规则，选一个适合你的安装方式即可。也可以在[网站安装面板](https://skills.dawsondx.top/#install)切换平台，复制对应步骤。
 
-| 使用环境 | 安装方式 |
+| [WorkBuddy 版 ZIP](https://skills.dawsondx.top/downloads/skill-compass-workbuddy.zip) | [通用版 ZIP](https://skills.dawsondx.top/downloads/skill-compass.zip) |
 |---|---|
-| Codex | 将[通用包](https://skills.dawsondx.top/downloads/skill-compass.zip)解压到项目的 `.agents/skills/` |
-| DeepSeek Harness（DSH） | 将同一通用包解压到项目的 `.dsh/skills/` |
-| Claude Code | 将同一通用包解压到项目的 `.claude/skills/` |
-| WorkBuddy | 下载 [WorkBuddy 专用 ZIP](https://skills.dawsondx.top/downloads/skill-compass-workbuddy.zip)，在「技能 → 添加技能 → 上传技能」中选择原 ZIP |
+| 在 WorkBuddy 里选择 **技能 → 添加技能 → 上传技能**，上传原 ZIP，**不用解压**。 | 适用于 Codex、DSH 和 Claude Code。解压后，把整个 `skill-compass` 文件夹放入对应的项目目录。 |
+| ![网站安装面板中选中 WorkBuddy，显示上传步骤和专用包下载按钮](docs/img/install-workbuddy.webp) | ![网站安装面板中选中 Codex，显示通用包下载按钮和项目目录](docs/img/install-codex.webp) |
 
-通用包已包含 `skill-compass/` 这一层。也可以直接复制仓库中的 `skills/skill-compass/` 整个目录。打开项目新对话，输入「用 Skill 指北帮我挑一个公众号排版技能」。
+**通用版放在哪里？** 在当前项目根目录下，确认能找到对应的 `SKILL.md`。ZIP 里已经有一层 `skill-compass/`，无需再套一层同名文件夹。
 
-脚本需要 Node.js 20+，无需安装 npm 依赖。无脚本环境可查 [10 篇选型简表](skills/skill-compass/references/guides.md)。在仓库根目录可以直接试跑。
+| 工具 | 解压后的文件位置 |
+|---|---|
+| Codex | `.agents/skills/skill-compass/SKILL.md` |
+| DeepSeek Harness（DSH） | `.dsh/skills/skill-compass/SKILL.md` |
+| Claude Code | `.claude/skills/skill-compass/SKILL.md` |
+
+装好后打开新对话，试着问一句。
+
+> 用 Skill 指北帮我找一个能套公司模板、导出可编辑 PPTX 的技能。先比较候选，别直接安装。
+
+### 网站新增的 Skill 怎么同步？
+
+从 v0.2 起，每次联网查询都会获取[最新公开目录](https://skills.dawsondx.top/api/skill-compass.json)。网站收录新工具并上线后，下次查询就能搜到，**不用重新下载 ZIP**。网络不可用时优先读取上次成功缓存的目录，再回退到安装包自带的快照。
+
+检索脚本需要 **Node.js 20+**，无需安装 npm 依赖。无法运行脚本时，可以直接浏览[选型简表](skills/skill-compass/references/guides.md)或[网页版](https://skills.dawsondx.top/)。
+
+<details>
+<summary>命令行试用、版本升级和本地数据</summary>
+
+在仓库根目录运行以下命令。已下载源码的用户也可以把 [`skills/skill-compass/`](skills/skill-compass/) 整个目录复制到上表对应位置。
 
 ```sh
-node skills/skill-compass/scripts/search.mjs --offline "PPT 做好后想发链接给客户看"
+node skills/skill-compass/scripts/search.mjs --offline "我要做一个能发链接给客户看的PPT"
 node skills/skill-compass/scripts/search.mjs --host codex "可编辑PPTX"
 node skills/skill-compass/scripts/search.mjs --check-update --host workbuddy
 node skills/skill-compass/scripts/search.mjs --version
 ```
 
-**更新与离线**　v0.1 用户需要先换一次 v0.2 安装包。此后正常查询都会请求公开目录 `/api/skill-compass.json`，成功后保存本机副本。失联、超时或目录校验失败时，优先使用上次成功缓存，再回退到随包快照。`--offline` 只读本地。输出的 `source` 为 online、cache 或 bundled，`generatedAt` 表示目录生成时间，`updatedAt` 是上游仓库数据的快照日期。程序有新版时返回 `update` 和对应平台的下载链接，不会自动覆盖已安装文件。
-
-**本地数据**　查询词和本机清单不发给本站。指定 `--host codex|dsh|workbuddy|claude` 时，脚本只读常见技能目录内的 `SKILL.md` 文件头，提示同名技能。`--no-scan` 可跳过。同名不能证明来源或可用性。缓存只含公开目录，Windows 默认在 `%LOCALAPPDATA%/skill-compass/catalog-v1.json`，其他系统在 `$XDG_CACHE_HOME/skill-compass/` 或 `~/.cache/skill-compass/`。删除该文件即可清空缓存。
-
-<details>
-<summary>维护者如何更新推荐和下载包</summary>
-
-1. 日常收录沿用 `_tools/add-skill.mjs`。它重建搜索索引后自动生成公开目录和两种 ZIP。推送到 main 并成功部署 Pages 后，已安装的 v0.2 在下一次联网查询时获取新数据。
-2. 在 [guides-config.json](_tools/guides-config.json) 中维护指南的 `selections`。每条规则的 `queries` 是同一需求的多种说法，第一条是标准查询。`picks` 按优先顺序引用当前指南 `items` 的 ID，可留空。`signals` 的每一组至少匹配一个词。动态候选来自指南的 `relatedCats`，要求搜索意图精确命中或满足全部信号组。合集单独按名称查找。
-3. 有合适的动态候选时，最多显示两条精选并保留至少一个动态名额。匹配到名称、作者或具体仓库时支持直接查询。推荐变动无需升级程序，客户端逻辑有改动时更新 [CLIENT_VERSION](skills/skill-compass/scripts/catalog.mjs)。
-4. 仅修改指南或程序后执行下方打包与测试命令。脚本只用 Node 内置模块，生成站点接口和两份 ZIP。随仓提交 `skills/skill-compass/` 中的离线快照与代码。下载地址在含本改动的站点部署后生效。
-
-```sh
-node _tools/build-skill-compass.mjs
-node --test _tools/skill-compass.test.mjs
-```
+- **程序升级**　v0.1 用户需先换装一次 v0.2。后续程序有新版时，`update` 给出相应下载链接，是否覆盖已安装文件由你决定。
+- **数据来源**　`source` 的值为 `online`、`cache` 或 `bundled`，分别表示在线目录、上次缓存或随包快照。`generatedAt` 是目录生成时间，`updatedAt` 是上游数据的快照日期。`--offline` 只读本地。
+- **隐私和缓存**　脚本在本地检索，查询词和本机技能清单不会发给本站。指定 `--host codex|dsh|workbuddy|claude` 时会读取常见技能目录中的 `SKILL.md` 文件头，同名仅作提示。加 `--no-scan` 可跳过检查。缓存只保存公开目录，Windows 默认位于 `%LOCALAPPDATA%/skill-compass/catalog-v1.json`，其他系统位于 `$XDG_CACHE_HOME/skill-compass/` 或 `~/.cache/skill-compass/`。
 
 </details>
+
+## 在网站上挑 Skill
+
+从[首页](https://skills.dawsondx.top/)搜索「画架构图」「公众号动效」这样的需求，也可以按作者查看作品。带原图的卡片展示仓库提供的效果，缺少合适原图时使用按项目绘制的示意图。
+
+[![按卡兹克筛选作品，查看长文写作、资讯查询、多模型协作和技能合集](docs/img/gallery.webp)](https://skills.dawsondx.top/?by=KKKKhazix)
 
 ## 高频场景选型指南（精选直达）
 
@@ -87,7 +95,8 @@ node --test _tools/skill-compass.test.mjs
 
 - **精简站点地图（LLM 友好）**：<https://skills.dawsondx.top/llms.txt>
 - **全量完整清单（纯文本 Markdown）**：<https://skills.dawsondx.top/llms-full.txt>
-- **结构化 JSON 目录**：<https://skills.dawsondx.top/api/skills.json>
+- [结构化 JSON 目录](https://skills.dawsondx.top/api/skills.json)提供技能卡片、分类、作者与安装信息。
+- [选型 Skill 在线目录](https://skills.dawsondx.top/api/skill-compass.json)包含搜索索引和场景推荐规则，供两个安装包同步使用。
 - **标准站点地图**：<https://skills.dawsondx.top/sitemap.xml>
 
 ---
@@ -110,15 +119,15 @@ node --test _tools/skill-compass.test.mjs
 | 分享深链 | `?open=<id>` 可直接打开某个 skill 的详情，`?view=list` 直接进榜单 |
 | 回首页 | 点顶栏 logo / 站名，清空全部筛选与深链、关掉抽屉并平滑回到页面顶部 |
 
-![榜单视图：表格化网格行，可点表头排序](docs/img/leaderboard.webp)
+[![榜单视图，按 GitHub Star 排序查看仓库和最近更新时间](docs/img/leaderboard.webp)](https://skills.dawsondx.top/?view=list&sort=stars)
 
 ---
 
 ## 详情抽屉
 
-点任意卡片会从右侧滑出详情面板：固定的元数据头、独立滚动的正文、常驻的尾部 CTA。
+点开卡片可以先看输出效果，再核对工具说明、更新记录与安装方式。下面是 [CyberPPT 的实际详情页](https://skills.dawsondx.top/?cat=slides&open=cyberppt)。
 
-![详情抽屉：效果预览框 + 两个 tab + 安装块](docs/img/drawer.webp)
+![CyberPPT 详情抽屉，展示咨询风幻灯片样例、功能说明、源码入口和上游更新](docs/img/drawer.webp)
 
 正文分两个 tab：
 
@@ -127,7 +136,11 @@ node --test _tools/skill-compass.test.mjs
 
 抽屉的完整设计拆解、与样板的逐项对照、以及迁移实施记录见 👉 **[docs/drawer-spec.md](docs/drawer-spec.md)**。
 
-![暗房墨色主题](docs/img/dark.webp)
+### 深色模式
+
+按 `D` 切换浅色和深色。下图是深色模式下的[设计与网站分类](https://skills.dawsondx.top/?cat=design)。
+
+![深色画廊中的网站设计、组件和设计规范工具](docs/img/dark.webp)
 
 ---
 
@@ -145,11 +158,9 @@ node --test _tools/skill-compass.test.mjs
 
 ---
 
-## 快速开始
+## 本地运行网站
 
-### 直接看
-
-打开 <https://skills.dawsondx.top/>，或者本地直接双击 `site/index.html`（静态页，`file://` 也能跑）。
+直接双击 `site/index.html` 可以浏览本地卡片。要同时预览安装包和在线目录，请先在仓库根目录执行 `node _tools/build-skill-compass.mjs`，再启动服务。
 
 ### 本地起服务
 
@@ -158,7 +169,7 @@ cd site
 npm start                 # node server.mjs，默认 http://localhost:3000
 ```
 
-`server.mjs` 是零依赖的 Node HTTP 服务，只做一件事：代理 GitHub 上游动态（浏览器直连 `commits.atom` 会被 CORS 拦、匿名 API 又限流）。它用 stale-while-revalidate，首屏永远不等抓取。
+`server.mjs` 提供静态页面、公开目录和下载包，也会在后台刷新 GitHub 上游动态。
 
 > 在 GitHub Pages 上这个接口不存在（`/api/upstream` 404），页面会自动回落到仓库里提交的快照数据，功能不受影响。
 
@@ -184,7 +195,10 @@ node _tools/prerender.mjs
 
 ```
 .
-├── site/                       ← GitHub Pages 直接托管这个目录
+├── skills/skill-compass/       ← WorkBuddy 版和通用版共用的选型技能、脚本与离线目录
+├── site/                       ← 静态站点根目录
+│   ├── api/                    ← 网站数据和选型 Skill 的在线目录
+│   ├── downloads/              ← 构建时生成的两个 ZIP
 │   ├── index.html              ← 页面骨架（含构建期注入的首屏 24 张卡片 + JSON-LD）
 │   ├── server.mjs              ← 可选：零依赖上游数据代理（本地 / 自托管用）
 │   ├── server/                 ← seed.json / cache.json / upstream.mjs
@@ -214,7 +228,7 @@ node _tools/prerender.mjs
 
 ![数据流向图](docs/img/data-flow.svg)
 
-四类上游数据被抓成 JS 快照提交进仓库，构建期预渲染和浏览器运行期消费的是**同一份数据**：
+构建脚本和浏览器共用仓库内的静态快照。网站和两个安装包共用同一份卡片数据。
 
 | 数据 | 来源 | 脚本 |
 |---|---|---|
@@ -233,6 +247,21 @@ node _tools/prerender.mjs
 ## 给贡献者和 Agent 的收录流程
 
 新增、批量收录和仓库子目录都遵循 [AGENTS.md](AGENTS.md) 和 [add-skill 操作说明](.agents/skills/add-skill/SKILL.md)。先核对原仓、作者和候选图，填写分类、场景、别名及封面决策。脚本在临时副本中构建并验收，成功后更新本地站点、作品集和选型包。发布前还会自动复验本次新增卡片。
+
+<details>
+<summary>维护者如何更新推荐和下载包</summary>
+
+1. 日常收录沿用 `_tools/add-skill.mjs`。它重建搜索索引后自动生成公开目录和两种 ZIP。推送到 main 并成功部署 Pages 后，已安装的 v0.2 在下一次联网查询时获取新数据。
+2. 在 [guides-config.json](_tools/guides-config.json) 中维护指南的 `selections`。每条规则的 `queries` 是同一需求的多种说法，第一条是标准查询。`picks` 按优先顺序引用当前指南 `items` 的 ID，可留空。`signals` 的每一组至少匹配一个词。动态候选来自指南的 `relatedCats`，要求搜索意图精确命中或满足全部信号组。合集单独按名称查找。
+3. 有合适的动态候选时，最多显示两条精选并保留至少一个动态名额。匹配到名称、作者或具体仓库时支持直接查询。推荐变动无需升级程序，客户端逻辑有改动时更新 [CLIENT_VERSION](skills/skill-compass/scripts/catalog.mjs)。
+4. 仅修改指南或程序后执行下方打包与测试命令。脚本只用 Node 内置模块，生成站点接口和两份 ZIP。随仓提交 `skills/skill-compass/` 中的离线快照与代码。
+
+```sh
+node _tools/build-skill-compass.mjs
+node --test _tools/skill-compass.test.mjs
+```
+
+</details>
 
 ## 常用命令
 
@@ -266,7 +295,7 @@ node _tools/prerender.mjs
 
 1. **refresh**（仅定时 / 手动）—— 刷新上游快照与源码快照，有变化才提交回 `main`
 2. **build** —— 重建搜索索引、静态首屏、SEO 数据与热度榜，生成 Skill 指北在线目录和两个安装包，通过选型与同步测试后上传 `site/` 作为 Pages 产物
-3. **deploy** —— 发布到自定义域 `skills.dawsondx.top`
+3. **deploy** —— 发布 GitHub Pages 产物。正式站 [skills.dawsondx.top](https://skills.dawsondx.top/) 的 ESA 构建也会在生成静态页时同步生成选型目录和两个 ZIP。
 
 `push` 事件会跳过 refresh，直接用仓库里已提交的快照，保证每次部署都快且可复现。
 
