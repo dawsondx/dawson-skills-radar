@@ -34,7 +34,7 @@ const GUIDES_CFG_PATH = path.join(ROOT, '_tools', 'guides-config.json');
 
 export const SITE_URL = 'https://skills.dawsondx.top/';
 const OG_COVER = `${SITE_URL}assets/brand/og-cover.png`;
-const CSS_VER = '20261230r1';
+const CSS_VER = '20261230r2';
 const CHECK_ONLY = process.argv.includes('--check');
 
 /* ---------- 加载全部快照数据 ---------- */
@@ -378,6 +378,7 @@ ${bodyHtml}
   </div>
 </footer>
 <script>${SUBPAGE_INTERACT_SCRIPT}</script>
+<script src="/assets/js/elastic-cursor.js?v=${CSS_VER}"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "354ae12bd6d64622b9ef9efdf4006a74"}'></script>
 </body>
 </html>

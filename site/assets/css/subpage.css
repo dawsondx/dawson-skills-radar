@@ -29,6 +29,13 @@
   --serif: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace;
+  /* 弹性跟随光标（浅色纸墨） */
+  --ec-dot: #17130E;
+  --ec-dot-ring: rgba(255, 252, 246, .75);
+  --ec-ring: rgba(23, 19, 14, .42);
+  --ec-ring-shadow: rgba(255, 252, 246, .45);
+  --ec-accent: #D9553A;
+  --ec-accent-fill: rgba(217, 85, 58, .09);
 }
 
 :root[data-theme="dark"] {
@@ -53,6 +60,12 @@
   --cmd-ink: #EDE4D3;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .24);
   --shadow-2: 0 2px 6px rgba(0, 0, 0, .34), 0 12px 32px rgba(0, 0, 0, .42);
+  --ec-dot: #F2EADC;
+  --ec-dot-ring: rgba(21, 18, 14, .75);
+  --ec-ring: rgba(242, 234, 220, .46);
+  --ec-ring-shadow: rgba(21, 18, 14, .45);
+  --ec-accent: #E86F54;
+  --ec-accent-fill: rgba(232, 111, 84, .13);
   color-scheme: dark;
 }
 
@@ -351,4 +364,80 @@ code, pre { font-family: var(--mono); }
   .sp-hero { padding: 20px 16px; }
   .sp-inst-body { flex-direction: column; align-items: stretch; }
   .sp-copy-btn { align-self: flex-end; }
+}
+
+/* 弹性跟随光标（仅桌面精细指针激活） */
+html.has-elastic-cursor,
+html.has-elastic-cursor * {
+  cursor: none !important;
+}
+html.has-elastic-cursor input[type="text"],
+html.has-elastic-cursor input[type="search"],
+html.has-elastic-cursor input[type="email"],
+html.has-elastic-cursor input[type="url"],
+html.has-elastic-cursor input[type="password"],
+html.has-elastic-cursor input[type="number"],
+html.has-elastic-cursor input[type="tel"],
+html.has-elastic-cursor input:not([type]),
+html.has-elastic-cursor textarea,
+html.has-elastic-cursor [contenteditable="true"],
+html.has-elastic-cursor [contenteditable="true"] *,
+html.has-elastic-cursor [contenteditable=""],
+html.has-elastic-cursor [contenteditable=""] * {
+  cursor: text !important;
+}
+.ec-root {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.ec-root.is-visible { opacity: 1; }
+.ec-root.is-text { opacity: 0; }
+.ec-dot,
+.ec-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.ec-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--ec-dot);
+  box-shadow: 0 0 0 1px var(--ec-dot-ring);
+  scale: 1;
+  transition: scale .18s cubic-bezier(.22, 1, .36, 1), background-color .18s ease;
+}
+.ec-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--ec-ring);
+  background: transparent;
+  box-shadow: 0 0 0 1px var(--ec-ring-shadow);
+  scale: 1;
+  transition: scale .22s cubic-bezier(.22, 1, .36, 1), border-color .18s ease, background-color .18s ease;
+}
+.ec-root.is-hover .ec-dot {
+  background: var(--ec-accent);
+  scale: .75;
+}
+.ec-root.is-hover .ec-ring {
+  scale: 1.48;
+  border-color: var(--ec-accent);
+  background: var(--ec-accent-fill);
+}
+.ec-root.is-press .ec-dot { scale: .65; }
+.ec-root.is-press .ec-ring,
+.ec-root.is-hover.is-press .ec-ring { scale: .82; }
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .ec-root { display: none !important; }
 }
