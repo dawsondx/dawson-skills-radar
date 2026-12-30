@@ -34,7 +34,7 @@ const GUIDES_CFG_PATH = path.join(ROOT, '_tools', 'guides-config.json');
 
 export const SITE_URL = 'https://skills.dawsondx.top/';
 const OG_COVER = `${SITE_URL}assets/brand/og-cover.png`;
-const CSS_VER = '20261216r1';
+const CSS_VER = '20261230r1';
 const CHECK_ONLY = process.argv.includes('--check');
 
 /* ---------- 加载全部快照数据 ---------- */
@@ -179,20 +179,80 @@ const BRAND_SVG = '<svg class="sp-mark" viewBox="0 0 64 64" role="img" aria-labe
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('dawson-skills-radar-theme') || localStorage.getItem(Object.keys(localStorage).find(k=>/^skill-[a-z]+-theme$/.test(k)) || 'dawson-skills-radar-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#15120E':'#D9553A');}catch(e){}})();`;
 
 const SUBPAGE_INTERACT_SCRIPT = `(function(){
-  function toggleTheme(){
-    var cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
-    var next=cur==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('dawson-skills-radar-theme',next);}catch(e){}
-    var m=document.querySelector('meta[name="theme-color"]');
-    if(m)m.setAttribute('content',next==='dark'?'#15120E':'#D9553A');
-  }
   var tb=document.getElementById('sp-theme-btn');
+  var themeSeq=0,pendingTheme=null;
+  function currentTheme(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';}
+  function applyTheme(mode){
+    var dark=mode==='dark';
+    document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+    if(tb)tb.setAttribute('aria-pressed',dark?'true':'false');
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m)m.setAttribute('content',dark?'#15120E':'#D9553A');
+  }
+  function commitTheme(mode){
+    applyTheme(mode);
+    try{localStorage.setItem('dawson-skills-radar-theme',mode);}catch(e){}
+  }
+  function commitThemeInstant(mode){
+    var root=document.documentElement;
+    root.classList.add('theme-switching');
+    try{commitTheme(mode);void root.offsetHeight;}finally{root.classList.remove('theme-switching');}
+  }
+  function getRevealOrigin(btn){
+    var vw=window.innerWidth,vh=window.innerHeight;
+    if(btn){
+      var r=btn.getBoundingClientRect();
+      if(r.width>0&&r.height>0&&r.bottom>0&&r.top<vh&&r.right>0&&r.left<vw&&getComputedStyle(btn).visibility!=='hidden'){
+        return {x:r.left+r.width/2,y:r.top+r.height/2};
+      }
+    }
+    return {x:vw/2,y:vh/2};
+  }
+  function toggleTheme(){
+    var base=pendingTheme||currentTheme();
+    var next=base==='dark'?'light':'dark';
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seq=++themeSeq;
+    if(reduced||typeof document.startViewTransition!=='function'){
+      pendingTheme=null;commitTheme(next);return;
+    }
+    var o=getRevealOrigin(tb);
+    var endR=Math.hypot(Math.max(o.x,window.innerWidth-o.x),Math.max(o.y,window.innerHeight-o.y));
+    pendingTheme=next;
+    var tr;
+    try{
+      tr=document.startViewTransition(function(){
+        if(seq!==themeSeq)return;
+        commitThemeInstant(next);
+        pendingTheme=null;
+      });
+    }catch(e){
+      if(seq===themeSeq)pendingTheme=null;
+      commitTheme(next);return;
+    }
+    if(tr&&tr.ready&&typeof tr.ready.then==='function'){
+      tr.ready.then(function(){
+        if(seq!==themeSeq)return;
+        document.documentElement.animate(
+          {clipPath:['circle(0px at '+o.x+'px '+o.y+'px)','circle('+endR+'px at '+o.x+'px '+o.y+'px)']},
+          {duration:550,easing:'cubic-bezier(0.38, 0, 0.22, 1)',pseudoElement:'::view-transition-new(root)'}
+        );
+      }).catch(function(){});
+    }
+    if(tr&&tr.finished&&typeof tr.finished.then==='function'){
+      tr.finished.then(
+        function(){if(seq===themeSeq)pendingTheme=null;},
+        function(){if(seq===themeSeq)pendingTheme=null;}
+      );
+    }
+  }
+  applyTheme(currentTheme());
   if(tb)tb.addEventListener('click',toggleTheme);
   document.addEventListener('keydown',function(e){
-    if(e.key==='d'||e.key==='D'){
+    if((e.key==='d'||e.key==='D')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
       var t=e.target;
       if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+      e.preventDefault();
       toggleTheme();
     }
   });
@@ -290,7 +350,7 @@ ${safeJsonLd(jsonLd)}
       <a href="/guides/"${navCurrent === 'guides' ? ' aria-current="page"' : ''}>场景选型指南</a>
       <a href="/category/slides/"${navCurrent === 'category' ? ' aria-current="page"' : ''}>按产出物分类</a>
       <a href="/about/"${navCurrent === 'about' ? ' aria-current="page"' : ''}>关于与标准</a>
-      <button class="sp-theme-btn" id="sp-theme-btn" type="button" title="切换日夜纸墨主题（快捷键 D）" aria-label="切换日夜纸墨主题">
+      <button class="sp-theme-btn" id="sp-theme-btn" type="button" aria-pressed="false" title="切换日夜纸墨主题（快捷键 D）" aria-label="切换日夜纸墨主题">
         <svg class="i-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
         <svg class="i-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>

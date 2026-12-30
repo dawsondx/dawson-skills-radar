@@ -56,6 +56,21 @@
   color-scheme: dark;
 }
 
+/* 主题圆形揭示（View Transitions API） */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
