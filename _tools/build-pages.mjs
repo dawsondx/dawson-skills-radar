@@ -34,7 +34,7 @@ const GUIDES_CFG_PATH = path.join(ROOT, '_tools', 'guides-config.json');
 
 export const SITE_URL = 'https://skills.dawsondx.top/';
 const OG_COVER = `${SITE_URL}assets/brand/og-cover.png`;
-const CSS_VER = '20261230r3';
+const CSS_VER = '20261231r1';
 const CHECK_ONLY = process.argv.includes('--check');
 
 /* ---------- 加载全部快照数据 ---------- */
@@ -290,6 +290,23 @@ const SUBPAGE_INTERACT_SCRIPT = `(function(){
     var cp=e.target.closest('[data-copy]');
     if(cp){copyText(cp.dataset.copy||'',cp);}
   });
+  if(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var activeCard=null,rafId=0,px=0,py=0;
+    function paintSheen(){
+      rafId=0;
+      if(!activeCard)return;
+      var r=activeCard.getBoundingClientRect();
+      activeCard.style.setProperty('--mx',(px-r.left).toFixed(1)+'px');
+      activeCard.style.setProperty('--my',(py-r.top).toFixed(1)+'px');
+    }
+    document.addEventListener('pointermove',function(e){
+      if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+      var c=e.target&&e.target.closest?e.target.closest('.sp-card, .sp-dec'):null;
+      if(!c){activeCard=null;return;}
+      activeCard=c;px=e.clientX;py=e.clientY;
+      if(!rafId)rafId=requestAnimationFrame(paintSheen);
+    },{passive:true});
+  }
 })();`;
 
 function renderShell({
@@ -343,18 +360,23 @@ ${safeJsonLd(jsonLd)}
     <a class="sp-brand" href="/">
       ${BRAND_SVG}
       <span class="sp-brand-name">dawson-skills-radar</span>
-      <span class="sp-brand-sub">${bundle.SKILLS.length} 开源 Agent Skills</span>
+      <span class="sp-brand-sub">开源 Agent Skills 目录</span>
     </a>
     <nav class="sp-nav" aria-label="主导航">
       <a href="/">全部目录</a>
       <a href="/guides/"${navCurrent === 'guides' ? ' aria-current="page"' : ''}>场景选型指南</a>
       <a href="/category/slides/"${navCurrent === 'category' ? ' aria-current="page"' : ''}>按产出物分类</a>
       <a href="/about/"${navCurrent === 'about' ? ' aria-current="page"' : ''}>关于与标准</a>
-      <button class="sp-theme-btn" id="sp-theme-btn" type="button" aria-pressed="false" title="切换日夜纸墨主题（快捷键 D）" aria-label="切换日夜纸墨主题">
-        <svg class="i-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
-        <svg class="i-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
     </nav>
+    <div class="sp-top-actions">
+      <a class="sp-icon-btn sp-search-btn" href="/?focus=search" title="搜索全部 Skill" aria-label="搜索全部 Skill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      <button class="sp-icon-btn sp-theme-btn" id="sp-theme-btn" type="button" aria-pressed="false" title="切换日夜纸墨主题（快捷键 D）" aria-label="切换日夜纸墨主题">
+        <svg class="i-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
+        <svg class="i-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 <main class="sp-main">
@@ -378,7 +400,6 @@ ${bodyHtml}
   </div>
 </footer>
 <script>${SUBPAGE_INTERACT_SCRIPT}</script>
-<script src="/assets/js/crosshair-cursor.js?v=${CSS_VER}"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "354ae12bd6d64622b9ef9efdf4006a74"}'></script>
 </body>
 </html>
@@ -832,7 +853,7 @@ function renderAuthorPage(author, bundle) {
 
   const bodyHtml = `${renderBreadcrumbHtml(crumbs)}
 <section class="sp-hero">
-  <div class="sp-kicker" style="background:var(--paper-2);color:${esc(author.color)};border:1px solid var(--line)">${esc(kindLabel)} · @${esc(author.owner)}</div>
+  <div class="sp-kicker sp-kicker-author" style="--author-c:${esc(author.color)}">${esc(kindLabel)} · @${esc(author.owner)}</div>
   <h1>${esc(author.name)} 开源 Agent Skills 全集汇总</h1>
   <p class="sp-lead">${esc(author.note)}。本站共收录 <b>${author.count} 张技能卡片</b>，来自 ${author.repoCount} 个独立仓库，合计 <b>★ ${esc(fmtStars(author.totalStars))}</b>。${author.lastUpdated ? '最近一次作品更新于 ' + esc(author.lastUpdated) + '。' : ''}</p>
   <div class="sp-meta-row">
