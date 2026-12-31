@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-export const CLIENT_VERSION = '2.0.0';
+export const CLIENT_VERSION = '2.0.1';
 export const SITE = 'https://skills.dawsondx.top';
 const bundled = new URL('../references/catalog.json', import.meta.url);
 const maxBytes = 5 * 1024 * 1024;

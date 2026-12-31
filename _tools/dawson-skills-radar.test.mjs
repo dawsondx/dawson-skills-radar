@@ -257,11 +257,25 @@ test('both downloads contain exactly the release files and matching client / cat
     assert.deepEqual([...files.keys()].sort(), expected.sort());
     for (const [name, text] of files) {
       const original = fs.readFileSync(path.join(src,name),'utf8').replace(/\r\n/g,'\n');
-      if (name === 'SKILL.md') assert.match(text, /^---\nname: dawson-skills-radar\n/);
+      if (name === 'SKILL.md') {
+        assert.match(text, /^---\nname: dawson-skills-radar\n/);
+        const frontmatter = text.split('\n---\n')[0];
+        assert.match(frontmatter, /^description:.*Skill 指北/m);
+        assert.match(frontmatter, /^description:.*指北/m);
+      }
+      if (name === 'agents/openai.yaml') {
+        assert.ok(text.includes('Skill 指北'));
+        assert.ok(text.includes('dawson-skills-radar'));
+      }
+      if (name === 'references/catalog.json') {
+        assert.equal(JSON.parse(text).clientVersion, CLIENT_VERSION);
+      }
       if (buddy && name === 'SKILL.md') {
         assert.ok(text.includes('\nversion: ' + CLIENT_VERSION + '\n'));
-        assert.ok(text.includes('\ndisplay_name: dawson-skills-radar\n'));
+        assert.ok(text.includes('\ndisplay_name: Skill 指北\n'));
         assert.ok(text.includes('\ndisplay_name_en: dawson-skills-radar\n'));
+        const frontmatter = text.split('\n---\n')[0];
+        assert.match(frontmatter, /^description_zh:.*「Skill 指北」/m);
         assert.equal(text.split('\n---\n')[1], original.split('\n---\n')[1]);
       } else assert.equal(text, original);
     }
