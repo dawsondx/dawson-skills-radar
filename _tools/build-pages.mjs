@@ -7,8 +7,8 @@
  *   1. site/guides/index.html                —— 场景选型指南总览（1 页）
  *   2. site/guides/<slug>/index.html         —— 10 大高频场景选型对比页（TL;DR + 对比表 + FAQ Schema）
  *   3. site/category/<key>/index.html        —— 11 个产出物分类页
- *   4. site/author/<owner>/index.html        —— 17 位精选创作者与官方作品集页
- *   5. site/skill/<id>/index.html            —— 全量 323+ 个 Skill 独立详情页（含 SKILL.md 摘要与 Top-5 同类替代）
+ *   4. site/author/<owner>/index.html        —— 精选创作者与官方作品集页
+ *   5. site/skill/<id>/index.html            —— 全量 Skill 独立详情页（含 SKILL.md 摘要与 Top-5 同类替代）
  *   6. site/about/index.html                 —— 关于本站与收录方法论页（E-E-A-T 实体闭环）
  *
  * 用法：

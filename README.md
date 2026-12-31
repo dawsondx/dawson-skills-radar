@@ -107,15 +107,16 @@ node skills/dawson-skills-radar/scripts/search.mjs --version
 |---|---|
 | 场景筛选 | 11 个分类横向 tab，带每类数量；桌面端自动折行，窄屏可横滑 |
 | 组合筛选 | 创作者下拉、有演示图 / 近 30 天更新 / 我的收藏三个开关，可一键重置全部条件 |
-| 排序 | 推荐排序（分类轮转，避免同一类霸榜）、Star、最近更新、安装热度 |
+| 排序 | 推荐排序（分类轮转，避免同一类霸榜）、按 Star 数、最近更新、按名称；搜索时自动按相关性排序 |
 | 双视图 | **画廊**（装裱式卡片）／ **榜单**（表格化网格行，点表头即可排序） |
 | 分页 | 桌面 **24 / 页**（4 列 × 6 行，正好等于构建期预渲染的 24 张静态首屏），≤900px **12 / 页**；页码写进 `?page=`，筛选变化自动回第 1 页，榜单排名跨页连续 |
-| 搜索 | 搜名称、仓库、说明、标签；`/` 直接聚焦 |
+| 搜索 | 混合语义搜索（支持痛点/口语场景、中英别名与拼音、热门场景建议与极性保护）；`/` 直接聚焦 |
 | 详情抽屉 | 三段式侧滑面板：效果预览、功能说明书、SKILL.md / README 源码透视、安装命令、宿主兼容、同类替代 |
-| 快速安装器 | 切换 npx / Claude Code / Cursor / Codex，命令实时变化，一键复制 |
+| 快速安装器 | 支持「发给 AI 装 / GitHub 链接 / 命令行 npx」三模式切换并记住偏好；命令行模式可切换 npx / Claude Code / Cursor / Codex，一键复制 |
 | 安装热度风向标 | 首屏 Top3 迷你榜，可展开完整榜单；数据取自 `skills.sh` 公开周安装量快照 |
 | 收藏夹 | 存在浏览器 `localStorage`，不登录、不上传 |
-| 日夜纸墨主题 | `D` 一键切换，浅色暖纸 / 深色墨色两套同名设计变量 |
+| 日夜纸墨主题 | `D` 一键切换，浅色暖纸 / 深色墨色两套同名设计变量；支持 View Transitions 的浏览器启用圆形扩散过渡，首页与静态子页一致 |
+| 十字准星辅助线 | 桌面精细指针在首页与静态子页显示 1px 辅助线与 X/Y 百分比坐标，保留原生光标且不拦截交互，触控/离屏自动隐藏 |
 | 分享深链 | `?open=<id>` 可直接打开某个 skill 的详情，`?view=list` 直接进榜单 |
 | 回首页 | 点顶栏 logo / 站名，清空全部筛选与深链、关掉抽屉并平滑回到页面顶部 |
 
@@ -153,7 +154,7 @@ node skills/dawson-skills-radar/scripts/search.mjs --version
 | 文字 | 三级：`#17130E` / `#57503F` / `#8A8271`，行高 ≥ 1.4 |
 | 字体 | 正文系统无衬线，标题宋体，数字与命令等宽 |
 | 圆角 / 阴影 | 四级圆角 + 三级阴影 |
-| 动效 | 卡片 `300ms cubic-bezier(0,0,.2,1)`；遮罩 200ms 先落定；尊重 `prefers-reduced-motion` |
+| 动效 | 抽屉 `300ms cubic-bezier(0,0,.2,1)` + 遮罩 `200ms` 先落定；主题切换 `550ms` 圆形扩散（View Transitions）；十字准星 `160ms` 淡入淡出；全站尊重 `prefers-reduced-motion` |
 | 暗色 | `:root[data-theme="dark"]` 覆盖同一套变量，不需要写第二份组件样式 |
 
 ---
@@ -203,7 +204,10 @@ node _tools/prerender.mjs
 │   ├── server.mjs              ← 可选：零依赖上游数据代理（本地 / 自托管用）
 │   ├── server/                 ← seed.json / cache.json / upstream.mjs
 │   └── assets/
-│       ├── css/style.css       ← 全部样式与主题变量
+│       ├── brand/              ← 品牌 SVG、favicon、manifest 与 OG 封面
+│       ├── css/
+│       │   ├── style.css       ← 首页 SPA 样式与日夜纸墨主题变量
+│       │   └── subpage.css     ← 静态子页共用样式（/guides/ /category/ /author/ /skill/ /about/）
 │       ├── js/
 │       │   ├── data.js         ← 技能卡片、分类、作者与版本快照
 │       │   ├── demo-images.js  ← 从仓库 README 补抓的演示图清单
@@ -213,7 +217,8 @@ node _tools/prerender.mjs
 │       │   ├── search-index.js ← 离线构建的语义搜索索引（JTBD 意图 / 概念簇 / Top-5 近邻）
 │       │   ├── search-engine.js← 零依赖混合搜索引擎（归一化 / 分词 / 极性保护 / 加权排序）
 │       │   ├── pulse.js        ← 每周安装热度
-│       │   └── app.js          ← 全部交互
+│       │   ├── crosshair-cursor.js ← 桌面精细指针十字准星辅助线（首页与静态子页共用）
+│       │   └── app.js          ← 首页全部交互与圆形扩散主题切换
 │       └── img/                ← 自托管的仓库原图和动图
 ├── _tools/                     ← 零依赖抓取与构建脚本（Node 内置模块，无需 npm install）
 ├── docs/
@@ -273,7 +278,7 @@ node --test _tools/dawson-skills-radar.test.mjs
 | `node --test _tools/add-skill.test.mjs` | 离线模拟收录、预演、失败保护和复验 |
 | `node _tools/build-search-index.mjs` | 重建离线语义搜索索引（可选 `--llm` 为新增条目增量扩充意图） |
 | `node _tools/build-dawson-skills-radar.mjs` | 同步技能快照、生成在线目录及 `site/downloads/` 中的通用包和 WorkBuddy 包 |
-| `node --test _tools/dawson-skills-radar.test.mjs` | 在打包后验证推荐、平台指引、本地识别和离线回退 |
+| `node --test _tools/dawson-skills-radar.test.mjs` | 验证推荐、平台指引、本地识别、离线回退与下载包一致性（需先运行 `build-dawson-skills-radar.mjs` 生成本地目录与 ZIP） |
 | `node _tools/eval-search.mjs --strict` | 跑 34 条黄金查询集的搜索质量 A/B 评测 |
 | `node _tools/prerender.mjs` | 重生成首屏卡片 / JSON-LD / noscript / 静态目录导航（改模板后必跑） |
 | `node _tools/prerender.mjs --check` | 只校验不写盘，CI 可用 |
