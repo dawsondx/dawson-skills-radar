@@ -20,24 +20,24 @@ window.CATS = [
    kind: creator = 个人创作者，official = 官方或大厂团队
    count = 本站收录该发布人的作品数（运行时按 repo 的 owner 现算，这里不写死，避免对不上） */
 window.AUTHORS = [
-  { owner: 'alchaincyf',        name: '花叔',          kind: 'creator',  color: '#C2410C', note: '设计 / 艺术动画 / 研报 / 办公自动化，全站最多产' },
-  { owner: 'oil-oil',           name: '欧呦',          kind: 'creator',  color: '#0D9488', note: '自媒体全流程：写作 / 剪辑 / 封面 / 分发' },
-  { owner: 'SpaceZephyr',       name: '空格的键盘',     kind: 'creator',  color: '#0F766E', note: '高产全栈工具箱：产品 / 设计 / 选题 / 动效 / SkillDeck，全站并列第二多产' },
-  { owner: 'kangarooking',      name: '袋鼠帝',        kind: 'creator',  color: '#9F1239', note: '自媒体工作流：封面 / 选题 / 视频下载 / Agent 工程，一个合集 16 个 skill' },
-  { owner: 'op7418',            name: '归藏',          kind: 'creator',  color: '#E2603F', note: '幻灯片、插画、去 AI 味与产品宣传片' },
-  { owner: 'zarazhangrui',      name: 'Zara Zhang',    kind: 'creator',  color: '#1E40AF', note: 'Frontend Slides 网页幻灯片、飞书白板配色与 AI Builders 追踪' },
-  { owner: 'lijigang',          name: '李继刚',        kind: 'creator',  color: '#7C3AED', note: 'Codex 技能集，拆解与结构化思考' },
-  { owner: 'JimLiu',            name: '宝玉',          kind: 'creator',  color: '#B45309', note: '效率 skill 合集、本地设计、带时间线剪辑' },
-  { owner: 'KKKKhazix',         name: '卡兹克',        kind: 'creator',  color: '#BE185D', note: 'AI skill 合集、热点站、活人感写作' },
-  { owner: 'nexu-io',           name: 'Nexu',          kind: 'creator',  color: '#4B5563', note: '本地优先创意套件：Open Design 设计台、HTML Video 与 Motion Anything' },
-  { owner: 'larashero3-dotcom', name: 'Lieflat',       kind: 'creator',  color: '#9A3412', note: '语料量化写作流派：中文去 AI 味、国标语料公文与写作 DNA' },
-  { owner: 'liyupi',            name: '鱼皮',          kind: 'creator',  color: '#0369A1', note: '编程知识宝典、人物蒸馏与 AI 宣传片工厂' },
-  { owner: 'tjxj',              name: 'tjxj (beihai)', kind: 'creator',  color: '#92400E', note: 'z-skills 中文工具箱（23 个技能）：动态 SVG 图解、人生轨迹长图、诗词成书与知识管理' },
-  { owner: 'anthropics',        name: 'Anthropic',     kind: 'official', color: '#17130E', note: '官方 skill 仓库，标准参考实现' },
-  { owner: 'microsoft',         name: 'Microsoft',     kind: 'official', color: '#0891B2', note: 'MarkItDown 文档转换与 Skill 优化' },
-  { owner: 'vercel-labs',       name: 'Vercel',        kind: 'official', color: '#166534', note: 'skills CLI 与浏览器自动化' },
-  { owner: 'larksuite',         name: '飞书',          kind: 'official', color: '#1D4ED8', note: '飞书官方 CLI' },
-  { owner: 'Vincentwei1021', name: 'Vincentwei1021', kind: 'creator', color: '#C2410C', note: '用 Remotion 制作产品宣传片、口播动效与科普讲解视频' }
+  { owner: 'alchaincyf',        name: '花叔',          kind: 'creator',  color: '#C2410C', darkColor: '#F28C5E', note: '设计 / 艺术动画 / 研报 / 办公自动化，全站最多产' },
+  { owner: 'oil-oil',           name: '欧呦',          kind: 'creator',  color: '#0D9488', darkColor: '#5EEAD4', note: '自媒体全流程：写作 / 剪辑 / 封面 / 分发' },
+  { owner: 'SpaceZephyr',       name: '空格的键盘',     kind: 'creator',  color: '#0F766E', darkColor: '#5CC8BA', note: '高产全栈工具箱：产品 / 设计 / 选题 / 动效 / SkillDeck，全站并列第二多产' },
+  { owner: 'kangarooking',      name: '袋鼠帝',        kind: 'creator',  color: '#9F1239', darkColor: '#F47292', note: '自媒体工作流：封面 / 选题 / 视频下载 / Agent 工程，一个合集 16 个 skill' },
+  { owner: 'op7418',            name: '归藏',          kind: 'creator',  color: '#E2603F', darkColor: '#F58B6E', note: '幻灯片、插画、去 AI 味与产品宣传片' },
+  { owner: 'zarazhangrui',      name: 'Zara Zhang',    kind: 'creator',  color: '#1E40AF', darkColor: '#8AB4F8', note: 'Frontend Slides 网页幻灯片、飞书白板配色与 AI Builders 追踪' },
+  { owner: 'lijigang',          name: '李继刚',        kind: 'creator',  color: '#7C3AED', darkColor: '#B794F4', note: 'Codex 技能集，拆解与结构化思考' },
+  { owner: 'JimLiu',            name: '宝玉',          kind: 'creator',  color: '#B45309', darkColor: '#F0B45A', note: '效率 skill 合集、本地设计、带时间线剪辑' },
+  { owner: 'KKKKhazix',         name: '卡兹克',        kind: 'creator',  color: '#BE185D', darkColor: '#F472B6', note: 'AI skill 合集、热点站、活人感写作' },
+  { owner: 'nexu-io',           name: 'Nexu',          kind: 'creator',  color: '#4B5563', darkColor: '#C4C9D4', note: '本地优先创意套件：Open Design 设计台、HTML Video 与 Motion Anything' },
+  { owner: 'larashero3-dotcom', name: 'Lieflat',       kind: 'creator',  color: '#9A3412', darkColor: '#F09265', note: '语料量化写作流派：中文去 AI 味、国标语料公文与写作 DNA' },
+  { owner: 'liyupi',            name: '鱼皮',          kind: 'creator',  color: '#0369A1', darkColor: '#67C3F3', note: '编程知识宝典、人物蒸馏与 AI 宣传片工厂' },
+  { owner: 'tjxj',              name: 'tjxj (beihai)', kind: 'creator',  color: '#92400E', darkColor: '#EBB163', note: 'z-skills 中文工具箱（23 个技能）：动态 SVG 图解、人生轨迹长图、诗词成书与知识管理' },
+  { owner: 'anthropics',        name: 'Anthropic',     kind: 'official', color: '#17130E', darkColor: '#EFE6D8', note: '官方 skill 仓库，标准参考实现' },
+  { owner: 'microsoft',         name: 'Microsoft',     kind: 'official', color: '#0891B2', darkColor: '#67D4EA', note: 'MarkItDown 文档转换与 Skill 优化' },
+  { owner: 'vercel-labs',       name: 'Vercel',        kind: 'official', color: '#166534', darkColor: '#6EE7A0', note: 'skills CLI 与浏览器自动化' },
+  { owner: 'larksuite',         name: '飞书',          kind: 'official', color: '#1D4ED8', darkColor: '#82B1FF', note: '飞书官方 CLI' },
+  { owner: 'Vincentwei1021',    name: 'Vincentwei1021', kind: 'creator', color: '#C2410C', darkColor: '#F28C5E', note: '用 Remotion 制作产品宣传片、口播动效与科普讲解视频' }
 ];
 
 window.SKILLS = [

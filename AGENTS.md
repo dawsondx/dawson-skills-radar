@@ -108,7 +108,7 @@ EOF
 
 - `skills/dawson-skills-radar/` 是对外分发的选型技能，和 `.agents/skills/` 下的仓库维护工具分开。改动目录、指南、索引或技能后，先运行 `node _tools/build-dawson-skills-radar.mjs`（生成被 `.gitignore` 忽略的站点 API 副本与两份下载 ZIP），再运行 `node --test _tools/dawson-skills-radar.test.mjs`。提交技能内的离线目录、指南和引擎副本，勿手改生成文件。
 - 在 `_tools/guides-config.json` 各指南的 `selections` 维护细分需求、精选顺序和动态匹配条件。新增普通条目沿用收录流水线即可，不需要改客户端或手工加入精选。客户端只接收目录数据，不加载远程脚本。网站和两种安装包共用 `scripts/catalog.mjs` 中的 `CLIENT_VERSION`。发布程序版本时只改这里，运行预渲染和打包脚本，提交更新后的首页和 `site/package.json`。普通目录更新不升版本。
-- **改了跨页共享 UI / 样式 / 交互（`style.css` / `subpage.css` / `app.js` / `crosshair-cursor.js` / `_tools/build-pages.mjs`）**：日夜主题圆形扩散（Circular Theme Reveal）与桌面精细指针十字准星（`crosshair-cursor.js`，保留原生光标、不拦截交互）在首页 SPA 与静态子页共用，两侧需保持同步；更新 `style.css` / `app.js` / `crosshair-cursor.js` 时同步递增 `site/index.html` 的 `?v=YYYYMMDDrN`，更新 `subpage.css` / `crosshair-cursor.js` 或子页模板时同步递增 `_tools/build-pages.mjs` 的 `CSS_VER` 并运行 `node _tools/build-pages.mjs --check`。
+- **改了跨页共享 UI / 样式 / 交互（`style.css` / `subpage.css` / `app.js` / `_tools/build-pages.mjs`）**：日夜主题圆形扩散（Circular Theme Reveal，550ms）在首页 SPA 与静态子页共用，全站保留原生光标（首页卡片带轻量悬停微光与按钮 80ms 按压微交互）；两侧需保持视觉口径与缓存版本号同步——更新 `style.css` / `app.js` / `card-template.js` / `data.js` 时同步递增 `site/index.html` 的 `?v=YYYYMMDDrN`，更新 `subpage.css` 或子页模板时同步递增 `_tools/build-pages.mjs` 的 `CSS_VER` 并运行 `node _tools/build-pages.mjs --check`。
 
 - **改了 `site/assets/js/card-template.js` 或 `data.js`**：必须重跑 `node _tools/prerender.mjs`，并用 `node _tools/prerender.mjs --check` 校验。
 - **改了搜索词表或引擎（`search-taxonomy.json` / `search-enrich.json` / `search-engine.js`）**：必须重跑 `node _tools/build-search-index.mjs` 与 `node _tools/eval-search.mjs --strict`。

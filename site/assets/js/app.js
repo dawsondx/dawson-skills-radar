@@ -353,20 +353,19 @@
     });
   }
 
-  /* ---------- 本周安装热度风向标 ---------- */
+  /* ---------- 本周安装热度风向标（紧凑 Top 3 芯片 + 完整榜单弹窗） ---------- */
   var PULSE = window.PULSE || null;
   var $pulseList = document.getElementById('pulse-list');
   var $pulseToggle = document.getElementById('pulse-toggle');
+  var $pulseModal = document.getElementById('pulse-modal');
+  var $pulseModalList = document.getElementById('pulse-modal-list');
   var $pulseFoot = document.getElementById('pulse-foot');
-  var pulseOpen = false;
   var PULSE_COLLAPSED = 3;
 
-  // 榜单右侧那个数字：过万折成「12.6万」，万是单位不是数字，单独缩小一档
   function fmtWan(n) {
     if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '<i>万</i>';
     return String(n);
   }
-  // 8 周安装量 → 一条小折线。只用真实序列，没有数据就不画
   function sparkSVG(series) {
     if (!series || series.length < 2) return '';
     var w = 74, h = 22, pad = 2;
@@ -385,54 +384,94 @@
       '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="1.9" fill="currentColor"/>' +
       '</svg>';
   }
-  function renderPulse() {
-    if (!$pulseList) return;
-    // 收起态是迷你榜（单行、短口径），展开态才露仓库全名和完整口径，CSS 跟着这个类走
-    $pulseList.classList.toggle('is-open', pulseOpen);
-    var items = (PULSE && PULSE.items) ? PULSE.items.filter(function (x) {
+  function pulseItemsList() {
+    return (PULSE && PULSE.items) ? PULSE.items.filter(function (x) {
       return SKILLS.some(function (s) { return s.id === x.id; });
     }) : [];
-    if (!items.length) {
-      $pulseList.innerHTML = '<li class="pulse-empty">暂时没有可用的安装量数据，下次构建会补。</li>';
-      if ($pulseToggle) $pulseToggle.hidden = true;
-      return;
+  }
+  function renderPulse() {
+    var items = pulseItemsList();
+    if ($pulseList) {
+      if (!items.length) {
+        $pulseList.innerHTML = '<li class="pulse-empty">暂无热度快照</li>';
+        if ($pulseToggle) $pulseToggle.hidden = true;
+      } else {
+        $pulseList.innerHTML = items.slice(0, PULSE_COLLAPSED).map(function (it, i) {
+          var dir = it.delta > 0 ? '较上周 +' + it.delta : (it.delta < 0 ? '较上周 ' + it.delta : '与上周持平');
+          var tip = it.name + ' · 本周安装 ' + it.week + ' 次 · ' + dir;
+          return '<li class="pulse-chip" role="button" tabindex="0" data-id="' + it.id + '" title="' + esc(tip) + '">' +
+            '<span class="pc-rank">' + (i + 1) + '</span>' +
+            '<span class="pc-name">' + esc(it.name) + '</span>' +
+            '<span class="pc-val">' + fmtWan(it.week) + '</span>' +
+            '</li>';
+        }).join('');
+        if ($pulseToggle) $pulseToggle.hidden = items.length <= PULSE_COLLAPSED;
+      }
     }
-    var shown = pulseOpen ? items : items.slice(0, PULSE_COLLAPSED);
-    $pulseList.innerHTML = shown.map(function (it, i) {
-      var dir = it.delta > 0 ? '较上周 +' + it.delta : (it.delta < 0 ? '较上周 ' + it.delta : '与上周持平');
-      var tip = '本周安装 ' + it.week + ' 次 · ' + dir + ' 次 · 累计 ' + it.installs + ' 次';
-      return '<li class="pulse-item" data-id="' + it.id + '" title="' + tip + '">' +
-        '<span class="pulse-rank">' + (i + 1) + '</span>' +
-        '<div class="pulse-main"><span class="pulse-name">' + it.name + '</span>' +
-        '<span class="pulse-repo">' + it.repo + '</span></div>' +
-        sparkSVG(it.weekly) +
-        '<span class="pulse-val">' + fmtWan(it.week) + '</span>' +
-        '</li>';
-    }).join('');
-    if ($pulseToggle) {
-      $pulseToggle.hidden = items.length <= PULSE_COLLAPSED;
-      $pulseToggle.setAttribute('aria-expanded', pulseOpen ? 'true' : 'false');
-      $pulseToggle.textContent = pulseOpen ? '收起榜单 ↑' : '完整榜单 →';
+    if ($pulseModalList) {
+      $pulseModalList.innerHTML = items.map(function (it, i) {
+        var dir = it.delta > 0 ? '较上周 +' + it.delta : (it.delta < 0 ? '较上周 ' + it.delta : '与上周持平');
+        var tip = '本周安装 ' + it.week + ' 次 · ' + dir + ' 次 · 累计 ' + it.installs + ' 次';
+        return '<li class="pulse-item" role="button" tabindex="0" data-id="' + it.id + '" title="' + esc(tip) + '">' +
+          '<span class="pulse-rank">' + (i + 1) + '</span>' +
+          '<div class="pulse-main"><span class="pulse-name">' + esc(it.name) + '</span>' +
+          '<span class="pulse-repo">' + esc(it.repo) + '</span></div>' +
+          sparkSVG(it.weekly) +
+          '<span class="pulse-val">' + fmtWan(it.week) + '</span>' +
+          '</li>';
+      }).join('');
     }
     if ($pulseFoot && PULSE) {
-      // 右栏空间有限：收起时只留一行短口径，展开后才给完整说明
-      $pulseFoot.innerHTML = pulseOpen
-        ? '口径：<a href="https://www.skills.sh/" target="_blank" rel="noopener"><b>skills.sh</b></a> 公开安装量（<code>npx skills add</code> 的匿名遥测）· ' +
-          '按最近 7 天安装量排序，折线为近 8 周 · 站内 ' + SKILLS.length + ' 张卡片里 ' +
-          PULSE.total + ' 个查得到安装量，只排这些 · 更新于 ' + PULSE.at
-        : '口径：<a href="https://www.skills.sh/" target="_blank" rel="noopener"><b>skills.sh</b></a> 公开周安装量 · 更新于 ' + PULSE.at;
+      $pulseFoot.innerHTML = '口径：<a href="https://www.skills.sh/" target="_blank" rel="noopener"><b>skills.sh</b></a> 公开安装量（<code>npx skills add</code> 的匿名遥测）· ' +
+        '按最近 7 天安装量排序，折线为近 8 周 · 站内 ' + SKILLS.length + ' 张卡片里 ' +
+        PULSE.total + ' 个查得到安装量 · 更新于 ' + PULSE.at;
     }
   }
-  if ($pulseToggle) {
-    $pulseToggle.addEventListener('click', function () {
-      pulseOpen = !pulseOpen;
-      renderPulse();
+  function openPulseModal() {
+    if (!$pulseModal) return;
+    $pulseModal.hidden = false;
+    document.body.classList.add('modal-open');
+    var close = $pulseModal.querySelector('.modal-close');
+    if (close) close.focus();
+  }
+  function closePulseModal() {
+    if (!$pulseModal || $pulseModal.hidden) return;
+    $pulseModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if ($pulseToggle) $pulseToggle.focus();
+  }
+  if ($pulseToggle) $pulseToggle.addEventListener('click', openPulseModal);
+  if ($pulseModal) {
+    $pulseModal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close-pulse]')) { closePulseModal(); return; }
+      var li = e.target.closest('.pulse-item');
+      if (!li) return;
+      var t = SKILLS.filter(function (s) { return s.id === li.dataset.id; })[0];
+      closePulseModal();
+      if (t) openDrawer(t);
+    });
+    $pulseModal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var li = e.target.closest('.pulse-item');
+      if (!li) return;
+      e.preventDefault();
+      var t = SKILLS.filter(function (s) { return s.id === li.dataset.id; })[0];
+      closePulseModal();
+      if (t) openDrawer(t);
     });
   }
   if ($pulseList) {
     $pulseList.addEventListener('click', function (e) {
-      var li = e.target.closest('.pulse-item');
+      var li = e.target.closest('.pulse-chip, .pulse-item');
       if (!li) return;
+      var t = SKILLS.filter(function (s) { return s.id === li.dataset.id; })[0];
+      if (t) openDrawer(t);
+    });
+    $pulseList.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var li = e.target.closest('.pulse-chip, .pulse-item');
+      if (!li) return;
+      e.preventDefault();
       var t = SKILLS.filter(function (s) { return s.id === li.dataset.id; })[0];
       if (t) openDrawer(t);
     });
@@ -652,7 +691,25 @@
   }
   syncBrandVol(UPS_AT);
 
-  /* ---------- 分类 chips ---------- */
+  /* ---------- 分类 chips（1280px+ 单行精简显示名，保留 data.js 原分类 key/name） ---------- */
+  var CAT_TAB_LABEL = {
+    design: '设计与前端',
+    slides: '幻灯片',
+    diagram: '图表可视化',
+    video: '视频与动效',
+    image: '插画与图像',
+    writing: '写作与内容',
+    knowledge: '知识与记忆',
+    intel: '情报信息',
+    meta: '元技能',
+    pack: '套装合集',
+    business: '商业与职场'
+  };
+  var CAT_SHORT_2 = {
+    design: '设计', slides: '演示', diagram: '图表', video: '视频',
+    image: '图像', writing: '写作', knowledge: '知识', intel: '情报',
+    meta: '工具', pack: '合集', business: '职场'
+  };
   function countOf(key) {
     return SKILLS.filter(function (s) { return key === 'all' || s.cat === key; }).length;
   }
@@ -663,8 +720,8 @@
     var html = '<button class="cat-tab" type="button" role="tab" data-cat="all" aria-selected="' +
       (state.cat === 'all' ? 'true' : 'false') + '">全部场景<span class="n">' + SKILLS.length + '</span></button>';
     CATS.forEach(function (c) {
-      html += '<button class="cat-tab" type="button" role="tab" data-cat="' + c.key + '" aria-selected="' +
-        (state.cat === c.key ? 'true' : 'false') + '">' + c.name +
+      html += '<button class="cat-tab" type="button" role="tab" data-cat="' + c.key + '" title="' + esc(c.name) + '" aria-selected="' +
+        (state.cat === c.key ? 'true' : 'false') + '">' + esc(CAT_TAB_LABEL[c.key] || c.name) +
         '<span class="n">' + countOf(c.key) + '</span></button>';
     });
     $chips.innerHTML = html;
@@ -1009,7 +1066,7 @@
     var c = CAT_MAP[s.cat] || {};
     var thumb = s.img
       ? '<span class="rr-thumb"><img data-src="assets/img/' + s.img + '" alt=""></span>'
-      : '<span class="rr-thumb">' + esc(s.name.slice(0, 1)) + '</span>';
+      : '<span class="rr-thumb rr-thumb-cat" style="--cc:' + (c.color || '#888') + '">' + esc(CAT_SHORT_2[s.cat] || '技能') + '</span>';
     var n = i + 1;
     var badgeHTML = (meta && meta.badge) ? '<span class="rr-match">' + esc(meta.badge) + '</span>' : '';
     return '<div class="rank-row" tabindex="0" role="button" data-id="' + s.id + '" aria-label="' + esc(s.name) + '，查看详情">' +
@@ -1145,10 +1202,9 @@
     // 「重置全部筛选」只在有筛选条件时露出，跟筛选控件待在同一条里，不用滚回去找
     if ($filterReset) $filterReset.hidden = !isFiltered();
     if ($filterReset2) $filterReset2.hidden = !isFiltered();
-    // 结果数：样板页的写法是「展示 N 个（共收录 M 个）」，一眼能看出筛掉了多少；
-    // 窄屏把括号那截收掉，控件条才排得进一行
-    $resultText.innerHTML = (isFiltered() ? '筛选出 ' : '展示 ') + '<b>' + list.length + '</b> 个' +
-      '<span class="fb-all">（共收录 <b>' + SKILLS.length + '</b> 个）</span>';
+    $resultText.innerHTML = isFiltered()
+      ? '找到 <b>' + list.length + '</b> / ' + SKILLS.length + ' 个'
+      : '共 <b>' + SKILLS.length + '</b> 个';
     if ($activeFilters) $activeFilters.innerHTML = activeFiltersHTML();
 
     // 结果栏辅助提示：跨分类救援 + 核心匹配数
@@ -1307,7 +1363,7 @@
     }).join('');
   }
 
-  /* 模式或宿主切换时，抽屉安装区（指令 / 说明 / 宿主矩阵显隐）一起联动 */
+  /* 模式或宿主切换时，抽屉安装区与底部主 CTA 一起联动 */
   function syncDrawerCmd() {
     var s = currentDrawerSkill();
     if (!s) return;
@@ -1315,12 +1371,18 @@
     var txt = payloadFor(s, installMode, installHost);
     var code = document.getElementById('d-cmd');
     var btn = document.getElementById('d-copy');
+    var footBtn = document.getElementById('d-foot-copy');
+    var footTxt = document.getElementById('d-foot-copy-text');
     var note = document.getElementById('d-inst-note');
     var cliWrap = document.getElementById('d-cli-hosts');
     if (code) code.textContent = txt;
     if (btn) {
       btn.setAttribute('data-copy', txt);
       if (!btn.classList.contains('done')) btn.textContent = '复制';
+    }
+    if (footBtn) {
+      footBtn.setAttribute('data-copy', txt);
+      if (footTxt && !footBtn.classList.contains('done')) footTxt.textContent = CT.quickCopyText(installMode);
     }
     if (note) note.textContent = m.note;
     if (cliWrap) cliWrap.hidden = installMode !== 'cli';
@@ -1398,16 +1460,21 @@
     var cat = document.getElementById('d-cat');
     var ver = document.getElementById('d-ver');
     var upd = document.getElementById('d-upd');
-    var cr = document.getElementById('d-creator');
     var gh = document.getElementById('d-gh');
+    var footBtn = document.getElementById('d-foot-copy');
+    var footTxt = document.getElementById('d-foot-copy-text');
     if (cat) { cat.textContent = c.name; cat.style.setProperty('--cc', c.color); }
     if (ver) {
       if (s.ver) { ver.textContent = s.ver; ver.removeAttribute('title'); }
       else { ver.textContent = '—'; ver.title = '无 Release / Tag，以最近提交为准'; }
     }
     if (upd) upd.textContent = s.days != null ? '· ' + fmtAgo(s.days) + '更新' : '· —';
-    if (cr) cr.textContent = s.author ? s.author.name : s.owner;
     if (gh) gh.href = repoUrl(s);
+    if (footBtn) {
+      footBtn.classList.remove('done');
+      footBtn.setAttribute('data-copy', payloadFor(s, installMode, installHost));
+    }
+    if (footTxt) footTxt.textContent = CT.quickCopyText(installMode);
   }
 
   function shareDrawer(btn) {
@@ -1415,9 +1482,9 @@
     if (!s) return;
     var url = location.href.split('?')[0].split('#')[0] + '?open=' + encodeURIComponent(s.id);
     var done = function () {
-      btn.textContent = '✓ 已复制分享页';
+      btn.textContent = '✓ 已复制';
       btn.classList.add('done');
-      setTimeout(function () { btn.textContent = '分享给朋友'; btn.classList.remove('done'); }, 1800);
+      setTimeout(function () { btn.textContent = '分享'; btn.classList.remove('done'); }, 1800);
     };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done);
     else done();
@@ -1497,15 +1564,18 @@
         '<div class="dw-title-row">' +
           '<div class="dw-title-wrap">' +
             '<h2 id="d-title">' + esc(s.name) + '</h2>' +
-            '<div class="dw-repo">' + esc(s.repo + (s.path ? ' / ' + s.path.replace('tree/main/', '') : '')) + '</div>' +
+            '<div class="dw-repo">' +
+              (s.author ? '<span class="by" style="--author-c:' + s.author.color + (s.author.darkColor ? ';--author-dc:' + s.author.darkColor : '') + '">' + esc(s.author.name) + '</span>' : '') +
+              esc(s.repo + (s.path ? ' / ' + s.path.replace('tree/main/', '') : '')) +
+            '</div>' +
           '</div>' +
           '<div class="dw-stars">★ ' + esc(fmtNum(s.stars)) + '</div>' +
         '</div>' +
 
         '<figure class="shot"><div class="shot-in">' +
           '<div class="shot-cap"><span>' +
-            (s.img ? 'LIVE OUTPUT PREVIEW · 仓库实测效果图' : 'OUTPUT PREVIEW · 按项目定位绘制的示意图') +
-          '</span><span>16:10 GALLERY MATTE</span></div>' +
+            (s.img ? '仓库实测效果图' : '项目示意图') +
+          '</span></div>' +
           '<div class="shot-canvas">' + shotHTML(s, c) + '</div>' +
         '</div></figure>' +
 
@@ -1520,14 +1590,6 @@
           '<div class="drawer-tags dw-tags">' +
             s.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') +
             '<span class="tag">★ ' + esc(fmtNum(s.stars)) + '</span></div>' +
-          fromHTML +
-          (s.author
-            ? '<button class="author-pill" data-filter-author="' + s.author.owner + '">' +
-              '<span class="avatar" style="background:' + s.author.color + '">' + s.author.name.slice(0, 1) + '</span>' +
-              '<b>' + s.author.name + '</b><span class="ap-note">' + s.author.note + '</span>' +
-              '<span class="ap-arrow">' + authorMeta(s.author.owner, true) + ' →</span></button>'
-            : '') +
-          upstreamHTML(s) + subsHTML +
 
           '<div class="dw-install">' +
             '<div class="di-head"><span>安装到你的 AI</span>' +
@@ -1545,6 +1607,15 @@
             '</div>' +
             '<div class="di-foot">终端或网络受限？可直接 <a href="' + esc(CT.zipUrl(s)) + '" target="_blank" rel="noopener">下载 ZIP 压缩包 ↗</a></div>' +
           '</div>' +
+
+          fromHTML +
+          (s.author
+            ? '<button class="author-pill" data-filter-author="' + s.author.owner + '">' +
+              '<span class="avatar" style="background:' + s.author.color + '">' + s.author.name.slice(0, 1) + '</span>' +
+              '<b>' + s.author.name + '</b><span class="ap-note">' + s.author.note + '</span>' +
+              '<span class="ap-arrow">' + authorMeta(s.author.owner, true) + ' →</span></button>'
+            : '') +
+          upstreamHTML(s) + subsHTML +
 
           '<div class="drawer-actions">' +
             '<button class="btn btn-ghost" id="drawer-fav" type="button" data-drawer-fav="' + s.id +
@@ -1826,6 +1897,24 @@
 
   document.getElementById('drawer-close').addEventListener('click', closeDrawer);
   document.getElementById('d-share').addEventListener('click', function () { shareDrawer(this); });
+  var $dFootCopy = document.getElementById('d-foot-copy');
+  if ($dFootCopy) {
+    $dFootCopy.addEventListener('click', function () {
+      var s = currentDrawerSkill();
+      var txt = s ? payloadFor(s, installMode, installHost) : ($dFootCopy.getAttribute('data-copy') || '');
+      var lbl = document.getElementById('d-foot-copy-text');
+      var done = function () {
+        $dFootCopy.classList.add('done');
+        if (lbl) lbl.textContent = CT.quickCopyDoneText(installMode);
+        setTimeout(function () {
+          $dFootCopy.classList.remove('done');
+          if (lbl) lbl.textContent = CT.quickCopyText(installMode);
+        }, 1600);
+      };
+      if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).then(done, done);
+      else done();
+    });
+  }
   $overlay.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) {
     if ($radar && $radar.open) return;
@@ -1843,6 +1932,7 @@
     }
     if (e.key === 'Escape') {
       if ($qSuggest && !$qSuggest.hidden) { setSuggestOpen(false); return; }
+      if ($pulseModal && !$pulseModal.hidden) { closePulseModal(); return; }
       if ($modal && !$modal.hidden) { closeModal(); return; }
       if ($favPop && !$favPop.hidden) { setFavOpen(false); if ($favBtn) $favBtn.focus(); return; }
       if ($authorMenu && !$authorMenu.hidden) { setAuthorOpen(false); if ($authorBtn) $authorBtn.focus(); return; }
@@ -2032,8 +2122,10 @@
   }).join('');
 
   /* ---------- URL 状态（可分享筛选结果） ---------- */
+  var wantFocusSearch = false;
   function readURL() {
     var p = new URLSearchParams(location.search);
+    if (p.get('focus') === 'search') wantFocusSearch = true;
     var cat = p.get('cat');
     if (cat && (cat === 'all' || CAT_MAP[cat])) state.cat = cat;
     if (p.get('q')) state.q = p.get('q');
@@ -2187,8 +2279,7 @@
      以下情况照常 render()：带筛选/深链接参数、有回访快照（要补「新增 / 有更新」角标）、
      静态数据不是这两天的（相对时间「X 天前」会偏）。 */
   function hydrateStatic() {
-    $resultText.innerHTML = '展示 <b>' + SKILLS.length + '</b> 个' +
-      '<span class="fb-all">（共收录 <b>' + SKILLS.length + '</b> 个）</span>';
+    $resultText.innerHTML = '共 <b>' + SKILLS.length + '</b> 个';
     $resultHint.textContent = '';
     if ($activeFilters) $activeFilters.innerHTML = '';
     $grid.className = 'grid page-first';
@@ -2209,6 +2300,41 @@
 
   if (canHydrate()) hydrateStatic(); else render();
   syncTopH();
+
+  /* Option A：桌面精细指针下仅在悬停的卡片内部跟踪坐标，渲染暖纸径向微光（绝不遮字） */
+  (function initCardSheen() {
+    if (!window.matchMedia || !$grid) return;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!fine.matches || reduced.matches) return;
+    var raf = 0, lastEvt = null;
+    $grid.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      lastEvt = e;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        if (!lastEvt) return;
+        var card = lastEvt.target && lastEvt.target.closest ? lastEvt.target.closest('.card') : null;
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (lastEvt.clientX - r.left).toFixed(1) + 'px');
+        card.style.setProperty('--my', (lastEvt.clientY - r.top).toFixed(1) + 'px');
+      });
+    }, { passive: true });
+  })();
+
+  /* 子页放大镜跳转 /?focus=search：聚焦搜索框，并仅清理 focus 参数、保留其他查询串 */
+  if (wantFocusSearch && $q) {
+    try {
+      var cleanParams = new URLSearchParams(location.search);
+      cleanParams.delete('focus');
+      var cleanQs = cleanParams.toString();
+      history.replaceState(null, '', location.pathname + (cleanQs ? '?' + cleanQs : '') + location.hash);
+    } catch (err) {}
+    $q.focus({ preventScroll: true });
+    if (!$q.value.trim()) setSuggestOpen(true);
+  }
 
   /* ---------- 首屏静态块的首次填充（不挂在交互上，否则要等用户点一下才出现） ---------- */
   applyTheme(currentTheme());   // 内联脚本已定好 data-theme，这里只补按钮状态

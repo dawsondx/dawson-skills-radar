@@ -738,7 +738,7 @@
       '<div class="card-body">' +
       '<h3 class="card-title"><a class="card-title-link" href="/skill/' + encodeURIComponent(s.id) + '/">' + titleHTML + '</a></h3>' +
       '<div class="card-repo">' +
-      (s.author ? '<span class="by" style="color:' + s.author.color + '">' + s.author.name + '</span>' : '') +
+      (s.author ? '<span class="by" style="--author-c:' + s.author.color + (s.author.darkColor ? ';--author-dc:' + s.author.darkColor : '') + '">' + s.author.name + '</span>' : '') +
       s.repo + (s.skill ? ' / ' + s.skill : '') + '</div>' +
       '<p class="card-desc">' + descHTML + '</p>' +
       '<div class="card-tags">' + tagsHTML + '</div>' +
@@ -747,7 +747,7 @@
       (s.subs ? '<span class="pack-n">' + s.subs.length + ' 个 skill</span>' : '') +
       (s.from ? '<span class="from-tag">合集内</span>' : '') +
       updHTML +
-      '<span class="goto">GitHub <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>' +
+      '<span class="goto" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>' +
       '</div></div></div>';
   }
 
