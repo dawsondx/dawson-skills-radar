@@ -110,6 +110,6 @@ EOF
 - 在 `_tools/guides-config.json` 各指南的 `selections` 维护细分需求、精选顺序和动态匹配条件。新增普通条目沿用收录流水线即可，不需要改客户端或手工加入精选。客户端只接收目录数据，不加载远程脚本。网站和两种安装包共用 `scripts/catalog.mjs` 中的 `CLIENT_VERSION`。发布程序版本时只改这里，运行预渲染和打包脚本，提交更新后的首页和 `site/package.json`。普通目录更新不升版本。
 - **改了跨页共享 UI / 样式 / 交互（`style.css` / `subpage.css` / `app.js` / `_tools/build-pages.mjs`）**：日夜主题圆形扩散（Circular Theme Reveal，550ms）在首页 SPA 与静态子页共用，全站保留原生光标（首页卡片带轻量悬停微光与按钮 80ms 按压微交互）；两侧需保持视觉口径与缓存版本号同步——更新 `style.css` / `app.js` / `card-template.js` / `data.js` 时同步递增 `site/index.html` 的 `?v=YYYYMMDDrN`，更新 `subpage.css` 或子页模板时同步递增 `_tools/build-pages.mjs` 的 `CSS_VER` 并运行 `node _tools/build-pages.mjs --check`。
 
-- **改了 `site/assets/js/card-template.js` 或 `data.js`**：必须重跑 `node _tools/prerender.mjs`，并用 `node _tools/prerender.mjs --check` 校验。
+- **改了 `site/assets/js/card-template.js` 或 `data.js`**：`card-template.js` 同时承载首页与构建期共用的确定性每日分层轮换及随机排序（`SKILLS_SORT` / `CardTemplate.recommendOrder` / `randomOrder`），改动后必须重跑 `node _tools/prerender.mjs`，并用 `node _tools/prerender.mjs --check` 校验。
 - **改了搜索词表或引擎（`search-taxonomy.json` / `search-enrich.json` / `search-engine.js`）**：必须重跑 `node _tools/build-search-index.mjs` 与 `node _tools/eval-search.mjs --strict`。
 - **局部抓取 `SKILL.md` 或演示图**：始终使用 `--ids id1,id2`（两脚本均已支持安全增量合并），避免非必要全量抓取。

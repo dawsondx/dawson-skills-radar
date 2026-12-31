@@ -111,6 +111,30 @@
   var $sortMenu = document.getElementById('sort-menu');
   var $sortWrap = document.getElementById('sort-wrap');
   var $sortScrim = document.getElementById('sort-scrim');
+  var $shuffleBtn = document.getElementById('shuffle-btn');
+  var RANDOM_SEED_KEY = 'dsr_random_seed';
+  var randomSeed = '';
+
+  function getRandomSeed(forceNew) {
+    if (!forceNew) {
+      if (randomSeed) return randomSeed;
+      try {
+        var saved = sessionStorage.getItem(RANDOM_SEED_KEY);
+        if (saved) {
+          randomSeed = saved;
+          return randomSeed;
+        }
+      } catch (e) {}
+    }
+    var prev = randomSeed;
+    var next = '';
+    do {
+      next = 'rand:' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+    } while (next === prev);
+    randomSeed = next;
+    try { sessionStorage.setItem(RANDOM_SEED_KEY, randomSeed); } catch (e) {}
+    return randomSeed;
+  }
   var $resultText = document.getElementById('result-text');
   var $resultHint = document.getElementById('result-hint');
   var $activeFilters = document.getElementById('active-filters');
@@ -611,8 +635,9 @@
   var SORTS = [
     { v: 'relevance', t: '按相关性' },
     { v: 'recommend', t: '推荐排序' },
-    { v: 'updated', t: '最近更新' },
+    { v: 'random', t: '随机发现' },
     { v: 'stars', t: '按 Star 数' },
+    { v: 'updated', t: '最近更新' },
     { v: 'name', t: '按名称' }
   ];
   function sortText(v) {
@@ -623,8 +648,17 @@
     for (var i = 0; i < SORTS.length; i++) if (SORTS[i].v === v) return true;
     return false;
   }
+  function sortTitle(v) {
+    if (v === 'recommend') return '每日分层轮换精选';
+    if (v === 'random') return '随机发现（同会话翻页保持顺序，点「换一批」重新洗牌）';
+    return '排序方式：' + sortText(v);
+  }
   function syncSortUI() {
     if ($sortLabel) $sortLabel.textContent = sortText(state.sort);
+    if ($sortBtn) $sortBtn.title = sortTitle(state.sort);
+    if ($shuffleBtn) {
+      $shuffleBtn.setAttribute('aria-pressed', state.sort === 'random' ? 'true' : 'false');
+    }
     // 榜单表头的 ▲ 跟着走，跟下拉是同一个 state
     Array.prototype.forEach.call(document.querySelectorAll('.rank-head [data-sort]'), function (b) {
       if (b.dataset.sort === state.sort) {
@@ -1002,9 +1036,12 @@
     if (state.sort === 'name') {
       return list.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'zh-Hans-CN'); });
     }
-    // 推荐：分类轮转，让第一屏覆盖不同分类，而不是被几个巨型仓库霸榜
-    // 与构建期预渲染首屏卡片共用同一份排序，保证静态/动态顺序一致
-    return CT.recommendOrder(list, CATS.map(function (c) { return c.key; }));
+    var catKeys = CATS.map(function (c) { return c.key; });
+    if (state.sort === 'random') {
+      return CT.randomOrder(list, catKeys, getRandomSeed(false), { seedDate: UPS_AT });
+    }
+    // 推荐：每日分层轮换精选（首排护栏 + 分类交错），与构建期预渲染共用同一份确定性实现
+    return CT.recommendOrder(list, catKeys, { seedDate: UPS_AT });
   }
 
   /* ---------- 卡片 ---------- */
@@ -1158,7 +1195,11 @@
   function render() {
     // 筛选指纹：筛选 / 排序 / 搜索 / 视图一变就自动回第 1 页，
     // 不用在十几个交互入口里逐个记得 reset；翻页不改指纹，所以不会被打回。
-    var fp = [state.cat, state.author, state.q, state.sort, state.onlyImg, state.recentOnly, state.fav, state.view].join('|');
+    var fp = [
+      state.cat, state.author, state.q, state.sort,
+      state.sort === 'random' ? getRandomSeed(false) : '',
+      state.onlyImg, state.recentOnly, state.fav, state.view
+    ].join('|');
     if (lastFingerprint !== null && fp !== lastFingerprint) state.page = 1;
     lastFingerprint = fp;
 
@@ -1713,6 +1754,8 @@
     $brandHome.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       var onSite = location.protocol === 'file:' ||
+        location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' ||
         /(^|\.)skills\.dawsondx\.top$/.test(location.hostname) ||
         /github\.io$/.test(location.hostname);
       if (!onSite) return;
@@ -2103,6 +2146,7 @@
       var li = e.target.closest('.sort-opt');
       if (!li) return;
       state.sort = li.dataset.value;
+      if (state.sort === 'random') getRandomSeed(false);
       if (state.q.trim()) sortLockedInSearch = (state.sort !== 'relevance');
       else baseSort = state.sort;
       syncSortUI();
@@ -2113,6 +2157,26 @@
     document.addEventListener('click', function (e) {
       if ($sortMenu.hidden || $sortWrap.contains(e.target)) return;
       setSortOpen(false);
+    });
+  }
+  if ($shuffleBtn) {
+    var shuffleSpinTimer = null;
+    $shuffleBtn.addEventListener('click', function () {
+      getRandomSeed(true);
+      state.sort = 'random';
+      state.page = 1;
+      if (state.q.trim()) sortLockedInSearch = true;
+      else baseSort = 'random';
+      $shuffleBtn.classList.remove('is-spinning');
+      void $shuffleBtn.offsetWidth;
+      $shuffleBtn.classList.add('is-spinning');
+      clearTimeout(shuffleSpinTimer);
+      shuffleSpinTimer = setTimeout(function () {
+        $shuffleBtn.classList.remove('is-spinning');
+      }, 360);
+      syncSortUI();
+      setSortOpen(false);
+      render();
     });
   }
 
@@ -2130,9 +2194,11 @@
     if (cat && (cat === 'all' || CAT_MAP[cat])) state.cat = cat;
     if (p.get('q')) state.q = p.get('q');
     var urlSort = p.get('sort');
+    if (urlSort === 'recommended') urlSort = 'recommend';
     if (urlSort && isSort(urlSort)) {
       if (urlSort === 'relevance' && !state.q.trim()) state.sort = 'recommend';
       else state.sort = urlSort;
+      if (state.sort === 'random') getRandomSeed(false);
       if (state.q.trim() && urlSort !== 'relevance') sortLockedInSearch = true;
       if (urlSort !== 'relevance') baseSort = urlSort;
     } else if (state.q.trim()) {

@@ -751,24 +751,199 @@
       '</div></div></div>';
   }
 
-  /* 「推荐排序」：分类轮转，让第一屏覆盖不同分类，而不是被几个巨型仓库霸榜
-     构建脚本要用同一份逻辑决定首屏预渲染哪 24 张，所以放这里 */
-  function recommendOrder(list, catOrder) {
+  /* ---------------- 确定性排序引擎（前后端同源：prerender.mjs + app.js 共用） ----------------
+     - 推荐排序（recommend）：按数据快照日期 UPS_FETCHED 生成每日分层轮换（零水合闪动）
+       * 首排（前 4 张）高信任护栏：多分类场景下强制 4 个不同日常高频分类 + 4 张均有实测演示图，避免 meta 开发工具链霸占首排
+       * 其余卡片：每日轮转分类顺序 + 温和热度/新鲜度权重 + 种子随机，分类 Round-Robin 交错防同质扎堆
+     - 随机发现（random）：复用同一套首排多样性护栏与分类防扎堆，配合会话内固定种子与「换一批」 */
+  function hashSeed(str) {
+    var h = 2166136261 >>> 0;
+    var s = String(str == null ? '' : str);
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function seededUnit(seedStr, key) {
+    return mulberry32(hashSeed(String(seedStr) + '::' + String(key)))();
+  }
+
+  function shuffleWithSeed(arr, seedStr) {
+    var copy = arr.slice();
+    var rnd = mulberry32(hashSeed(seedStr));
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function parseUtcDay(str) {
+    if (!str) return null;
+    var s = String(str).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+    var p = s.split('-');
+    return Math.round(Date.UTC(+p[0], (+p[1]) - 1, +p[2]) / 86400000);
+  }
+
+  function hasDemo(s) {
+    if (!s) return false;
+    if (s.img) return true;
+    return !!(g.DEMO_IMGS && g.DEMO_IMGS[s.id]);
+  }
+
+  function dailySeed(dateStr) {
+    var d = String(dateStr || g.UPS_FETCHED || '2026-12-31').slice(0, 10);
+    return 'daily:' + (d || '2026-12-31');
+  }
+
+  function recencyWeight(upd, refDay) {
+    var uDay = parseUtcDay(upd);
+    if (uDay == null || refDay == null) return 0.1;
+    var age = Math.max(0, refDay - uDay);
+    if (age <= 14) return 1.0;
+    if (age <= 30) return 0.78;
+    if (age <= 90) return 0.45;
+    if (age <= 180) return 0.2;
+    return 0.05;
+  }
+
+  function itemScore(s, seedStr, refDay, isRandom) {
+    var key = s.id || s.repo || s.name || '';
+    var noise = seededUnit(seedStr, key);
+    if (isRandom) return noise;
+    var stars = Math.max(0, s.stars || 0);
+    var starNorm = Math.log10(stars + 10) / 5.2;
+    var upd = s.upd || (g.UPS && g.UPS[s.repo] && g.UPS[s.repo][0]) || '';
+    var recNorm = recencyWeight(upd, refDay);
+    var demoBonus = hasDemo(s) ? 0.16 : 0;
+    return starNorm * 0.32 + recNorm * 0.20 + demoBonus + noise * 0.85;
+  }
+
+  var ROW1_LOW_PRIORITY = { meta: 1 };
+
+  function stratifiedOrder(list, catOrder, opts) {
+    if (!list || list.length <= 1) return (list || []).slice();
+    opts = opts || {};
+    var isRandom = opts.mode === 'random';
+    var seedDate = String(opts.seedDate || g.UPS_FETCHED || '2026-12-31').slice(0, 10);
+    var seedStr = opts.seed || (isRandom ? 'rand:default' : dailySeed(seedDate));
+    var refDay = parseUtcDay(seedDate);
+
     var byCat = {};
-    list.slice().sort(function (a, b) { return (b.stars || 0) - (a.stars || 0); }).forEach(function (s) {
-      (byCat[s.cat] = byCat[s.cat] || []).push(s);
-    });
-    var order = (catOrder || []).filter(function (k) { return byCat[k]; });
-    var out = [], i = 0, added = true;
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      var cat = s.cat || '_other';
+      if (!byCat[cat]) byCat[cat] = [];
+      byCat[cat].push({
+        s: s,
+        score: itemScore(s, seedStr, refDay, isRandom),
+        demo: hasDemo(s)
+      });
+    }
+
+    var presentCats = [];
+    var seen = {};
+    var orderSrc = catOrder || [];
+    for (var c = 0; c < orderSrc.length; c++) {
+      var ck = orderSrc[c];
+      if (byCat[ck] && byCat[ck].length && !seen[ck]) {
+        presentCats.push(ck);
+        seen[ck] = 1;
+      }
+    }
+    var extraCats = Object.keys(byCat).filter(function (k) { return !seen[k]; }).sort();
+    presentCats = presentCats.concat(extraCats);
+
+    for (var k = 0; k < presentCats.length; k++) {
+      byCat[presentCats[k]].sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return String(a.s.id || '').localeCompare(String(b.s.id || ''));
+      });
+    }
+
+    if (presentCats.length === 1) {
+      return byCat[presentCats[0]].map(function (x) { return x.s; });
+    }
+
+    var rotatedCats = shuffleWithSeed(presentCats, seedStr + '::cats');
+    var out = [];
+    var row1Picked = {};
+
+    if (presentCats.length >= 4 && list.length >= 4) {
+      var tier1 = [], tier2 = [], tier3 = [];
+      for (var r = 0; r < rotatedCats.length; r++) {
+        var catKey = rotatedCats[r];
+        var bucket = byCat[catKey];
+        var catHasDemo = bucket.some(function (x) { return x.demo; });
+        if (catHasDemo && !ROW1_LOW_PRIORITY[catKey]) tier1.push(catKey);
+        else if (catHasDemo) tier2.push(catKey);
+        else tier3.push(catKey);
+      }
+      var row1Cats = tier1.concat(tier2, tier3).slice(0, 4);
+      for (var p = 0; p < row1Cats.length; p++) {
+        var pk = row1Cats[p];
+        var arr = byCat[pk];
+        var pickIdx = -1;
+        for (var idx = 0; idx < arr.length; idx++) {
+          if (arr[idx].demo) { pickIdx = idx; break; }
+        }
+        if (pickIdx < 0) pickIdx = 0;
+        out.push(arr.splice(pickIdx, 1)[0].s);
+        row1Picked[pk] = 1;
+      }
+    }
+
+    var rrCats = rotatedCats.filter(function (k) { return !row1Picked[k]; })
+      .concat(rotatedCats.filter(function (k) { return !!row1Picked[k]; }));
+
+    var step = 0, added = true;
     while (added) {
       added = false;
-      for (var j = 0; j < order.length; j++) {
-        var arr = byCat[order[j]];
-        if (arr[i]) { out.push(arr[i]); added = true; }
+      for (var j = 0; j < rrCats.length; j++) {
+        var items = byCat[rrCats[j]];
+        if (items && items[step]) {
+          out.push(items[step].s);
+          added = true;
+        }
       }
-      i++;
+      step++;
     }
     return out;
+  }
+
+  function recommendOrder(list, catOrder, opts) {
+    opts = opts || {};
+    var seedDate = opts.seedDate || g.UPS_FETCHED || '2026-12-31';
+    return stratifiedOrder(list, catOrder, {
+      mode: 'recommend',
+      seedDate: seedDate,
+      seed: opts.seed || dailySeed(seedDate)
+    });
+  }
+
+  function randomOrder(list, catOrder, seedStr, opts) {
+    opts = opts || {};
+    var seedDate = opts.seedDate || g.UPS_FETCHED || '2026-12-31';
+    return stratifiedOrder(list, catOrder, {
+      mode: 'random',
+      seedDate: seedDate,
+      seed: seedStr || 'rand:default'
+    });
   }
 
   // 首页、作品集、目录 API 和收录脚本共用。不同快照中同仓的 Star 取最高已知值。
@@ -789,6 +964,17 @@
       maxStar: maxStar, hasBigPack: hasBigPack, lastUpdated: lastUpdated };
   }
 
+  var SKILLS_SORT = {
+    hashSeed: hashSeed,
+    mulberry32: mulberry32,
+    seededUnit: seededUnit,
+    hasDemo: hasDemo,
+    dailySeed: dailySeed,
+    recommendOrder: recommendOrder,
+    randomOrder: randomOrder
+  };
+
+  g.SKILLS_SORT = SKILLS_SORT;
   g.CardTemplate = {
     authorStats: authorStats,
     pad2: pad2,
@@ -807,6 +993,9 @@
     coverHTML: coverHTML,
     posterHTML: posterHTML,
     cardHTML: cardHTML,
-    recommendOrder: recommendOrder
+    hasDemo: hasDemo,
+    dailySeed: dailySeed,
+    recommendOrder: recommendOrder,
+    randomOrder: randomOrder
   };
 })(typeof window !== 'undefined' ? window : globalThis);

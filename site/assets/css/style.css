@@ -637,6 +637,39 @@ kbd {
 }
 .sort-scrim { display: none; }
 
+/* ---------- 换一批（随机发现触发按钮） ---------- */
+.shuffle-btn {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 31px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--paper); color: var(--ink-2);
+  font-family: var(--sans); font-size: 12.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+  transition: border-color .15s, background .15s, color .15s, transform 80ms ease;
+}
+.shuffle-btn:hover { border-color: var(--accent); background: var(--paper-2); color: var(--ink); }
+.shuffle-btn:focus-visible { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.shuffle-btn[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.shuffle-btn .shuffle-ico {
+  flex-shrink: 0; opacity: .78;
+  transition: transform .18s ease, opacity .15s;
+}
+.shuffle-btn:hover .shuffle-ico,
+.shuffle-btn[aria-pressed="true"] .shuffle-ico { opacity: 1; }
+.shuffle-btn.is-spinning .shuffle-ico {
+  animation: shuffleSpin 340ms cubic-bezier(.2, .7, .3, 1);
+}
+@keyframes shuffleSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(190deg) scale(.92); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
 /* ---------- 网格 ---------- */
 .grid-wrap { max-width: 1360px; margin: 0 auto; padding: 14px 28px 60px; }
 
@@ -1811,6 +1844,7 @@ footer b { color: var(--ink-2); font-weight: 550; }
   .fb-bar::-webkit-scrollbar { display: none; }
   .fb-ctl { min-height: 40px; height: auto; padding: 0 11px; }
   .sortsel { min-height: 40px; height: auto; }
+  .shuffle-btn { min-height: 40px; height: auto; padding: 0 12px; font-size: 13px; }
   .vs-btn { min-height: 36px; height: auto; padding: 0 10px; }
   .fb-count { font-size: 12px; }
   .grid-wrap, .ext { padding-left: 16px; padding-right: 16px; }
@@ -1864,6 +1898,7 @@ footer b { color: var(--ink-2); font-weight: 550; }
   /* 移动端顶栏移除低频 GitHub 图标与键盘 `/` 提示（页脚和抽屉保留 GitHub），留出舒适触控热区 */
   .repo-link, .kbd-hint { display: none; }
   .sortsel { min-height: 40px; height: auto; padding: 0 13px; font-size: 13px; gap: 8px; }
+  .shuffle-btn { min-height: 40px; height: auto; padding: 0 12px; font-size: 13px; gap: 6px; }
 
   /* 窄屏：结果数 + 排序占第一行，已选条件单独一行横滑，不把行高撑到三四行 */
   .result-line { flex-wrap: wrap; row-gap: 7px; }
@@ -3054,13 +3089,15 @@ mark.hl {
 .card-fav:active,
 .btn:active,
 .inst-tab:active,
-.pulse-chip:active {
+.pulse-chip:active,
+.shuffle-btn:active {
   transform: scale(.98);
   transition-duration: 80ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card::after { display: none !important; }
+  .shuffle-btn.is-spinning .shuffle-ico { animation: none !important; }
   .radar-entry:active,
   .radar-actions a:active,
   .radar-actions button:active,
@@ -3073,7 +3110,8 @@ mark.hl {
   .card-fav:active,
   .btn:active,
   .inst-tab:active,
-  .pulse-chip:active {
+  .pulse-chip:active,
+  .shuffle-btn:active {
     transform: none !important;
   }
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }

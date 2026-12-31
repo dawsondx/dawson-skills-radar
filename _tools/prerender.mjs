@@ -95,7 +95,7 @@ const activeAuthors = AUTHORS.filter((a) =>
 const nAuthors = activeAuthors.length;
 
 /* ---------- 1. 首屏卡片 ---------- */
-const ordered = CT.recommendOrder(SKILLS, CATS.map((c) => c.key));
+const ordered = CT.recommendOrder(SKILLS, CATS.map((c) => c.key), { seedDate: UPS_AT });
 const top = ordered.slice(0, TOP_COUNT);
 if (top.length < TOP_COUNT) {
   console.warn(`⚠ 只有 ${top.length} 条数据，不足 ${TOP_COUNT} 张`);
